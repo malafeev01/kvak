@@ -2,6 +2,7 @@ name: kvak
 
 x-app: &app
   build: .
+  restart: on-failure
   environment: &env
     DATABASE_URL: postgresql://kvak:kvak@postgres:5432/kvak
     RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
@@ -68,6 +69,10 @@ services:
   watchdog:
     <<: *app
     command: python -m watchdog.main
+
+  bot:                     # exactly one replica: Telegram allows a single getUpdates poller per token
+    <<: *app
+    command: python -m bot.main
 
 volumes:
   pgdata:

@@ -3,7 +3,7 @@
 *Ribbit! New jobs on the pond.* · [kvak.me](https://kvak.me)
 
 IT job monitoring: scans company career pages through their ATS APIs, keeps the history of every vacancy and
-sends a digest of new vacancies to Telegram. The mascot is a frog that hops from lily pad to lily pad (company to
+sends a digest of new vacancies to everyone subscribed to the Telegram bot. The mascot is a frog that hops from lily pad to lily pad (company to
 company) and croaks when something new shows up.
 
 This is the **stage 2** skeleton: separate services + RabbitMQ + scan run tracking.
@@ -18,27 +18,48 @@ scheduler ──(1 message per company)──▶ [scan.company] ──▶ scan_w
                                                                 ▼
  notifier ◀────────────────────────── [scan.run.completed] ◀────┘      watchdog (safety net)
     │
-    ▼ Telegram (or stdout if no token is set)                          api (FastAPI): companies, vacancies, stats, start a run
+    ▼ Telegram: every subscriber (or stdout if no token is set)        api (FastAPI): companies, vacancies, stats, start a run
+    ▲
+   bot ── /start, /stop ──▶ subscribers (PostgreSQL)
 ```
 
 | Service | What it does |
 |---|---|
 | `scheduler` | on a timer, creates a run (`scan_runs` + `scan_run_items`) and publishes the messages; takes no further part |
 | `scan_worker` | downloads a company's vacancies (ATS adapter), reconciles them with the DB, writes versions/events, closes its item; the last worker moves the run to `completed`/`partial` and publishes `scan.run.completed` |
-| `notifier` | on `run.completed`, builds the digest of new vacancies and sends it |
+| `notifier` | on `run.completed`, picks the relevant new vacancies (see below), builds the digest and sends it to every active subscriber |
+| `bot` | Telegram bot (long polling, one replica): `/start` subscribes a chat, `/stop` unsubscribes, `/status`; blocking the bot or removing it from a group also unsubscribes |
 | `watchdog` | closes stuck runs after a timeout and re-sends lost `run.completed` messages |
 | `api` | FastAPI: `/companies`, `/vacancies`, `/runs`, `/companies/{id}/stats`, `POST /runs` |
 
 Shared code: `libs/common/kvak_common` (models, reconciliation, messages, broker, migrations). Pure logic with no
-external dependencies (tested without Docker): `models`, `reconcile`, `text`, `messages`, `digest`, adapters (`parse`).
+external dependencies (tested without Docker): `models`, `reconcile`, `text`, `messages`, `digest`, `relevance`,
+adapters (`parse`).
+
+## Telegram bot and the digest filter
+
+1. Create a bot with [@BotFather](https://t.me/BotFather) and put its token into `.env` as `TELEGRAM_BOT_TOKEN`.
+2. `make up`. Anyone who sends `/start` to the bot (or adds it to a group and sends `/start` there) gets the digest
+   after every run that found something new. Subscribers live in the `subscribers` table.
+3. `TELEGRAM_CHAT_ID` is optional and kept for older setups: that chat is added as a subscriber once.
+
+Only relevant vacancies go into the digest (`kvak_common/relevance.py`):
+- the location mentions Cyprus (`Cyprus`, `CY`, Limassol, Nicosia, Larnaca, Paphos and other towns), or
+- the vacancy is remote and the region does not exclude Cyprus: no region, Worldwide/Anywhere/Global, EMEA, Europe, EU.
+  Remote tied to another country (`Remote USA`, `Home Based - Americas`, `work_mode=remote` + `Poland`) is dropped,
+  because it means "you have to live there";
+- with no location at all: remote vacancies, or the company's own city is in Cyprus.
+
+The other vacancies are still stored and visible in the API, they are just not sent. Delivery is tracked per chat
+(`digest_deliveries`), so a crash mid-broadcast resends only to the chats that did not get the digest yet.
 
 ## Running
 
 Requires Docker.
 
 ```bash
-cp .env.example .env          # Telegram is optional: without it the digest is printed to the notifier logs
-make up                       # postgres, rabbitmq, migrations, api, scheduler, 2x scan_worker, notifier, watchdog
+cp .env.example .env          # Telegram is optional: without a bot token the digest is printed to the notifier logs
+make up                       # postgres, rabbitmq, migrations, api, scheduler, 2x scan_worker, notifier, watchdog, bot
 make seed                     # Cyprus companies (every token confirmed by a successful scan)
 make scan                     # start a run now (the scheduler also does this on startup)
 make logs
@@ -56,14 +77,14 @@ some vacancies from the DB and run `make scan` twice, or wait for real changes.
 ## Tests
 
 ```bash
-make test                     # unit tests: parsers on fixtures, reconciliation, messages, digest (stdlib only)
+make test                     # unit tests: parsers on fixtures, reconciliation, messages, digest, filter, bot commands (stdlib only)
 make test-integration         # SQL logic on a real Postgres (docker compose up -d postgres)
 ```
 
 What the unit tests cover: parsing for every adapter and custom site, HTML cleanup, EU/global hosts and the 404
 fallback, the content hash (whitespace does not create a version), reconciliation (new / changed / reopened / missed /
 closed with a two-miss threshold), protection against "empty answers", message contracts, splitting the digest at the
-Telegram limit. Integration tests: the vacancy lifecycle in the DB (versions, events, closing after the first miss,
+Telegram limit, the Cyprus/remote filter on real location strings, bot command parsing. Integration tests: the vacancy lifecycle in the DB (versions, events, closing after the first miss,
 reopening) and that run completion is detected **exactly once** when workers finish at the same time.
 
 ## Supported ATS
@@ -119,7 +140,7 @@ To try the adapters on real data: `make seed-smoke` adds small public Workable, 
   50% in the vacancy count the result is not applied (the company becomes `degraded`).
 - `RETRY_DELAY_MS` sets the queue TTL; if you change it on a running broker, delete the `scan.company.retry` queue
   (RabbitMQ does not allow redeclaring a queue with different arguments).
-- Next steps: Extractor (skills/seniority), Matcher, a multi-user bot, Alembic instead of the simple migration runner.
+- Next steps: Extractor (skills/seniority), Matcher, per-subscriber filters in the bot, Alembic instead of the simple migration runner.
 
 ## Companies' own career pages (`ats_type=custom`)
 

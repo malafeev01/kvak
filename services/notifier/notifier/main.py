@@ -1,7 +1,15 @@
-"""Consumes `scan.run.completed` and sends one digest per run (at-least-once, idempotent via runs.notified_at)."""
+"""Consumes `scan.run.completed` and sends the run's digest to every subscriber.
+
+At-least-once and idempotent: each chat that got the digest is recorded in digest_deliveries, so a crash
+mid-broadcast resends only to the chats that were not reached yet; runs.notified_at marks the run as done.
+Only relevant vacancies go into the digest (Cyprus or remote from a region that includes Cyprus, see
+kvak_common.relevance); the rest are marked notified too, so they never show up later.
+"""
 import asyncio
 import logging
 import signal
+
+import httpx
 
 from kvak_common import broker
 from kvak_common.config import get_settings
@@ -9,13 +17,47 @@ from kvak_common.db import create_pool
 from kvak_common.digest import build_digest
 from kvak_common.logging_setup import setup_logging
 from kvak_common.messages import RUN_COMPLETED_QUEUE, RunCompleted
-
-from .telegram import send_messages
+from kvak_common.relevance import is_relevant
+from kvak_common.telegram import ChatUnavailable, TelegramClient, TelegramError
 
 log = logging.getLogger("notifier")
 
+SEND_INTERVAL = 0.05   # ~20 messages/s, under Telegram's ~30/s broadcast limit
 
-async def process_run(pool, settings, run_id: str) -> None:
+
+async def broadcast(pool, tg: TelegramClient | None, run_id: str, messages: list[str]) -> None:
+    if tg is None:
+        for m in messages:
+            print("\n--- DIGEST (Telegram is not configured) ---\n" + m + "\n-------------------------------------------")
+        return
+    chats = await pool.fetch(
+        """SELECT s.chat_id FROM subscribers s
+           WHERE s.active AND NOT EXISTS (
+               SELECT 1 FROM digest_deliveries d WHERE d.run_id = $1::uuid AND d.chat_id = s.chat_id)
+           ORDER BY s.chat_id""", run_id)
+    sent = gone = failed = 0
+    for row in chats:
+        chat_id = row["chat_id"]
+        try:
+            for m in messages:
+                await tg.send_message(chat_id, m)
+                await asyncio.sleep(SEND_INTERVAL)
+            sent += 1
+        except ChatUnavailable as e:
+            log.info("chat %s is gone, unsubscribing: %s", chat_id, e)
+            await pool.execute(
+                "UPDATE subscribers SET active = false, unsubscribed_at = now() WHERE chat_id = $1", chat_id)
+            gone += 1
+        except TelegramError as e:   # a permanent error for this chat: do not block the others or retry forever
+            log.error("could not send to chat %s: %s", chat_id, e)
+            failed += 1
+        # network errors (httpx) propagate: the message is requeued and only unreached chats get it next time
+        await pool.execute("INSERT INTO digest_deliveries (run_id, chat_id) VALUES ($1::uuid, $2) ON CONFLICT DO NOTHING",
+                           run_id, chat_id)
+    log.info("run %s: digest sent to %d chats (%d gone, %d failed)", run_id, sent, gone, failed)
+
+
+async def process_run(pool, tg: TelegramClient | None, run_id: str) -> None:
     run = await pool.fetchrow(
         """SELECT r.status, r.total, r.notified_at,
                   (SELECT count(*) FROM scan_run_items i WHERE i.run_id = r.id AND i.status = 'failed') AS failed
@@ -28,24 +70,23 @@ async def process_run(pool, settings, run_id: str) -> None:
         return
 
     rows = await pool.fetch(
-        """SELECT e.id, c.name AS company, v.title, v.location, v.work_mode, v.url
+        """SELECT e.id, c.name AS company, c.city, v.title, v.location, v.work_mode, v.url
            FROM vacancy_events e
            JOIN vacancies v ON v.id = e.vacancy_id
            JOIN companies c ON c.id = e.company_id
            WHERE e.run_id = $1::uuid AND e.type IN ('new', 'reopened')
              AND e.notified_at IS NULL AND v.closed_at IS NULL
            ORDER BY c.name, v.title""", run_id)
+    relevant = [dict(r) for r in rows if is_relevant(r["location"], r["work_mode"], r["city"])]
+    log.info("run %s: %d new vacancies, %d relevant", run_id, len(rows), len(relevant))
 
-    if rows:
-        header = f"Новые вакансии: {len(rows)}"
+    if relevant:
+        header = f"Новые вакансии: {len(relevant)}"
         if run["failed"]:
             header += f" (не удалось просканировать компаний: {run['failed']} из {run['total']})"
-        await send_messages(settings.telegram_bot_token, settings.telegram_chat_id,
-                            build_digest([dict(r) for r in rows], header))
-    else:
-        log.info("run %s: no new vacancies", run_id)
+        await broadcast(pool, tg, run_id, build_digest(relevant, header))
 
-    # mark AFTER sending: a crash in between means a duplicate digest, never a lost one
+    # mark AFTER sending: a crash in between means a retry for unreached chats, never a lost digest
     async with pool.acquire() as conn:
         async with conn.transaction():
             if rows:
@@ -57,20 +98,28 @@ async def process_run(pool, settings, run_id: str) -> None:
 async def main() -> None:
     settings = get_settings()
     setup_logging("notifier", settings.log_level)
+    logging.getLogger("httpx").setLevel(logging.WARNING)   # its request log line contains the bot token
     pool = await create_pool(settings, max_size=2)
+    if settings.telegram_chat_id:
+        # the single chat of the pre-bot setup becomes a regular subscriber (once: a later /stop is respected)
+        await pool.execute("""INSERT INTO subscribers (chat_id, chat_type) VALUES ($1, 'legacy')
+                              ON CONFLICT (chat_id) DO NOTHING""", int(settings.telegram_chat_id))
     connection = await broker.connect(settings)
     channel = await connection.channel()
     await broker.declare_topology(channel, settings)
 
-    async def handle(body: bytes) -> None:
-        msg = RunCompleted.from_bytes(body)
-        await process_run(pool, settings, msg.run_id)
+    async with httpx.AsyncClient(timeout=30) as http:
+        tg = TelegramClient(settings.telegram_bot_token, http) if settings.telegram_bot_token else None
 
-    await broker.start_consumer(channel, RUN_COMPLETED_QUEUE, handle, prefetch=1)
-    stop = asyncio.Event()
-    for sig in (signal.SIGINT, signal.SIGTERM):
-        asyncio.get_running_loop().add_signal_handler(sig, stop.set)
-    await stop.wait()
+        async def handle(body: bytes) -> None:
+            msg = RunCompleted.from_bytes(body)
+            await process_run(pool, tg, msg.run_id)
+
+        await broker.start_consumer(channel, RUN_COMPLETED_QUEUE, handle, prefetch=1)
+        stop = asyncio.Event()
+        for sig in (signal.SIGINT, signal.SIGTERM):
+            asyncio.get_running_loop().add_signal_handler(sig, stop.set)
+        await stop.wait()
     await connection.close()
     await pool.close()
 

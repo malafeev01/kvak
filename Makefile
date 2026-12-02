@@ -19,7 +19,7 @@ scan:          ## start one scan run right now
 	docker compose run --rm scheduler python -m scheduler.main --once
 
 test:          ## unit tests (stdlib only, no Docker needed)
-	PYTHONPATH=libs/common:services/scan_worker python3 -m unittest discover -s tests/unit -v
+	PYTHONPATH=libs/common:services/scan_worker:services/bot python3 -m unittest discover -s tests/unit -v
 
 test-integration:   ## needs Postgres: docker compose up -d postgres
 	RUN_INTEGRATION=1 DATABASE_URL=postgresql://kvak:kvak@localhost:5432/kvak \
