@@ -1,0 +1,210 @@
+[
+ {
+  "url": "https://indrive.pinpointhq.com/postings.json",
+  "status": 200,
+  "json": {
+   "data": [
+    {
+     "id": "437883",
+     "benefits": "<ul><li><!--block-->Help us challenge injustice by creating fair choices for millions of people across 47 countries.</li><li><!--block-->Develop your professional skills with access to mentoring, career consulting, and learning programs.</li><li><!--block-->Collaborate with teams around the world and gain international experience through our Global Talent Exchange Program.</li><li><!--block-->Engage in company-wide challenges, awards, sports activities, employee-led social impact and volunteering projects.</li></ul>",
+     "benefits_header": "Why join us",
+     "compensation": null,
+     "compensation_minimum": null,
+     "compensation_maximum": null,
+     "compensation_currency": null,
+     "compensation_frequency": null,
+     "compensation_visible": false,
+     "deadline_at": null,
+     "description": "<div><!--block-->We are looking for a <strong>Senior Product Manager</strong> who will drive the end-to-end productization of a dynamic user experience and build scalable growth loops across inDrive’s product portfolio. This person will integrate user behavior insights, partner with ML/DS teams to enable personalization at scale, and ensure a consistent user experience across all stages of the customer journey.</div>",
+     "employment_type": "full_time",
+     "employment_type_text": "Full Time",
+     "key_responsibilities": "<ul><li><!--block-->Lead the end to end productization of a user experience that dynamically orchestrates customer value interventions across acquisition, cross sell, upsell, and retention</li><li><!--block-->This role is pivotal to inDrives ambition to build growth loops for the product portfolio</li><li><!--block-->Translate customer behavior insights into segmented programmable customer journeys, stitched across product surfaces</li></ul>",
+     "key_responsibilities_header": "Key Responsibilities",
+     "reporting_to": "",
+     "skills_knowledge_expertise": "<ul><li><!--block-->5+ years of product leadership experience, with a deep focus on consumer apps, personalization infrastructure, or super app lifecycle automation at scale</li><li><!--block-->Bachelors degree in Computer Science or similar tech major</li><li><!--block-->Experience leading growth initiatives or marketplace products at a tech forward company which scaled to millions of users across diverse geographies or segments</li><li><!--block-->Proven success launching new products or features from 0→1 and driving sustained adoption and engagement</li></ul>",
+     "skills_knowledge_expertise_header": "Skills, Knowledge and Expertise",
+     "title": "Senior Product Manager (SuperApp)",
+     "url": "https://indrive.pinpointhq.com/en/postings/0cf2360f-234d-44e5-8fcd-09a94c3181d7",
+     "path": "/en/postings/0cf2360f-234d-44e5-8fcd-09a94c3181d7",
+     "workplace_type": "hybrid",
+     "workplace_type_text": "Hybrid",
+     "job": {
+      "id": "446740",
+      "requisition_id": "5996",
+      "department": {
+       "id": "83794",
+       "name": "SuperApp and Growth Businesses Product"
+      },
+      "division": {
+       "id": "12024",
+       "name": "Product"
+      },
+      "structure_custom_group_one": {
+       "id": "16055",
+       "name": "SuperApp&DarkStores Product",
+       "title": "Team"
+      }
+     },
+     "location": {
+      "id": "63364",
+      "city": "Limassol",
+      "name": "Cyprus",
+      "postal_code": null,
+      "province": "Limassol",
+      "street_address": null
+     }
+    },
+    {
+     "id": "514906",
+     "benefits": "<ul><li><!--block-->Help us challenge injustice by creating fair choices for millions of people across 47 countries.</li><li><!--block-->Develop your professional skills with access to mentoring, career consulting, and learning programs.</li><li><!--block-->Collaborate with teams around the world and gain international experience through our Global Talent Exchange Program.</li><li><!--block-->Engage in company-wide challenges, awards, sports activities, employee-led social impact and volunteering projects.</li></ul>",
+     "benefits_header": "Why join us",
+     "compensation": null,
+     "compensation_minimum": null,
+     "compensation_maximum": null,
+     "compensation_currency": null,
+     "compensation_frequency": null,
+     "compensation_visible": true,
+     "deadline_at": null,
+     "description": "<div><!--block-->We're looking for a driven and detail-oriented Recruiter to partner with business leaders across our Ride-Hailing and Marketing. As a Recruiter, you'll own the full recruitment lifecycle for our business across Africa, with an initial focus on South Africa and Egypt.&nbsp;<br>You'll work closely with HR Business Partners and hiring managers to deliver consistent, high-quality hiring outcomes. You bring structure, curiosity, and a genuine care for candidate experience to every search, and you're comfortable managing multiple roles in a fast-paced environment.</div>",
+     "employment_type": "full_time",
+     "employment_type_text": "Full Time",
+     "key_responsibilities": "<ul><li><!--block-->Act as a reliable point of contact for hiring managers across Ride-Hailing and Marketing, using market knowledge and data to support hiring decisions and align recruitment activity with business needs.</li><li><!--block-->Own and manage the full recruitment lifecycle (from brief in call to offer), ensuring a timely and positive experience for candidates and hiring managers.</li><li><!--block-->Develop and execute targeted search strategies, proactively sourcing qualified candidates through job boards, LinkedIn, networking, and direct outreach.</li></ul>",
+     "key_responsibilities_header": "Key Responsibilities",
+     "reporting_to": null,
+     "skills_knowledge_expertise": "<ul><li><!--block-->3+ years of recruitment experience, ideally in tech or digital fast-paced international environment.</li><li><!--block-->Experience recruiting for commercial, marketing, or operations roles in South Africa and Egypt, ideally in ride-hailing or mobility.</li><li><!--block-->Ability to build effective relationships with hiring managers and candidates at all levels.</li><li><!--block-->Solid sourcing skills, comfortable going beyond inbound applications to find the right talent.</li></ul>",
+     "skills_knowledge_expertise_header": "Skills, Knowledge & Expertise",
+     "title": "Recruiter",
+     "url": "https://indrive.pinpointhq.com/en/postings/319f51b3-717f-4469-8f10-de123d68e47e",
+     "path": "/en/postings/319f51b3-717f-4469-8f10-de123d68e47e",
+     "workplace_type": "remote",
+     "workplace_type_text": "Fully remote",
+     "job": {
+      "id": "521316",
+      "requisition_id": "5716",
+      "department": {
+       "id": "69547",
+       "name": "Recruitment"
+      },
+      "division": {
+       "id": "14240",
+       "name": "People and Culture"
+      },
+      "structure_custom_group_one": {
+       "id": "13331",
+       "name": "Business Recruitment",
+       "title": "Team"
+      }
+     },
+     "location": {
+      "id": "59422",
+      "city": "Tbilisi",
+      "name": "Georgia",
+      "postal_code": null,
+      "province": "Tbilisi Capital District",
+      "street_address": null
+     }
+    },
+    {
+     "id": "469102",
+     "benefits": "<ul><li><!--block-->Help us challenge injustice by creating fair choices for millions of people across 47 countries.</li><li><!--block-->Develop your professional skills with access to mentoring, career consulting, and learning programs.</li><li><!--block-->Collaborate with teams around the world and gain international experience through our Global Talent Exchange Program.</li><li><!--block-->Engage in company-wide challenges, awards, sports activities, employee-led social impact and volunteering projects.</li></ul>",
+     "benefits_header": "Why join us",
+     "compensation": null,
+     "compensation_minimum": null,
+     "compensation_maximum": null,
+     "compensation_currency": null,
+     "compensation_frequency": null,
+     "compensation_visible": false,
+     "deadline_at": null,
+     "description": "<div><!--block-->We are seeking a Group Lead (Supervisor) it will be responsible for the operational management of a team of users verification agents, ensuring service quality, efficiency, and achievement of key performance metrics. The role combines people management, process control, and data-driven decision-making, while acting as a bridge between frontline operations and business stakeholders.</div><div><!--block--><br></div>",
+     "employment_type": "full_time",
+     "employment_type_text": "Full Time",
+     "key_responsibilities": "<ul><li><!--block-->Direct management of a team of 20-25 support agents</li><li><!--block-->Shift supervision and real-time workload management</li><li><!--block-->Task distribution and queue monitoring to ensure SLA compliance</li><li><!--block-->Workforce planning: scheduling, vacations, and shift coverage</li><li><!--block-->Monitoring and analysis of key KPIs (AHT, SLA productivity, etc.)</li><li><!--block-->Regular 1:1 meetings, performance reviews, and feedback sessions</li><li><!--block-->Identifying performance gaps and implementing improvement plans</li></ul>",
+     "key_responsibilities_header": "Key Responsibilities",
+     "reporting_to": "",
+     "skills_knowledge_expertise": "<ul><li><!--block-->Bachelor’s degree in Management, Business, Data Analysis or related field</li><li><!--block-->Strong leadership and people management skills</li><li><!--block-->Analytical thinking and ability to work with performance metrics</li><li><!--block-->Excellent communication and stakeholder management skills</li><li><!--block-->Problem-solving and decision-making abilities</li><li><!--block-->Advanced user of Google Workspace (Sheets, Docs, Slides)</li><li><!--block-->English proficiency: B1 or higher</li></ul>",
+     "skills_knowledge_expertise_header": "Skills, Knowledge & Expertise",
+     "title": "Drivers Verification Group Lead",
+     "url": "https://indrive.pinpointhq.com/en/postings/a975907e-0387-41b8-8820-6267f0707940",
+     "path": "/en/postings/a975907e-0387-41b8-8820-6267f0707940",
+     "workplace_type": "onsite",
+     "workplace_type_text": "Onsite",
+     "job": {
+      "id": "478618",
+      "requisition_id": "7016",
+      "department": {
+       "id": "62976",
+       "name": "Safety Support Operations"
+      },
+      "division": {
+       "id": "13091",
+       "name": "Customer Service and Experience"
+      },
+      "structure_custom_group_one": {
+       "id": "9856",
+       "name": "Drivers Verification",
+       "title": "Team"
+      }
+     },
+     "location": {
+      "id": "59431",
+      "city": "Mexico City",
+      "name": "Mexico",
+      "postal_code": null,
+      "province": "Mexico City (CDMX)",
+      "street_address": null
+     }
+    },
+    {
+     "id": "428672",
+     "benefits": "<ul><li><!--block-->Help us challenge injustice by creating fair choices for millions of people across 47 countries.</li><li><!--block-->Develop your professional skills with access to mentoring, career consulting, and learning programs.</li><li><!--block-->Collaborate with teams around the world and gain international experience through our Global Talent Exchange Program.</li><li><!--block-->Engage in company-wide challenges, awards, sports activities, employee-led social impact and volunteering projects.</li></ul>",
+     "benefits_header": "Why join us",
+     "compensation": null,
+     "compensation_minimum": null,
+     "compensation_maximum": null,
+     "compensation_currency": null,
+     "compensation_frequency": null,
+     "compensation_visible": false,
+     "deadline_at": null,
+     "description": "<div><!--block-->The QA Load team is responsible for the performance and scalability of services across their entire lifecycle — from Go/No-Go decisions before launch to working with real production traffic. We design and execute load tests, model real-world usage scenarios, identify and eliminate bottlenecks in backend systems, databases, messaging, and infrastructure, and work closely with SRE, DevOps, and product engineering teams.<br><br></div><div><!--block--><br>The role focuses on systematic performance improvement: building load-testing infrastructure, automation and CI/CD quality gate",
+     "employment_type": "full_time",
+     "employment_type_text": "Full Time",
+     "key_responsibilities": "<div><!--block--><strong>Performance Audits &amp; Integration Support:</strong><br><br>Go/No-Go decisions with our stakeholder about launches services before integrating them into our ecosystem and integrations support (audit APIs, web, databases, caches, message brokers)<br><br><strong>Design&amp;Execute Load Tests global strategy:</strong></div><ul><li><!--block-->Modeling of load testing scenarios (load, stress, soak, peak, find max tests), methodology and formation of non-functional requirements for system using k6, JMeter (DSL framework)&nbsp;</li></ul>",
+     "key_responsibilities_header": "Key Responsibilities",
+     "reporting_to": "",
+     "skills_knowledge_expertise": "<ul><li><!--block-->5+ years in Performance/SRE/Load Testing</li><li><!--block-->Strong programming skills in Golang/Kotlin/Java</li><li><!--block-->Strong k6 or JMeter DSL - Performance Testing Mastery: Hands-on expertise with modern load testing tools, especially k6 and/or JMeter (and their scripting DSL). Deep understanding of performance best practice – you know when to apply load testing vs stress testing vs soak testing, and how to interpret the results of each.</li></ul>",
+     "skills_knowledge_expertise_header": "Skills, Knowledge and Expertise",
+     "title": "Senior Performance Engineer",
+     "url": "https://indrive.pinpointhq.com/en/postings/c2de96f0-b778-4996-8814-ae541cd6a669",
+     "path": "/en/postings/c2de96f0-b778-4996-8814-ae541cd6a669",
+     "workplace_type": "hybrid",
+     "workplace_type_text": "Hybrid",
+     "job": {
+      "id": "438055",
+      "requisition_id": "6668",
+      "department": {
+       "id": "62974",
+       "name": "Quality Cluster"
+      },
+      "division": {
+       "id": "12021",
+       "name": "Technology"
+      },
+      "structure_custom_group_one": {
+       "id": "9836",
+       "name": "QA Load Platform",
+       "title": "Team"
+      }
+     },
+     "location": {
+      "id": "59426",
+      "city": "Almaty",
+      "name": "Kazakhstan",
+      "postal_code": null,
+      "province": "Almaty Special District",
+      "street_address": null
+     }
+    }
+   ]
+  }
+ }
+]

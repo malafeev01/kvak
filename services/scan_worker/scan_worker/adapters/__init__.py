@@ -5,6 +5,7 @@ from .comeet import ComeetAdapter
 from .custom import CustomSiteAdapter
 from .greenhouse import GreenhouseAdapter
 from .lever import LeverAdapter
+from .pinpoint import PinpointAdapter
 from .recruitee import RecruiteeAdapter
 from .smartrecruiters import SmartRecruitersAdapter
 from .teamtailor import TeamtailorAdapter
@@ -12,7 +13,7 @@ from .workable import WorkableAdapter
 
 ADAPTERS: dict[str, BaseAdapter] = {a.ats_type: a for a in (
     GreenhouseAdapter(), LeverAdapter(), AshbyAdapter(), WorkableAdapter(), RecruiteeAdapter(),
-    TeamtailorAdapter(), BambooHRAdapter(), SmartRecruitersAdapter(), ComeetAdapter(), CustomSiteAdapter())}
+    TeamtailorAdapter(), BambooHRAdapter(), SmartRecruitersAdapter(), ComeetAdapter(), PinpointAdapter(), CustomSiteAdapter())}
 
 
 def get_adapter(ats_type: str) -> BaseAdapter:

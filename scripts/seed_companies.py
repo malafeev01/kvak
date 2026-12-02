@@ -58,6 +58,7 @@ COMPANIES = [
     # Comeet: board_token = "<company uid>_<token>" (both public, embedded in the company's career page)
     ("MEDvidi",                    "comeet",          "global", "2A.003_A2346F51E6946F55B3B511832AFA23288CA23", "healthtech", None, "https://medvidi.com/careers/"),
     ("Plus500",                    "comeet",          "global", "A1.00F_1AF6BCA1AF27A1A35E86B6BC50D0", "fintech", "Limassol", "https://careers.plus500.com/"),
+    ("inDrive",                    "pinpoint",        "global", "indrive",               "mobility",     "Limassol", "https://indrive.pinpointhq.com/"),
     # own career pages (ats_type=custom, board_token = scraper key in scan_worker/adapters/sites):
     ("Playrix",                    "custom", "global", "playrix",       "gamedev",  "Limassol", "https://playrix.com/job/open"),
     ("Nexters (GDEV)",             "custom", "global", "nexters",       "gamedev",  "Limassol", "https://www.nexters.com/careers/"),
