@@ -1,6 +1,6 @@
 import unittest
 
-from bot.commands import parse_command
+from bot.commands import command_args, format_results, like_pattern, parse_command, parse_query, rank_results
 from kvak_common.relevance import is_relevant
 
 # (location, work_mode) pairs taken from real vacancies
@@ -52,6 +52,43 @@ class BotCommandsTest(unittest.TestCase):
         self.assertIsNone(parse_command("", "KvakBot"))
         self.assertIsNone(parse_command(None, "KvakBot"))
         self.assertIsNone(parse_command("/", "KvakBot"))
+
+
+class BotSearchTest(unittest.TestCase):
+    def test_parse_query(self):
+        self.assertEqual(parse_query("Senior  Python"), ["senior", "python"])
+        self.assertEqual(parse_query("C++ / C# .NET node.js"), ["c++", "c#", "net", "node.js"])
+        self.assertEqual(parse_query("a, b; dev dev"), ["dev"])
+        self.assertEqual(parse_query("Разработчик"), ["разработчик"])
+        self.assertEqual(len(parse_query("one two three four five six seven")), 5)
+        self.assertEqual(parse_query("!!! ?"), [])
+
+    def test_command_args(self):
+        self.assertEqual(command_args("/search senior python"), "senior python")
+        self.assertEqual(command_args("/search"), "")
+
+    def test_like_pattern_is_literal(self):
+        self.assertEqual(like_pattern("100%_x"), "%100\\%\\_x%")
+
+    def test_rare_word_in_title_ranks_first(self):
+        # query "senior python": "senior" is in most titles, "python" in few
+        rows = [{"title": f"Senior {i}", "hits": [True, False], "first_seen_at": 10} for i in range(5)]
+        rows.append({"title": "Python Developer", "hits": [False, True], "first_seen_at": 1})
+        rows.append({"title": "Senior Python", "hits": [True, True], "first_seen_at": 0})
+        ranked = [r["title"] for r in rank_results(rows)]
+        self.assertEqual(ranked[:2], ["Senior Python", "Python Developer"])
+        self.assertEqual(rank_results([]), [])
+
+    def test_format_results(self):
+        row = {"company": "Wargaming", "title": "Python <Dev>", "location": "Nicosia", "work_mode": None,
+               "url": "https://x/1"}
+        msgs = format_results("python <b>", [row] * 2, 21)
+        self.assertIn("«python &lt;b&gt;»: 21 вакансия", msgs[0])
+        self.assertIn("Python &lt;Dev&gt;", msgs[0])
+        self.assertIn("Показаны 2", msgs[-1])
+        self.assertIn("ничего не нашлось", format_results("zzz", [], 0)[0])
+        self.assertIn("3 вакансии", format_results("q", [row] * 3, 3)[0])
+        self.assertIn("12 вакансий", format_results("q", [row] * 12, 12)[0])
 
 
 if __name__ == "__main__":

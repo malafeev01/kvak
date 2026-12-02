@@ -28,7 +28,7 @@ scheduler ──(1 message per company)──▶ [scan.company] ──▶ scan_w
 | `scheduler` | on a timer, creates a run (`scan_runs` + `scan_run_items`) and publishes the messages; takes no further part |
 | `scan_worker` | downloads a company's vacancies (ATS adapter), reconciles them with the DB, writes versions/events, closes its item; the last worker moves the run to `completed`/`partial` and publishes `scan.run.completed` |
 | `notifier` | on `run.completed`, picks the relevant new vacancies (see below), builds the digest and sends it to every active subscriber |
-| `bot` | Telegram bot (long polling, one replica): `/start` subscribes a chat, `/stop` unsubscribes, `/status`; blocking the bot or removing it from a group also unsubscribes |
+| `bot` | Telegram bot (long polling, one replica): `/start` subscribes a chat, `/stop` unsubscribes, `/status`, search by text or `/search`; blocking the bot or removing it from a group also unsubscribes |
 | `watchdog` | closes stuck runs after a timeout and re-sends lost `run.completed` messages |
 | `api` | FastAPI: `/companies`, `/vacancies`, `/runs`, `/companies/{id}/stats`, `POST /runs` |
 
@@ -49,7 +49,12 @@ Only relevant vacancies go into the digest (`kvak_common/relevance.py`):
   because it means "you have to live there";
 - with no location at all: remote vacancies, or the company's own city is in Cyprus.
 
-The other vacancies are still stored and visible in the API, they are just not sent. Delivery is tracked per chat
+The other vacancies are still stored and visible in the API, they are just not sent.
+
+**Search.** In a private chat any text is a search query (`python`, `devops limassol`, `c++`); in groups use
+`/search python`. It looks through open relevant vacancies: every word must be found in the title, company,
+department, location or description. Matches outside the description rank higher, and rarer words weigh more
+(for "senior python" a Python Developer beats a Senior Analyst who only mentions Python). Up to 15 results. Delivery is tracked per chat
 (`digest_deliveries`), so a crash mid-broadcast resends only to the chats that did not get the digest yet.
 
 ## Running

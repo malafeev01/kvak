@@ -1,4 +1,4 @@
-"""Telegram bot: anyone can /start to subscribe to the digest and /stop to unsubscribe.
+"""Telegram bot: anyone can /start to subscribe to the digest and /stop to unsubscribe, and search open vacancies.
 
 Long polling (getUpdates), so no public URL is needed. Run exactly one replica: Telegram rejects a second
 concurrent getUpdates with 409 Conflict.
@@ -12,9 +12,12 @@ import httpx
 from kvak_common.config import get_settings
 from kvak_common.db import create_pool
 from kvak_common.logging_setup import setup_logging
+from kvak_common.relevance import is_relevant
 from kvak_common.telegram import ChatUnavailable, TelegramClient, TelegramError
 
-from .commands import ALREADY, HELP, NOT_SUBSCRIBED, STOPPED, WELCOME, parse_command
+from .commands import (ALREADY, HELP, NOT_SUBSCRIBED, SEARCH_LIMIT, SEARCH_TOO_SHORT, SEARCH_USAGE, STOPPED,
+                       WELCOME, command_args, format_results, like_pattern, parse_command, parse_query,
+                       rank_results)
 
 log = logging.getLogger("bot")
 
@@ -45,6 +48,41 @@ async def is_subscribed(pool, chat_id: int) -> bool:
     return bool(await pool.fetchval("SELECT active FROM subscribers WHERE chat_id = $1", chat_id))
 
 
+async def search(pool, words: list[str]) -> tuple[list[dict], int]:
+    """Open relevant vacancies where every word is found (description included), ranked by rank_results.
+    Returns (top rows, total)."""
+    args = [like_pattern(w) for w in words]
+    fields = "v.title ILIKE ${i} OR c.name ILIKE ${i} OR coalesce(v.department, '') ILIKE ${i}" \
+             " OR coalesce(v.location, '') ILIKE ${i}"
+    hits = ", ".join("(" + fields.format(i=i) + ")" for i in range(1, len(args) + 1))
+    where = " AND ".join(f"({fields.format(i=i)} OR coalesce(ver.description, '') ILIKE ${i})"
+                         for i in range(1, len(args) + 1))
+    rows = await pool.fetch(
+        f"""SELECT c.name AS company, c.city, v.title, v.location, v.work_mode, v.url, v.first_seen_at,
+                   ARRAY[{hits}] AS hits
+            FROM vacancies v
+            JOIN companies c ON c.id = v.company_id
+            LEFT JOIN vacancy_versions ver ON ver.vacancy_id = v.id AND ver.valid_to IS NULL
+            WHERE v.closed_at IS NULL AND {where}
+            LIMIT 2000""", *args)
+    found = rank_results([dict(r) for r in rows if is_relevant(r["location"], r["work_mode"], r["city"])])
+    return found[:SEARCH_LIMIT], len(found)
+
+
+async def reply_search(pool, tg: TelegramClient, chat_id: int, query: str) -> None:
+    if not query.strip():
+        await tg.send_message(chat_id, SEARCH_USAGE)
+        return
+    words = parse_query(query)
+    if not words:
+        await tg.send_message(chat_id, SEARCH_TOO_SHORT)
+        return
+    rows, total = await search(pool, words)
+    log.info("search %r: %d found", " ".join(words), total)
+    for m in format_results(query[:100], rows, total):
+        await tg.send_message(chat_id, m)
+
+
 async def handle_update(pool, tg: TelegramClient, bot_username: str, update: dict) -> None:
     member = update.get("my_chat_member")
     if member:   # the bot was blocked by a user or removed from a group
@@ -59,8 +97,9 @@ async def handle_update(pool, tg: TelegramClient, bot_username: str, update: dic
     chat = msg["chat"]
     cmd = parse_command(msg.get("text"), bot_username)
     if cmd is None:
-        if chat.get("type") == "private" and msg.get("text"):
-            await tg.send_message(chat["id"], HELP)
+        # in a private chat any text is a search query; in groups only /search, to stay quiet
+        if chat.get("type") == "private" and msg.get("text") and not msg["text"].startswith("/"):
+            await reply_search(pool, tg, chat["id"], msg["text"])
         return
 
     if cmd == "start":
@@ -73,6 +112,8 @@ async def handle_update(pool, tg: TelegramClient, bot_username: str, update: dic
         if gone:
             log.info("unsubscribed chat %s", chat["id"])
         await tg.send_message(chat["id"], STOPPED if gone else NOT_SUBSCRIBED)
+    elif cmd in ("search", "find"):
+        await reply_search(pool, tg, chat["id"], command_args(msg["text"]))
     elif cmd == "status":
         await tg.send_message(chat["id"], ALREADY if await is_subscribed(pool, chat["id"]) else NOT_SUBSCRIBED)
     else:
@@ -86,6 +127,7 @@ async def poll(pool, tg: TelegramClient, stop: asyncio.Event) -> None:
     await tg.call("setMyCommands", commands=[
         {"command": "start", "description": "Подписаться на новые вакансии"},
         {"command": "stop", "description": "Отписаться"},
+        {"command": "search", "description": "Поиск по открытым вакансиям"},
         {"command": "status", "description": "Статус подписки"},
     ])
     log.info("bot @%s is polling", bot_username)
