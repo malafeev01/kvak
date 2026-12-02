@@ -1,6 +1,6 @@
 import unittest
 
-from bot.commands import command_args, format_results, like_pattern, parse_command, parse_query, rank_results
+from bot.commands import command_args, format_companies, format_results, like_pattern, parse_command, parse_query, rank_results
 from kvak_common.relevance import is_relevant
 
 # (location, work_mode) pairs taken from real vacancies
@@ -89,6 +89,26 @@ class BotSearchTest(unittest.TestCase):
         self.assertIn("ничего не нашлось", format_results("zzz", [], 0)[0])
         self.assertIn("3 вакансии", format_results("q", [row] * 3, 3)[0])
         self.assertIn("12 вакансий", format_results("q", [row] * 12, 12)[0])
+
+
+class BotCompaniesTest(unittest.TestCase):
+    def test_format_companies(self):
+        rows = [{"name": "A&B", "careers_url": "https://a.b/?x=1&y=2", "open_count": 3},
+                {"name": "NoSite", "careers_url": None, "open_count": 0}]
+        msg = format_companies(rows)
+        self.assertEqual(len(msg), 1)
+        self.assertIn("Слежу за 2 компаниями. Открыто подходящих вакансий: 3.", msg[0])
+        self.assertIn('<a href="https://a.b/?x=1&amp;y=2">A&amp;B</a>: 3', msg[0])
+        self.assertIn("• NoSite: 0", msg[0])
+        self.assertIn("за 1 компанией", format_companies(rows[:1])[0])
+
+    def test_split_long_list(self):
+        rows = [{"name": f"Company {i}", "careers_url": "https://example.com/" + "x" * 80, "open_count": i}
+                for i in range(100)]
+        msgs = format_companies(rows)
+        self.assertGreater(len(msgs), 1)
+        self.assertTrue(all(len(m) <= 3800 for m in msgs))
+        self.assertEqual(sum(m.count("• ") for m in msgs), 100)
 
 
 if __name__ == "__main__":

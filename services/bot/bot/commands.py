@@ -6,20 +6,25 @@ from typing import Mapping, Sequence
 
 from kvak_common.digest import build_digest
 
-WELCOME = ("🐸 Ква! Вы подписаны на рассылку новых IT-вакансий.\n\n"
-           "Присылаю вакансии на Кипре и удалённые, на которые можно выйти с Кипра. "
-           "Рассылка приходит после каждого сканирования, если появилось что-то новое.\n\n"
-           "Искать среди открытых вакансий: просто напишите, что ищете, например <code>python</code> "
-           "или <code>senior frontend</code>.\n"
-           "/stop — отписаться")
-ALREADY = "Вы уже подписаны. /stop — отписаться."
-STOPPED = "Вы отписались от рассылки. /start — подписаться снова."
+_USAGE = ("<b>Как пользоваться</b>\n"
+          "🔔 <b>Рассылка.</b> После каждого сканирования (примерно раз в полчаса) присылаю новые вакансии, "
+          "если они появились. Только вакансии с офисом на Кипре и удалёнка, на которую можно выйти с Кипра.\n"
+          "🔎 <b>Поиск.</b> Напишите мне, что ищете, и я покажу подходящие открытые вакансии: "
+          "<code>python</code>, <code>senior frontend</code>, <code>devops limassol</code>, <code>c++</code>. "
+          "Ищите по-английски: вакансии почти все на английском. В группе: <code>/search python</code>.\n"
+          "🏢 <b>Компании.</b> /companies покажет, за какими компаниями я слежу и сколько у них открыто "
+          "подходящих вакансий.\n\n"
+          "<b>Команды</b>\n"
+          "/search — поиск по вакансиям\n"
+          "/companies — список компаний\n"
+          "/status — статус подписки\n"
+          "/stop — отписаться от рассылки\n"
+          "/help — эта справка")
+WELCOME = "🐸 Ква! Вы подписаны на рассылку новых IT-вакансий на Кипре.\n\n" + _USAGE
+HELP = "🐸 Kvak следит за вакансиями IT-компаний на Кипре.\n\n" + _USAGE + "\n/start — подписаться на рассылку"
+ALREADY = "Вы уже подписаны. /stop — отписаться, /help — как пользоваться."
+STOPPED = "Вы отписались от рассылки. Поиск и /companies продолжают работать. /start — подписаться снова."
 NOT_SUBSCRIBED = "Вы не подписаны. /start — подписаться."
-HELP = ("🐸 Kvak присылает новые IT-вакансии компаний на Кипре: офис на Кипре или удалёнка.\n\n"
-        "Поиск: напишите, что ищете, например <code>python</code>, <code>devops limassol</code>, "
-        "<code>wargaming</code>. В группе: <code>/search python</code>.\n\n"
-        "/start — подписаться на рассылку\n/stop — отписаться\n/status — статус подписки\n"
-        "/search — поиск по открытым вакансиям")
 SEARCH_USAGE = "Напишите, что искать: <code>/search python</code>"
 SEARCH_TOO_SHORT = "Слишком короткий запрос: нужно хотя бы одно слово из двух букв."
 
@@ -57,6 +62,27 @@ def parse_query(text: str) -> list[str]:
 def like_pattern(word: str) -> str:
     """ILIKE pattern that matches the word literally (user input must not inject % or _)."""
     return "%" + word.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+
+
+def format_companies(rows: Sequence[Mapping], max_len: int = 3800) -> list[str]:
+    """rows: name, careers_url, open_count (relevant open vacancies). One line per company, split at the limit."""
+    total = sum(r["open_count"] for r in rows)
+    header = (f"🏢 Слежу за {len(rows)} " + _plural(len(rows), "компанией", "компаниями", "компаниями")
+              + f". Открыто подходящих вакансий: {total}.")
+    lines = []
+    for r in rows:
+        name = html.escape(r["name"])
+        if r.get("careers_url"):
+            name = f'<a href="{html.escape(r["careers_url"], quote=True)}">{name}</a>'
+        lines.append(f"• {name}: {r['open_count']}")
+    messages, chunk = [], header + "\n"
+    for line in lines:
+        if len(chunk) + len(line) + 1 > max_len:
+            messages.append(chunk.rstrip())
+            chunk = ""
+        chunk += "\n" + line if chunk else line
+    messages.append(chunk.rstrip())
+    return messages
 
 
 def rank_results(rows: list[dict]) -> list[dict]:

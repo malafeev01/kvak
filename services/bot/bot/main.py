@@ -16,7 +16,7 @@ from kvak_common.relevance import is_relevant
 from kvak_common.telegram import ChatUnavailable, TelegramClient, TelegramError
 
 from .commands import (ALREADY, HELP, NOT_SUBSCRIBED, SEARCH_LIMIT, SEARCH_TOO_SHORT, SEARCH_USAGE, STOPPED,
-                       WELCOME, command_args, format_results, like_pattern, parse_command, parse_query,
+                       WELCOME, command_args, format_companies, format_results, like_pattern, parse_command, parse_query,
                        rank_results)
 
 log = logging.getLogger("bot")
@@ -69,6 +69,21 @@ async def search(pool, words: list[str]) -> tuple[list[dict], int]:
     return found[:SEARCH_LIMIT], len(found)
 
 
+async def company_list(pool) -> list[dict]:
+    """Monitored companies (not disabled) with the number of open vacancies that pass the relevance filter."""
+    companies = await pool.fetch(
+        "SELECT id, name, careers_url, city FROM companies WHERE status <> 'disabled' ORDER BY lower(name)")
+    vacancies = await pool.fetch(
+        "SELECT company_id, location, work_mode FROM vacancies WHERE closed_at IS NULL")
+    city = {c["id"]: c["city"] for c in companies}
+    counts: dict[int, int] = {}
+    for v in vacancies:
+        if v["company_id"] in city and is_relevant(v["location"], v["work_mode"], city[v["company_id"]]):
+            counts[v["company_id"]] = counts.get(v["company_id"], 0) + 1
+    return [{"name": c["name"], "careers_url": c["careers_url"], "open_count": counts.get(c["id"], 0)}
+            for c in companies]
+
+
 async def reply_search(pool, tg: TelegramClient, chat_id: int, query: str) -> None:
     if not query.strip():
         await tg.send_message(chat_id, SEARCH_USAGE)
@@ -114,6 +129,9 @@ async def handle_update(pool, tg: TelegramClient, bot_username: str, update: dic
         await tg.send_message(chat["id"], STOPPED if gone else NOT_SUBSCRIBED)
     elif cmd in ("search", "find"):
         await reply_search(pool, tg, chat["id"], command_args(msg["text"]))
+    elif cmd == "companies":
+        for m in format_companies(await company_list(pool)):
+            await tg.send_message(chat["id"], m)
     elif cmd == "status":
         await tg.send_message(chat["id"], ALREADY if await is_subscribed(pool, chat["id"]) else NOT_SUBSCRIBED)
     else:
@@ -128,7 +146,9 @@ async def poll(pool, tg: TelegramClient, stop: asyncio.Event) -> None:
         {"command": "start", "description": "Подписаться на новые вакансии"},
         {"command": "stop", "description": "Отписаться"},
         {"command": "search", "description": "Поиск по открытым вакансиям"},
+        {"command": "companies", "description": "За какими компаниями слежу"},
         {"command": "status", "description": "Статус подписки"},
+        {"command": "help", "description": "Как пользоваться"},
     ])
     log.info("bot @%s is polling", bot_username)
 

@@ -28,7 +28,7 @@ scheduler ──(1 message per company)──▶ [scan.company] ──▶ scan_w
 | `scheduler` | on a timer, creates a run (`scan_runs` + `scan_run_items`) and publishes the messages; takes no further part |
 | `scan_worker` | downloads a company's vacancies (ATS adapter), reconciles them with the DB, writes versions/events, closes its item; the last worker moves the run to `completed`/`partial` and publishes `scan.run.completed` |
 | `notifier` | on `run.completed`, picks the relevant new vacancies (see below), builds the digest and sends it to every active subscriber |
-| `bot` | Telegram bot (long polling, one replica): `/start` subscribes a chat, `/stop` unsubscribes, `/status`, search by text or `/search`; blocking the bot or removing it from a group also unsubscribes |
+| `bot` | Telegram bot (long polling, one replica): `/start` subscribes a chat, `/stop` unsubscribes, `/status`, `/help`, search by text or `/search`, `/companies` (monitored companies with their open relevant vacancies); blocking the bot or removing it from a group also unsubscribes |
 | `watchdog` | closes stuck runs after a timeout and re-sends lost `run.completed` messages |
 | `api` | FastAPI: `/companies`, `/vacancies`, `/runs`, `/companies/{id}/stats`, `POST /runs` |
 
