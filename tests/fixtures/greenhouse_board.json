@@ -1,0 +1,38 @@
+{
+  "jobs": [
+    {
+      "id": 7001,
+      "title": "Senior Frontend Engineer (Angular)",
+      "updated_at": "2026-11-10T09:30:00-05:00",
+      "first_published": "2026-11-01T08:00:00-05:00",
+      "location": {"name": "Limassol, Cyprus (Hybrid)"},
+      "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/7001",
+      "departments": [{"id": 1, "name": "Engineering"}],
+      "content": "&lt;p&gt;We build trading tools.&lt;/p&gt;&lt;h3&gt;Requirements&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;p&gt;5+ years of Angular&lt;/p&gt;&lt;/li&gt;&lt;li&gt;TypeScript &amp;amp; RxJS&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Nice to have:&amp;nbsp;Docker&lt;/p&gt;"
+    },
+    {
+      "id": 7002,
+      "title": "Backend Engineer, Python",
+      "updated_at": "2026-11-12T10:00:00Z",
+      "location": {"name": "Remote - EU"},
+      "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/7002",
+      "departments": [],
+      "content": "&lt;p&gt;Build APIs with FastAPI.&lt;/p&gt;"
+    },
+    {
+      "id": 7003,
+      "title": "Office Manager",
+      "updated_at": "2026-11-12T10:00:00Z",
+      "location": null,
+      "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/7003",
+      "departments": [{"id": 2, "name": "Operations"}, {"id": 3, "name": "Other"}],
+      "content": ""
+    },
+    {
+      "id": 7004,
+      "title": "",
+      "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/7004"
+    }
+  ],
+  "meta": {"total": 4}
+}

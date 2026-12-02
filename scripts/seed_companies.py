@@ -1,0 +1,101 @@
+"""Insert example companies (idempotent).
+
+Source: research of Cyprus IT companies; the list mirrors the companies table of the running
+instance, so every token was confirmed by a successful scan.
+
+    docker compose run --rm api python scripts/seed_companies.py
+"""
+import argparse
+import asyncio
+
+import asyncpg
+
+from kvak_common.config import get_settings
+
+# name, ats_type, ats_region, board_token, domain, city, careers_url
+# Mirrors the production companies table (all verified against the live boards).
+COMPANIES = [
+    ("Wargaming",                  "greenhouse",      "global", "wargamingen",           "gamedev",      "Nicosia",  "https://job-boards.greenhouse.io/wargamingen"),
+    ("Exness",                     "greenhouse",      "global", "exnessgloballimited",   "fintech",      "Limassol", "https://job-boards.eu.greenhouse.io/exnessgloballimited"),
+    ("JetBrains",                  "greenhouse",      "global", "jetbrains",             "devtools",     "Limassol", "https://job-boards.greenhouse.io/jetbrains"),
+    ("XM",                         "lever",           "eu",     "xm",                    "fintech",      "Limassol", "https://jobs.eu.lever.co/xm"),
+    ("KTO",                        "lever",           "eu",     "kto",                   "igaming",      "Limassol", "https://jobs.eu.lever.co/kto"),
+    ("Capital.com",                "lever",           "global", "capital",               "fintech",      "Limassol", "https://jobs.lever.co/capital"),
+    ("Volka Games",                "teamtailor",      "global", "volka",                 "gamedev",      "Limassol", "https://volka.teamtailor.com/jobs"),
+    ("Canonical",                  "greenhouse",      "global", "canonical",             "software",     "Nicosia",  "https://boards.greenhouse.io/canonical"),
+    ("Kraken",                     "ashby",           "global", "kraken.com",            "crypto",       "Cyprus",   "https://jobs.ashbyhq.com/kraken.com"),
+    ("Fayara",                     "ashby",           "global", "fayaracareers",         "outsource",    "Limassol", "https://jobs.ashbyhq.com/fayaracareers"),
+    ("Etoro",                      "greenhouse",      "global", "etoroltd",              "fintech",      None,       "https://www.etoro.com/about/careers/"),
+    ("BrainRocket",                "greenhouse",      "global", "brainrocketltd",        "igaming",      None,       "https://job-boards.eu.greenhouse.io/brainrocketltd"),
+    ("TradingView",                "teamtailor",      "global", "tradingview",           "Fintech",      "Limassol", "https://www.tradingview.com/careers/"),
+    ("Mayflower",                  "recruitee",       "global", "mayflower",             "IT outsource", None,       "https://mayflower.work/vacancies"),
+    ("Aloplay",                    "bamboohr",        "global", "aloplay",               "IGaming",      None,       "https://aloplay.com/careers/"),
+    ("ZeptoLab",                   "workable",        "global", "zeptolab",              "GameDev",      None,       "https://apply.workable.com/zeptolab/"),
+    ("Kpler",                      "lever",           "global", "kpler",                 "IT outsource", None,       "https://jobs.lever.co/kpler?location=Cyprus"),
+    ("Scorewarrior",               "ashby",           "global", "scorewarrior",          "GameDev",      None,       "https://jobs.ashbyhq.com/scorewarrior/"),
+    ("Paybl",                      "workable",        "global", "payabl",                "Fintech",      None,       "https://apply.workable.com/payabl/"),
+    ("MUFG",                       "smartrecruiters", "global", "MUFGInvestorServices",  "Fintech",      None,       "https://careers.smartrecruiters.com/MUFGInvestorServices"),
+    ("Libertex Europe",            "workable",        "global", "libertexgroup",         "Fintech",      None,       "https://apply.workable.com/libertexgroup/"),
+    ("Pepperstone",                "workable",        "global", "pepperstone",           "Fintech",      None,       "https://apply.workable.com/pepperstone/"),
+    ("Brainforce",                 "workable",        "global", "brainforce",            "IT outsource", None,       "https://apply.workable.com/brainforce/"),
+    ("Outfit7",                    "greenhouse",      "global", "outfit7",               "GameDev",      None,       "https://job-boards.greenhouse.io/outfit7"),
+    ("Belka Games",                "greenhouse",      "global", "tripledotstudios",      "GameDev",      None,       "https://job-boards.eu.greenhouse.io/tripledotstudios"),
+    ("Playtech Services (Cyprus)", "smartrecruiters", "global", "Playtech",              "IGaming",      None,       "https://careers.smartrecruiters.com/Playtech"),
+    ("Workato",                    "greenhouse",      "global", "workato",               "Product",      None,       "https://job-boards.greenhouse.io/workato"),
+    ("Quadcode",                   "lever",           "eu",     "quadcode",              "Product",      None,       "https://jobs.eu.lever.co/quadcode"),
+    ("FxPro",                      "greenhouse",      "global", "fxpro",                 "Fintech",      None,       "https://job-boards.eu.greenhouse.io/fxpro"),
+    ("FP Markets",                 "workable",        "global", "fpmarkets",             "Fintech",      None,       "https://apply.workable.com/fpmarkets/"),
+    ("Azul (Zulu OpenJDK)",        "lever",           "global", "azul",                  "Product",      None,       "https://jobs.lever.co/azul"),
+    ("Zeal Holdings",              "workable",        "global", "zealgroup",             "Fintech",      None,       "https://apply.workable.com/zealgroup/"),
+    ("Easybrain",                  "lever",           "global", "easybrain",             "gamedev",      "Limassol", "https://jobs.lever.co/easybrain"),
+    ("Kairostek",                  "teamtailor",      "global", "career.kairostek.ai",   None,           "Limassol", "https://career.kairostek.ai/jobs"),
+    ("Xenithpay",                  "teamtailor",      "global", "careers.xenithpay.com", "fintech",      None,       "https://careers.xenithpay.com/jobs"),
+    ("Soft2Bet",                   "greenhouse",      "global", "soft2bet",              "igaming",      "Limassol", "https://job-boards.greenhouse.io/soft2bet"),
+    ("Sumsub",                     "teamtailor",      "global", "careers.sumsub.com",    "fintech",      "Limassol", "https://careers.sumsub.com/jobs"),
+    ("JustMarkets",                "greenhouse",      "global", "justmarkets",           "fintech",      "Limassol", "https://job-boards.greenhouse.io/justmarkets"),
+    ("Exante",                     "greenhouse",      "global", "xntltd",                "fintech",      "Limassol", "https://job-boards.eu.greenhouse.io/xntltd"),
+    ("Tototheo",                   "bamboohr",        "global", "tototheo",              "maritime-tech", "Limassol", "https://tototheo.bamboohr.com/careers/"),
+    # Comeet: board_token = "<company uid>_<token>" (both public, embedded in the company's career page)
+    ("MEDvidi",                    "comeet",          "global", "2A.003_A2346F51E6946F55B3B511832AFA23288CA23", "healthtech", None, "https://medvidi.com/careers/"),
+    ("Plus500",                    "comeet",          "global", "A1.00F_1AF6BCA1AF27A1A35E86B6BC50D0", "fintech", "Limassol", "https://careers.plus500.com/"),
+    # own career pages (ats_type=custom, board_token = scraper key in scan_worker/adapters/sites):
+    ("Playrix",                    "custom", "global", "playrix",       "gamedev",  "Limassol", "https://playrix.com/job/open"),
+    ("Nexters (GDEV)",             "custom", "global", "nexters",       "gamedev",  "Limassol", "https://www.nexters.com/careers/"),
+    ("WiseBits",                   "custom", "global", "wisebits",      "software", "Limassol", "https://wisebits.com/#positions"),
+    ("Spotware Systems (cTrader)", "custom", "global", "spotware",      "fintech",  "Limassol", "https://careers.spotware.com/jobs"),
+    ("FXBO",                       "custom", "global", "fxbo",          "fintech",  "Limassol", "https://careers.fxbo.com/careers"),
+    ("G5 Games",                   "custom", "global", "g5",            "gamedev",  "Limassol", "https://jobs.g5.com/cyprus"),
+    ("Amdocs",                     "custom", "global", "amdocs-cyprus", "software", "Limassol", "https://jobs.amdocs.com/careers?location=Cyprus"),
+    ("Bolt",                       "custom", "global", "bolt",          "mobility", None,       "https://bolt.eu/en/careers/positions/"),
+    # not added: CFI (cfi.trade answers with a Cloudflare JS challenge), Mitrade (no own job list: LinkedIn/Seek only),
+    # 3CX (Odoo job page at ops.3cx.com/jobs, empty at the moment: no markup to write a scraper against)
+]
+
+# Small public boards (not Cyprus) to try each adapter on real data:  python scripts/seed_companies.py --smoke
+SMOKE = [
+    ("[smoke] Hugging Face", "workable",   "global", "huggingface", None, None, "https://apply.workable.com/huggingface/"),
+    ("[smoke] bunq",         "recruitee",  "global", "bunq",        None, None, "https://careers.bunq.com/"),
+    ("[smoke] Proxima",      "teamtailor", "global", "proxima",     None, None, "https://proxima.teamtailor.com/jobs"),
+]
+
+
+async def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--smoke", action="store_true", help="add small public boards to test the adapters")
+    companies = COMPANIES + (SMOKE if parser.parse_args().smoke else [])
+    conn = await asyncpg.connect(get_settings().database_url)
+    try:
+        inserted = 0
+        for name, ats, region, token, domain, city, url in companies:
+            status = await conn.execute(
+                """INSERT INTO companies (name, ats_type, ats_region, board_token, domain, city, careers_url)
+                   VALUES ($1,$2,$3,$4,$5,$6,$7) ON CONFLICT (ats_type, ats_region, board_token) DO NOTHING""",
+                name, ats, region, token, domain, city, url)
+            inserted += status.endswith("1")
+        print(f"inserted {inserted} new companies, {len(companies) - inserted} already existed")
+    finally:
+        await conn.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

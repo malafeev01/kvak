@@ -1,0 +1,286 @@
+[
+ {
+  "url": "POST https://playrix.com/api/v1/index.php?action=job/getList",
+  "status": 200,
+  "json": {
+   "action": "job/getList",
+   "success": true,
+   "items": [
+    {
+     "id": 54703,
+     "sort": 1,
+     "name": "Lead Software Engineer (Gameplay)",
+     "code": "lead-software-engineer-c-gameplay",
+     "parentId": 105,
+     "previewText": "",
+     "sectionId": [
+      105
+     ],
+     "dateUpdate": "2026-11-09 17:32:13",
+     "isHidden": false,
+     "isShowDisclaimer": true,
+     "isShowPerks": true,
+     "isShowPerksAfterTrial": false,
+     "offerId": "#56pv7",
+     "titleMsg": "Lead Software Engineer (Gameplay)",
+     "timeFormat": "",
+     "responsibilities": "<ul>\r\n\t<li>\r\n\t<p>\r\n\t\t People management: responsible for development, hiring/firing, team evaluation&nbsp;&nbsp;\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Development of processes within teams (both at the team level and at the project level), including the implementation and scaling of AI practices\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Producing: solving complex technical problems on projects, developing solution architecture and ensuring rapid implementation\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Supervising the stability and quality of game software\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Carrying out code review and design review\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Programming and refactoring of game logic\r\n\t</p>\r\n </li>\r\n</ul>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n <br>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n <br>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n <br>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n <br>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n<br>",
+     "requirements": "<ul>\r\n\t<li>\r\n\t<p>\r\n\t\t At least 3 years of experience in developing commercial projects in C++ and/or Unity\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Experience in developing projects released in production\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t At least one year of experience managing a team of programmers (3+ people)\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t An understanding of AI infrastructure and modern tools, and the ability to integrate them into the development process\r\n\t</p>\r\n </li>\r\n</ul>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n <br>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n <br>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n <br>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n <br>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n<br>",
+     "ourStack": "<ul>\r\n\t<li>\r\n\t<p>\r\n\t\t Languages: C++, and Lua and Python for single tasks\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Graphics: OpenGL ES and Metal&nbsp;\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Our own engine, similar to Unity or Unreal, which we are constantly developing (<a href=\"https://habr.com/ru/companies/playrix/articles/584804/\">read about our engine here</a>)\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Advanced CI/CD, automated testing, code review processes and much more\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t AI: Claude, Cursor, and Codex with configured repository rules, a growing catalog of specialized skills, and agentic modes for specific tasks. MCP integrations with internal infrastructure (GitHub, Asana, Amplitude, etc.). Agentic workflows cover the entire cycle—from generating game elements and automated tests to automatically creating and reviewing PRs\r\n\t</p>\r\n </li>\r\n</ul>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n <br>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n <br>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n <br>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n <br>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n<br>",
+     "roleAbout": "<p>\r\n\t To improve the quality of our products and take them to the next level, we're building an <b>AI-first culture</b> within our engineering teams. This means developing agentic workflows, implementing new tools, measuring <b>gains in development speed</b>, and paying special attention to the quality of the results. That's why we're looking for <b>top-level engineers</b> ready to support and develop these practices with us.\r\n</p>\r\n<p>\r\n</p>\r\n<p>\r\n\t Experience in C++ and/or game development is not at all necessary—we have an excellent adaptation system that facilitates a comfortable transition for beginners from Unity and other industries.\r\n</p>\r\n<p>\r\n\t The <b>Lead Software Engineer </b>drives the technical development of a product. This person leads and develops the team across architecture, quality, development culture, and engineering practices.<br>\r\n</p>\r\n<p>\r\n <b>In each project we have the following areas:&nbsp;</b>\r\n</p>\r\n<ul>\r\n\t<li>\r\n\t<p>\r\n\t\t Feature: develop events and mini-games from scratch (ranging from various competitions to mini-games like Merge)\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Technical: optimization, technical stability support, SDK (reducing loading speed, memory consumption, etc.)\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Match-3 and meta: working with graphics and basic mechanics of the game (adding new functionality, refactoring and optimization)\r\n\t</p>\r\n </li>\r\n</ul>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n <br>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n <br>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n <br>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n <br>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n<br>",
+     "preferred": "<div>\r\n\t<ul>\r\n\t\t<li>\r\n\t\t<p>\r\n\t\t\t Confident knowledge of modern C++ 14/17 standards, as well as STL\r\n\t\t</p>\r\n </li>\r\n\t\t<li>\r\n\t\t<p>\r\n\t\t\t Experience working with popular game engines (Unity, Unreal, Godot, Cocos2D, Defold, etc.)\r\n\t\t</p>\r\n </li>\r\n\t\t<li>\r\n\t\t<p>\r\n\t\t\t Experience developing casual mobile games\r\n\t\t</p>\r\n </li>\r\n\t</ul>\r\n <br>\r\n <br>\r\n\t<h2>How we work with AI:</h2>\r\n <br>\r\n\t<ul>\r\n\t\t<li>\r\n\t\t<p>\r\n <b>AI is an engineering standard on our team, not an option.</b> We use it daily in development—from task decomposition and codebase navigation to writing and refactoring code, etc.\r\n\t\t</p>\r\n </li>\r\n\t\t<li>\r\n\t\t<p>\r\n <b>Our engineers are always responsible for their results.</b> Any generated code goes through the same checks as manually written code: reviews, tests, quality gates, and validation in the context of the product.\r\n\t\t</p>\r\n </li>\r\n\t\t<li>\r\n\t\t<p>\r\n <b>AI empowers our engineers—it doesn't replace them.</b> We expect that with the help of AI, engineers will be able to move through tasks faster, take on a larger volume of work, and solve complex problems more efficiently.\r\n\t\t</p>\r\n </li>\r\n\t\t<li>\r\n\t\t<p>\r\n <b>We share practices that work within the team:</b> good AI use cases, successful approaches, repository rules, and agentic workflows become part of the shared engineering environment.\r\n\t\t</p>\r\n </li>\r\n\t\t<li>\r\n\t\t<p>\r\n <b>We continuously improve our approach.</b> Tools change quickly, so we expect an interest in new AI capabilities and a readiness to suggest improvements if they genuinely increase development speed and quality.\r\n\t\t</p>\r\n </li>\r\n\t</ul>\r\n</div>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n <br>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n <br>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n <br>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n <br>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n <br>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n<br>",
+     "weOffer": "<ul>\r\n\t<li>\r\n\t<p>\r\n\t\t Open communication and transparency in decision making, exchange of experience within teams.\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t A focus on code quality and reliability.\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t An emphasis on developing each specialist's product ideas Time to play the games that you're developing, so you can envision how this or that feature will work for the user.\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t The ability to switch out processes and approaches for more efficient ones without lengthy approvals or bureaucracy.\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Clear opportunities for development into technical director, programming manager or project manager.\r\n\t</p>\r\n </li>\r\n</ul>\r\n<div class=\"XTranslate\" style=\"all: unset;\">\r\n</div>\r\n<br>",
+     "howWeHire": [],
+     "detailText": "",
+     "workFormat": "<p>\r\nRemote or from one of the company’s offices.\r\n</p>"
+    },
+    {
+     "id": 19138,
+     "sort": 100,
+     "name": "Art Director",
+     "code": "art-director-HS",
+     "parentId": 8,
+     "previewText": "",
+     "sectionId": [
+      8
+     ],
+     "dateUpdate": "2026-11-17 13:29:52",
+     "isHidden": false,
+     "isShowDisclaimer": true,
+     "isShowPerks": true,
+     "isShowPerksAfterTrial": false,
+     "offerId": "7w1tr",
+     "titleMsg": "",
+     "timeFormat": "",
+     "responsibilities": "<ul>\r\n\t<li>Assuming responsibility for the quality of the project's graphics and the game's visual development</li>\r\n\t<li>\r\n\tInteracting closely with producers when working on the most complex tasks, such as searching for new visual solutions and developing concepts for new features and layers of the game</li>\r\n\t<li>\r\n\tParticipating in the development and evaluation of art specialists</li>\r\n\t<li>\r\n\tParticipating in the formation of efficient processes in the art team</li>\r\n</ul>",
+     "requirements": "<ul>\r\n\t<li>\r\n\t<p>\r\n\t\t Strong product vision, high artistic taste, and a trained eye; understanding of how to balance quality\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Understanding of production pipelines; understanding of how game graphics are created\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Excellent understanding of isometry, shapes, and volumes; high level of rendering; experience in character design, creation of complex concepts and illustrations, and interface development\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Solid casual 2D art portfolio is a must\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Ability to see issues with graphics and give constructive feedback\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Experience assessing and developing a team\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Knowledge of the global mobile game market and trends in graphics\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t 5+ years of experience in game development (preferably on match-3 projects)\r\n\t</p>\r\n\t</li>\r\n\t<li>\r\n\t<p>\r\n\t\tFluency in Russian and proficiency in written English\r\n\t</p>\r\n\t</li>\r\n</ul>\r\n<p>\r\n <b>Preferred</b>\r\n</p>\r\n<ul>\r\n\t<li>\r\n\t<p>\r\n\t\t Experience building, implementing, and adapting effective processes to the art team's needs\r\n\t</p>\r\n </li>\r\n</ul>",
+     "ourStack": "",
+     "roleAbout": "<p>\r\n <b>We're looking for an Art Director</b>&nbsp;for our flagship projects loved by people all over the world.\r\n</p>\r\n<p>\r\n\t In this position you will undertake various interesting challenges, such as developing the product's visual aspects, rethinking our current approaches to graphics and effects, and managing a strong team of artists.\r\n</p>\r\n<p>\r\n\t You'll have a unique opportunity to add a project with a multi-million audience to your portfolio and, together with the project's producer, make strategic decisions that will take the game's graphics to the next level.\r\n</p>\r\n<p>\r\n <br>\r\n</p>",
+     "preferred": "",
+     "weOffer": "",
+     "howWeHire": [],
+     "detailText": "",
+     "workFormat": "Remote or from one of the company’s offices"
+    },
+    {
+     "id": 48,
+     "sort": 400,
+     "name": "Senior Game Designer",
+     "code": "senior-game-designer",
+     "parentId": 5,
+     "previewText": "",
+     "sectionId": [
+      5
+     ],
+     "dateUpdate": "2026-11-25 16:57:35",
+     "isHidden": true,
+     "isShowDisclaimer": true,
+     "isShowPerks": true,
+     "isShowPerksAfterTrial": false,
+     "offerId": "#9hnsa",
+     "titleMsg": "Senior Game Designer",
+     "timeFormat": "",
+     "responsibilities": "<ul style=\"text-align: left;\">\r\n\t<li>\r\n\t<p>\r\n\t\t Planning the development of a feature from a game design point of view: writing concepts and GDD, developing new game mechanics, working out the internal economy and monetization of the game\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Development of independent game modes through AB tests\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Production control: evaluation of builds and responsibility for the quality of implementation\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Release new events in every version\r\n\t</p>\r\n </li>\r\n</ul>",
+     "requirements": "<ul style=\"text-align: left;\">\r\n\t<li>\r\n\t<p>\r\n\t\t Experience as a lead game designer, senior game designer\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Expertise in LiveOps, monetization, and formation of short- and long-term product goals\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Ability to work with game metrics and build hypotheses for game development based on them\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Understanding of the trends in the mobile gaming market\r\n\t</p>\r\n </li>\r\n\t<li>\r\n\t<p>\r\n\t\t Fluency in Russian\r\n\t</p>\r\n </li>\r\n</ul>",
+     "ourStack": "",
+     "roleAbout": "<p style=\"text-align: left;\">\r\n\t Senior Game Designer is a production driver who controls the quality of features, proposes and implements new ideas for the development of game modes, and leads the team. You will share best game design practices, onboard and develop game designers, and participate in the assessment of all specialists on the team.\r\n</p>",
+     "preferred": "<ul>\r\n\t<li style=\"text-align: left;\">\r\n\t<p>\r\n\t\t Experience in developing casual games in the Expeditions, Match-3, Solitaire, Merge genres&nbsp;\r\n\t</p>\r\n </li>\r\n</ul>",
+     "weOffer": "<ul style=\"text-align: left;\">\r\n\t<li>An opportunity for&nbsp;<span style=\"background-color: #dff8de;\">continuous professional development</span>&nbsp;on an expert team of game designers and producers: we have a huge knowledge base and a mentoring system that allows you to adapt quickly.</li>\r\n\t<li>Virtually&nbsp;<span style=\"background-color: #dff8de;\">unlimited resources</span>&nbsp;and access to leading specialists from any department to solve the most complex problems.</li>\r\n\t<li>Cross-product initiatives. For example, we are constantly experimenting with and introducing&nbsp;<span style=\"background-color: #dff8de;\">new technologies</span>: AI to speed up pre-production and to calibrate the difficulty of levels using bots on neural networks, ML to introduce personalization of the gaming experience.</li>\r\n\t<li>The ability to move between areas and not only within one product (LiveOps development, new games in production, marketing creatives), and the opportunity to participate in the development of&nbsp;<span style=\"background-color: #dff8de;\">cross-product initiatives</span>&nbsp;that reach the level of the entire company.</li>\r\n\t<li>The&nbsp;<span style=\"background-color: #dff8de;\">freedom</span>&nbsp;to switch out processes and approaches for more efficient ones without lengthy approvals or bureaucracy.</li>\r\n</ul>",
+     "howWeHire": [],
+     "detailText": "",
+     "workFormat": ""
+    }
+   ]
+  }
+ },
+ {
+  "url": "POST https://playrix.com/api/v1/index.php?action=job/getSectionList",
+  "status": 200,
+  "json": {
+   "action": "job/getSectionList",
+   "success": true,
+   "items": [
+    {
+     "id": 1,
+     "sort": 100,
+     "code": "all",
+     "description": "Посмотреть все вакансии",
+     "parentId": 0,
+     "descriptionEn": "View all jobs",
+     "name": "All"
+    },
+    {
+     "id": 122,
+     "sort": 105,
+     "code": "internship",
+     "description": "",
+     "parentId": 0,
+     "descriptionEn": "",
+     "name": "Internship"
+    },
+    {
+     "id": 123,
+     "sort": 106,
+     "code": "ai",
+     "description": "",
+     "parentId": 0,
+     "descriptionEn": "",
+     "name": "AI"
+    },
+    {
+     "id": 103,
+     "sort": 110,
+     "code": "marketing",
+     "description": "User Acquisition, Performance, KPI",
+     "parentId": 0,
+     "descriptionEn": "User Acquisition, Performance, KPI",
+     "name": "Performance Marketing"
+    },
+    {
+     "id": 4,
+     "sort": 120,
+     "code": "management",
+     "description": "Оптимизация работы, составление ТЗ",
+     "parentId": 0,
+     "descriptionEn": "Plan, develop and implement complex projects",
+     "name": "Management"
+    },
+    {
+     "id": 5,
+     "sort": 130,
+     "code": "game-design",
+     "description": "Игровой дизайн, сценарии, нарратив",
+     "parentId": 0,
+     "descriptionEn": "Game design, script, narrative",
+     "name": "Game Design"
+    },
+    {
+     "id": 10,
+     "sort": 150,
+     "code": "marketing-creatives",
+     "description": "Анализ, целевая аудитория, креативы",
+     "parentId": 0,
+     "descriptionEn": "",
+     "name": "Marketing Creatives"
+    },
+    {
+     "id": 8,
+     "sort": 170,
+     "code": "art",
+     "description": "Иллюстрации, персонажи, окружение, интерфейсов",
+     "parentId": 0,
+     "descriptionEn": "",
+     "name": "Art"
+    },
+    {
+     "id": 9,
+     "sort": 180,
+     "code": "animation-vfx",
+     "description": "3D,&nbsp;внутриигровые эффекты, графический контент",
+     "parentId": 0,
+     "descriptionEn": "",
+     "name": "Animation & VFX"
+    },
+    {
+     "id": 99,
+     "sort": 190,
+     "code": "Analytics",
+     "description": "",
+     "parentId": 0,
+     "descriptionEn": "",
+     "name": "Analytics"
+    },
+    {
+     "id": 105,
+     "sort": 200,
+     "code": "c++-development",
+     "description": "",
+     "parentId": 0,
+     "descriptionEn": "",
+     "name": "С++ Development"
+    },
+    {
+     "id": 114,
+     "sort": 200,
+     "code": "engineering",
+     "description": "",
+     "parentId": 0,
+     "descriptionEn": "",
+     "name": "Engineering"
+    },
+    {
+     "id": 12,
+     "sort": 230,
+     "code": "it",
+     "description": "Python, AWS,&nbsp;Docker, Kubernetes",
+     "parentId": 0,
+     "descriptionEn": "",
+     "name": "IT"
+    },
+    {
+     "id": 93,
+     "sort": 240,
+     "code": "qa",
+     "description": "",
+     "parentId": 0,
+     "descriptionEn": "",
+     "name": "QA"
+    },
+    {
+     "id": 108,
+     "sort": 245,
+     "code": "devops",
+     "description": "",
+     "parentId": 0,
+     "descriptionEn": "",
+     "name": "DevOps"
+    },
+    {
+     "id": 13,
+     "sort": 250,
+     "code": "finance-legal",
+     "description": "M&amp;A,&nbsp;судебная и административная практика",
+     "parentId": 0,
+     "descriptionEn": "",
+     "name": "Finance"
+    },
+    {
+     "id": 101,
+     "sort": 260,
+     "code": "hr-and-recruiting",
+     "description": "",
+     "parentId": 0,
+     "descriptionEn": "",
+     "name": "HR & Recruiting"
+    },
+    {
+     "id": 94,
+     "sort": 270,
+     "code": "pr",
+     "description": "",
+     "parentId": 0,
+     "descriptionEn": "",
+     "name": "PR & Event"
+    },
+    {
+     "id": 96,
+     "sort": 280,
+     "code": "administration",
+     "description": "",
+     "parentId": 0,
+     "descriptionEn": "",
+     "name": "Administration"
+    },
+    {
+     "id": 109,
+     "sort": 500,
+     "code": "product-management",
+     "description": "",
+     "parentId": 0,
+     "descriptionEn": "",
+     "name": "Product Management"
+    }
+   ]
+  }
+ }
+]

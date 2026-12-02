@@ -1,0 +1,89 @@
+[
+ {
+  "url": "https://jobs.amdocs.com/api/pcsx/search?domain=amdocs.com&query=&location=Cyprus&start=0",
+  "status": 200,
+  "json": {
+   "status": 200,
+   "error": {
+    "message": "",
+    "body": ""
+   },
+   "data": {
+    "positions": [
+     {
+      "id": 563431015008705,
+      "displayJobId": "213579",
+      "name": "Infra / IT Engineer",
+      "locations": [
+       "Cyprus",
+       "Cyprus- Limassol (Amdocs Site)"
+      ],
+      "standardizedLocations": [
+       "CY",
+       "Limassol, Limassol, CY"
+      ],
+      "postedTs": 1791363645,
+      "solrScore": null,
+      "stars": 0,
+      "department": null,
+      "creationTs": 1790967970,
+      "isHot": 0,
+      "workLocationOption": "hybrid",
+      "locationFlexibility": "flexible_within_country",
+      "atsJobId": "213579",
+      "positionUrl": "/careers/job/563431015008705"
+     },
+     {
+      "id": 563431014935623,
+      "displayJobId": "213474",
+      "name": "Finance System Analyst",
+      "locations": [
+       "Cyprus- Limassol (Amdocs Site)"
+      ],
+      "standardizedLocations": [
+       "Limassol, Limassol, CY"
+      ],
+      "postedTs": 1794298917,
+      "solrScore": null,
+      "stars": 0,
+      "department": null,
+      "creationTs": 1790061623,
+      "isHot": 0,
+      "workLocationOption": "hybrid",
+      "locationFlexibility": null,
+      "atsJobId": "213474",
+      "positionUrl": "/careers/job/563431014935623"
+     }
+    ],
+    "count": 2
+   },
+   "metadata": null
+  }
+ },
+ {
+  "url": "https://jobs.amdocs.com/api/pcsx/position_details?position_id=563431015008705&domain=amdocs.com&hl=en",
+  "status": 200,
+  "json": {
+   "status": 200,
+   "data": {
+    "id": 563431015008705,
+    "name": "Infra / IT Engineer",
+    "jobDescription": "<p><strong>Required Travel</strong> :Minimal <br><strong>Managerial - No</strong><br><strong>Location: <span>Cyprus- Limassol (Amdocs Site)</span></strong> </p><div><div style=\"padding: 10px 0px;border: 1px solid transparent;\"><div style=\"font-size:20px;word-wrap: break-word;\"><h2 style=\"font-size: 1em; margin: 0px\"><b>Who are we?</b></h2>\r</div><div><p>Amdocs helps the world’s leading communications and media companies deliver exceptional customer experiences through reliable, efficient, and secure operations at scale. We provide software products and services that embed intelligence into how work runs across business, IT, and network domains –delivering measurable outcomes in customer experience, network performance, cloud modernization, and revenue growth. With our talented people, and more than forty years of experience running mission-critical systems around the globe, Amdocs runs billions of transactions daily. Our technology is relied on every day, connecting people worldwide and advancing a more inclusive, connected world. Together, we help those who shape the future to make it amazing. Amdocs is listed on the NASDAQ Global Select Market (NASDAQ: DOX) and reported revenue of $4.53 billion in fiscal 2025. For more information, visit <a href=\"http://www.amdocs.com\">www.amdocs.com</a> </p><p>At Amdocs, our mission is to empower our employees to 'Live Amazing, Do Amazing' every day. We believe in creating a workplace where you not only excel professionally but also thrive personally. Through our culture of making a real impact, fostering growth, embracing flexibility, and building connections, we enable them to live meaningful lives while making a difference in the world.</p></div></div><div style=\"padding: 10px 0px;border: 1px solid transparent;\"><div style=\"font-size:20px;word-wrap: break-word;\"><h2 style=\"font-size: 1em; margin: 0px\"><b>In one sentence</b></h2>\r</div><div><p><span>Maintains test environments, internal engineering tools, build systems, Oracle databases, security scanning, and core network services for three high-throughput telecom products used by mobile operators.</span></p></div></div><div style=\"padding: 10px 0px;border: 1px solid transparent;\"><div style=\"font-size:20px;word-wrap: break-word;\"><h2 style=\"font-size: 1em; margin: 0px\"><b>What will your job look like?</b></h2>\r</div><div><ul><li>Provision and manage VMware-based test environments, including reusable VM templates.</li><li>Maintain OpenStack environment: configuration, upgrade, hardware resource allocation, optimization, and troubleshooting.</li><li>Maintain and operate internal engineering tools including Jira, Confluence, GitLab, SonarQube, Jenkins.</li><li>Maintain and improve build system (written in Perl with Oracle DB usage) and auto test infrastructure.</li><li>Maintain Oracle as DBA - manage and clean users, tablespaces, tune performance, manage security.</li><li>Support and optimize security scan workflows (FOSS and Checkmarx), including CI/CD integration.</li><li>Maintain core network services such as NIS, NFS, routing tables.</li><li>Configure Apache, NGINX and TLS certificates.</li><li>Perform deep troubleshooting of infrastructure, application, and network issues in collaboration with IT/Network teams.</li></ul></div></div><div style=\"padding: 10px 0px;border: 1px solid transparent;\"><div style=\"font-size:20px;word-wrap: break-word;\"><h2 style=\"font-size: 1em; margin: 0px\"><b>All you need is...</b></h2>\r</div><div><ul><li>A degree in Computer Science or equivalent - information technology, management information systems, software engineering and networking</li><li>At least 8 years’ of proffesional experience </li><li>Strong Linux administration experience (RHEL preferred): services, patching, backups, performance troubleshooting </li><li>Good networking fundamentals and troubleshooting: IP addressing, subnetting/masking, routing basics, DNS concepts.</li><li>Experience working with OpenStack or VMWare</li><li>Hands-on experience on administration/maintenance in any of the following: <ul><li>Jira Server: MySQL + Apache Web Server.</li><li>GitLab Server: NGINX (and GitLab services).</li><li>Jenkins (agents, Groovy scripts).</li><li>SonarQube Server with PostgreSQL under the hood.</li><li>Confluence Server: MySQL + Apache.</li></ul></li><li>Knowledge of Oracle on DBA level.</li><li>Experience maintaining web servers (like Apache, Tomcat or NGINX), including TLS certificate configuration.</li><li>Knowledge of: Perl, Bash scripting.</li><li>CI/CD and automation in Jenkins, GitLab: Groovy, Python scripting.</li><li>Experience leveraging AI tools for operational efficiency, workflow optimization, troubleshooting support, and knowledge‑base creation, with awareness of security and data‑handling considerations.</li><li>NIS and NFS architecture knowledge with practical maintenance experience.</li><li><span>Fluency in spoken and written English, as the role requires frequent communication within an international team.</span></li></ul></div></div><div style=\"padding: 10px 0px;border: 1px solid transparent;\"><div style=\"font-size:20px;word-wrap: break-word;\"><h2 style=\"font-size: 1em; margin: 0px\"><b>Why you will love this job:</b></h2>\r</div><div><ul><li>Work on mission-critical internal platforms.</li><li>Exposure to a broad and challenging infrastructure stack.</li><li>Opportunities for automation, ownership, and growth.</li><li>Close collaboration with development, QA, security, and IT teams.</li><li>Join a culture that values creativity, collaboration, and continuous growth.</li></ul></div></div></div><p><u><strong><a href=\"https://www.amdocs.com/sites/default/files/Amdocs-Nondiscrimination-Statement.pdf\"> Amdocs is an equal opportunity employer. We welcome applicants from all backgrounds and are committed to fostering a diverse and inclusive workforce</a></strong></u>                  </p>",
+    "publicUrl": "https://jobs.amdocs.com/careers/job/563431015008705"
+   }
+  }
+ },
+ {
+  "url": "https://jobs.amdocs.com/api/pcsx/position_details?position_id=563431014935623&domain=amdocs.com&hl=en",
+  "status": 200,
+  "json": {
+   "status": 200,
+   "data": {
+    "id": 563431014935623,
+    "name": "Finance System Analyst",
+    "jobDescription": "<p><strong>Required Travel</strong> :Minimal <br><strong>Managerial - No</strong><br><strong>Location: <span>Cyprus- Limassol (Amdocs Site)</span></strong> </p><div><div style=\"padding: 10px 0px;border: 1px solid transparent;\"><div style=\"font-size:20px;word-wrap: break-word;\"><h2 style=\"font-size: 1em; margin: 0px\"><b>Who are we?</b></h2>\r</div><div><p>Amdocs helps the world’s leading communications and media companies deliver exceptional customer experiences through reliable, efficient, and secure operations at scale. We provide software products and services that embed intelligence into how work runs across business, IT, and network domains –delivering measurable outcomes in customer experience, network performance, cloud modernization, and revenue growth. With our talented people, and more than forty years of experience running mission-critical systems around the globe, Amdocs runs billions of transactions daily. Our technology is relied on every day, connecting people worldwide and advancing a more inclusive, connected world. Together, we help those who shape the future to make it amazing. Amdocs is listed on the NASDAQ Global Select Market (NASDAQ: DOX) and reported revenue of $4.53 billion in fiscal 2025. For more information, visit <a href=\"http://www.amdocs.com\">www.amdocs.com</a> </p><p>At Amdocs, our mission is to empower our employees to 'Live Amazing, Do Amazing' every day. We believe in creating a workplace where you not only excel professionally but also thrive personally. Through our culture of making a real impact, fostering growth, embracing flexibility, and building connections, we enable them to live meaningful lives while making a difference in the world.</p></div></div><div style=\"padding: 10px 0px;border: 1px solid transparent;\"><div style=\"font-size:20px;word-wrap: break-word;\"><h2 style=\"font-size: 1em; margin: 0px\"><b>In brief</b></h2>\r</div><div><p>As a Finance Systems Analyst, you will drive global transformation initiatives focused on enhancing operational efficiency, service quality, internal controls, and the employee and supplier experience through AI, automation, data, and process redesign.</p><p> </p><p>You will act as a strategic bridge between Finance Operations, business stakeholders, IT, Data, and technology partners. You will identify high-impact opportunities, translate operational needs into practical and scalable solutions, and lead initiatives, from concept development and business case creation through implementation, change adoption, and measurable benefits realization.</p></div></div><div style=\"padding: 10px 0px;border: 1px solid transparent;\"><div style=\"font-size:20px;word-wrap: break-word;\"><h2 style=\"font-size: 1em; margin: 0px\"><b>What will your job look like?</b></h2>\r</div><div><ul type=\"disc\"><li>Lead global Finance Operations transformation projects from initial assessment through implementation and stabilization.</li><li>Identify, assess, and prioritize AI, automation, and digitalization opportunities across Finance Operations.</li><li>Develop business cases, project roadmaps, resource requirements, benefit estimates, and implementation plans.</li><li>Translate business challenges and process requirements into clear functional use cases.</li><li>Partner with Finance, IT, Data, Procurement, HR, Compliance, and other stakeholders to design scalable solutions.</li><li>Lead pilots and proof-of-concept initiatives and assess their readiness for broader deployment.</li><li>Ensure that solutions are practical, controlled, scalable, and properly integrated into day-to-day operations.</li><li>Drive process standardization and simplification before or alongside technology implementation.</li><li>Lead stakeholder alignment, governance, risk management, change management, communication, and user adoption.</li><li>Define performance indicators and measure efficiency, quality, control, adoption, and financial benefits.</li><li>Monitor developments in AI and emerging technologies and evaluate their relevance to Finance Operations.</li><li>Promote responsible AI use, including appropriate data protection, governance, security, and human oversight.</li><li>Support the development of AI awareness and capability across Finance Operations teams.</li><li>Establish reusable methodologies, standards, and best practices for AI-enabled operational transformation.</li></ul></div></div><div style=\"padding: 10px 0px;border: 1px solid transparent;\"><div style=\"font-size:20px;word-wrap: break-word;\"><h2 style=\"font-size: 1em; margin: 0px\"><b>All you need is...</b></h2>\r</div><div><ul><li>Relevant experience in finance operations, finance transformation, shared services, consulting, or operational excellence.</li><li>Proven ability to lead complex, cross-functional projects, preferably in a global environment.</li><li>Strong understanding of end-to-end finance processes, ideally across P2P, AP, payments, employee expenses, or supplier management.</li><li>Practical knowledge of AI, automation, analytics, and digital solutions, with the ability to identify opportunities for their business application.</li><li>Strong business-case development, process improvement, analytical, and benefits-realization skills.</li><li>Ability to influence senior stakeholders and lead cross-functional teams without direct authority.</li><li>Excellent communication, presentation, facilitation, and change-management skills.</li><li>Ability to balance innovation with operational controls, compliance, and delivery discipline.</li><li>Excellent written and spoken English.</li></ul><p><br>Preferred qualifications: </p><ul><li>Degree in Finance, Accounting, Business, Information Systems, Engineering, or a related field.</li><li>Certification in project management, Lean Six Sigma, Agile, or change management.</li><li>Experience with enterprise finance platforms, workflow tools, GenAI, RPA, process mining, or analytics.</li><li>Experience in a global shared-services or multinational environment.</li></ul></div></div><div style=\"padding: 10px 0px;border: 1px solid transparent;\"><div style=\"font-size:20px;word-wrap: break-word;\"><h2 style=\"font-size: 1em; margin: 0px\"><b>Why you will love this job:</b></h2>\r</div><div><ul><li>Play a key role in transforming business and finance requirements into scalable system solutions that deliver real business value.</li><li>Partner with finance, business, and technology stakeholders, gaining broad exposure across processes, systems, and decision-making.</li><li>Drive improvements that enhance operational efficiency, accuracy, and the overall user experience.</li><li>Be part of a global, collaborative team with opportunities to develop your business analysis, solution design, and domain expertise.</li><li>Work in a multinational environment for a global market leader, contributing to complex and impactful projects.</li><li>Enjoy a comprehensive benefits package, including health and life insurance, generous paid time off, sick leave, and parental leave.</li></ul></div></div></div><p><u><strong><a href=\"https://www.amdocs.com/sites/default/files/Amdocs-Nondiscrimination-Statement.pdf\"> Amdocs is an equal opportunity employer. We welcome applicants from all backgrounds and are committed to fostering a diverse and inclusive workforce</a></strong></u>                  </p>",
+    "publicUrl": "https://jobs.amdocs.com/careers/job/563431014935623"
+   }
+  }
+ }
+]

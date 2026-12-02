@@ -1,0 +1,76 @@
+# Compose project name, pinned so containers and the pgdata volume (jobradar_pgdata) keep their names
+# even if the project folder is renamed. The Postgres user/db are also still called jobradar on purpose:
+# renaming them would mean migrating the existing data.
+name: jobradar
+
+x-app: &app
+  build: .
+  environment: &env
+    DATABASE_URL: postgresql://jobradar:jobradar@postgres:5432/jobradar
+    RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+    TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+    TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+    SCAN_INTERVAL_MINUTES: ${SCAN_INTERVAL_MINUTES:-30}
+    DISABLED_ATS: ${DISABLED_ATS:-}
+  depends_on: &deps
+    postgres: {condition: service_healthy}
+    rabbitmq: {condition: service_healthy}
+    migrate: {condition: service_completed_successfully}
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: jobradar
+      POSTGRES_PASSWORD: jobradar
+      POSTGRES_DB: jobradar
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jobradar"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    ports: ["5672:5672", "15672:15672"]   # UI: http://localhost:15672 (guest/guest)
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    build: .
+    environment: *env
+    command: python -m kvak_common.migrate
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: "no"
+
+  api:
+    <<: *app
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    ports: ["8000:8000"]
+
+  scheduler:
+    <<: *app
+    command: python -m scheduler.main
+
+  scan_worker:
+    <<: *app
+    command: python -m scan_worker.main
+    deploy:
+      replicas: 2
+
+  notifier:
+    <<: *app
+    command: python -m notifier.main
+
+  watchdog:
+    <<: *app
+    command: python -m watchdog.main
+
+volumes:
+  pgdata:

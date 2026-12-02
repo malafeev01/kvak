@@ -1,0 +1,4 @@
+{"offset": 2, "limit": 100, "totalFound": 3, "content": [
+  {"id": "7430003", "uuid": "u3", "name": "Vanishing Role", "releasedDate": "2026-11-03T10:00:00.000Z",
+   "location": {"city": "Nicosia", "country": "cy", "remote": false, "hybrid": false}}
+]}

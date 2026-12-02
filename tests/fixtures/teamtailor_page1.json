@@ -1,0 +1,38 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Acme jobs",
+  "home_page_url": "https://acme.teamtailor.com/jobs",
+  "feed_url": "https://acme.teamtailor.com/jobs.json?per_page=50",
+  "next_url": "https://acme.teamtailor.com/jobs.json?page=2&per_page=50",
+  "items": [
+    {
+      "id": "0817d5ec-0e95-46f8-8baf-1a566f2ecc35",
+      "title": "Front End Development Team Leader",
+      "url": "https://acme.teamtailor.com/jobs/8114527-front-end-development-team-leader",
+      "date_published": "2026-10-28T11:14:46+00:00",
+      "content_html": "<p>Lead a team of <b>Angular</b> engineers.</p><ul><li>Angular</li><li>TypeScript</li></ul>",
+      "_jobposting": {
+        "@type": "JobPosting",
+        "identifier": {"@type": "PropertyValue", "name": "Acme", "value": "8114527"},
+        "datePosted": "2026-10-28T11:14:46+00:00",
+        "employmentType": "FULL_TIME",
+        "jobLocation": [
+          {"@type": "Place", "address": {"addressLocality": "Limassol", "addressCountry": "CY"}},
+          {"@type": "Place", "address": {"addressLocality": "Nicosia", "addressCountry": "CY"}}
+        ]
+      }
+    },
+    {
+      "id": "11111111-2222-3333-4444-555555555555",
+      "title": "Customer Success Manager",
+      "url": "https://acme.teamtailor.com/jobs/8114528-customer-success-manager",
+      "date_published": "2026-10-29T09:00:00+00:00",
+      "content_html": "<p>Work from anywhere.</p>",
+      "_jobposting": {
+        "identifier": {"value": "8114528"},
+        "jobLocationType": "TELECOMMUTE",
+        "jobLocation": {"address": {"addressLocality": "Berlin", "addressCountry": "DE"}}
+      }
+    }
+  ]
+}

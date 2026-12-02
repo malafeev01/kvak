@@ -1,0 +1,60 @@
+[
+ {
+  "url": "https://www.nexters.com/back/api/vacancies",
+  "status": 200,
+  "json": {
+   "data": [
+    {
+     "id": "37926",
+     "type": "vacancy",
+     "attributes": {
+      "slug": "economy-game-designer-1794415631",
+      "title": "Economy Game Designer",
+      "category_name": "Game Design and Product Management"
+     }
+    },
+    {
+     "id": "1",
+     "type": "vacancy",
+     "attributes": {
+      "slug": "backend-c-developer-1784819133",
+      "title": "Backend C# Developer",
+      "category_name": "Development & Engineering"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://www.nexters.com/back/api/vacancies/economy-game-designer-1794415631",
+  "status": 200,
+  "json": {
+   "data": {
+    "id": "37926",
+    "type": "vacancy",
+    "attributes": {
+     "slug": "economy-game-designer-1794415631",
+     "title": "Economy Game Designer",
+     "category_name": "Game Design and Product Management",
+     "description": "<p><b>About Nexters</b></p><p>Nexters is an international game development company that strives to introduce the joy of core gaming experiences to casual players. In 2021 we went public and listed on the NASDAQ (GDEV). Nexters is part of the GDEV holding, which includes not only Nexters, but also Cubic Games, Royal Ark, Game Gears. Our people work worldwide from offices in Cyprus, Armenia, and Kazakhstan or remotely. We want brilliant professionals who love building great games in a team with one of the best cultures.</p><p><b>About your role</b></p><p>We are looking for an experienced Economy Game Designer to join Hero Wars: Alliance, our flagship mid-core battler.  </p><p>You'll work on a large-scale game economy where progression, resources, rewards, monetization, and LiveOps form a complex, interconnected system. Your decisions will shape how players progress, interact with game systems, and stay engaged over time. Your challenge will be to design and balance an economy that can support a growing game world, evolving gameplay systems, and continuous content updates - while maintaining long-term balance, meaningful progression, and sustainable monetization.</p><p><b>What you'll be doing</b></p><ul><li>Designing and balancing economic systems across progression, resources, rewards, events, and monetization.</li><li>Building and refining resource loops to support a healthy, sustainable game economy.</li><li>Evaluating how new features and content affect existing systems, player behavior, and overall economic balance.</li><li>Designing economic models that support long-term progression and continuous product development.</li><li>Using player data and analytics to validate hypotheses, identify imbalances, and improve economic performance.</li><li>Owning features from initial concept and GDD through development, launch, and post-release iteration.</li><li>Collaborating with Product Owners, analysts, developers, UI/UX designers, artists, and other stakeholders.</li></ul><p><b>We hope that you have</b></p><ul><li>5+ years of experience in Game Design.</li><li>Experience designing and balancing complex economic systems in mobile F2P games.</li><li>Strong understanding of midcore game economies, progression systems, and monetization mechanics.</li><li>Experience working with resource loops, reward systems, and LiveOps-driven economies.</li><li>Understanding of player motivation, audience segmentation, and the relationship between economy, progression, and monetization.</li><li>Experience using analytics and economic models to evaluate design decisions and improve released features.</li><li>Strong systems thinking and the ability to anticipate how changes in one part of the economy affect the entire game.</li><li>Ability to communicate design decisions clearly and take ownership of features throughout development.</li></ul><p><b>What we offer</b></p><ul><li>Healthcare</li></ul><p>Medical care program (including dental service) or medical care compensation are available for you wherever you wish to work. The basic medical care program is also available for your family members if you choose to work from our official locations – Cyprus, Armenia, and Kazakhstan.</p><ul><li>Work, life, and balance</li></ul><p>We offer a fair amount of paid vacation days and sick leave. You can work at one of our comfortable offices in official locations or from home.</p><ul><li>Sports</li></ul><p>You can choose various sports activities like yoga, football, and volleyball in our official locations.</p><ul><li>Relocation support</li></ul><p>A relocation package is available for you if you decide to join us in one of our official locations.</p><ul><li>Skills improvement</li></ul><p>Let's learn languages: you can visit online English language courses. Greek and Armenian language lessons are available for everyone who works in Cyprus or Armenia. Our company encourages people of Nexters to take part in game jams, hackathons, and relevant conferences and meetups as expert speakers..</p><ul><li>Community; ESG</li></ul><p>We are proud of our local communities and support employees’ social initiatives. Dream big, act big: Nexters contribute to gaming’s positive impact on the world, hold a sustainability strategy, and take part in charity projects all over the world.</p><ul><li>Work format</li></ul><p>We’re flexible about your work location and will discuss the available options individually. Nexters also has team hubs in Armenia, Kazakhstan, and Cyprus.</p>"
+    }
+   }
+  }
+ },
+ {
+  "url": "https://www.nexters.com/back/api/vacancies/backend-c-developer-1784819133",
+  "status": 200,
+  "json": {
+   "data": {
+    "id": "1",
+    "type": "vacancy",
+    "attributes": {
+     "slug": "backend-c-developer-1784819133",
+     "title": "Backend C# Developer",
+     "category_name": "Development & Engineering",
+     "description": "<p><strong>About Nexters</strong></p><p>Nexters is an international game development company that strives to introduce the joy of core gaming experiences to casual players. In 2021 we went public and listed on the NASDAQ (GDEV). Nexters is part of the GDEV holding, which includes not only Nexters, but also Cubic Games, Royal Ark and Game Gears studios. Our people work worldwide from offices in Cyprus, Armenia, and Kazakhstan or remotely. We want brilliant professionals who love building great games in a team with one of the best cultures.</p><p><strong>About your role</strong></p><p>We are seeking an experienced <strong>Backend C#/.NET Developer</strong> to join our flagship project, Hero Wars Alliance. This role is for a developer who is not only interested in building backend systems, but also in impacting the game product: developing new mechanics, contributing to new game modes, working with events, and improving existing gameplay.</p><p><strong>The team has a strong product focus:</strong> it’s essential not only to deliver high-quality implementations but also to understand how your decisions impact player experience and business outcomes.</p><p><strong>What you’ll be doing</strong></p><ul><li>Developing and improving game mechanics, event features, and new game modes</li><li>Working with LiveOps activities to enhance existing gameplay</li><li>Designing backend solutions for a high-load gaming product</li><li>Working within a microservices architecture and designing solutions that interact reliably with other services</li><li>Communicating with owners of other services, aligning on shared solutions, and accounting for cross-team dependencies</li><li>Ensuring the quality, performance, and stability of the backend</li><li>Participating in solution discussions and proposing improvements in product, processes, and architecture</li><li>Quickly diving into context, understanding priorities, and taking ownership of results</li></ul><p><strong>We hope that you have</strong></p><ul><li>3+ years of commercial backend development experience</li><li>Strong experience with C# / .NET / .NET Core / <a href=\"http://ASP.NET\">ASP.NET</a> Core</li><li>Experience with relational databases: PostgreSQL, MySQL, MSSQL</li><li>Experience with messaging systems: Kafka, RabbitMQ, PubSub, or similar</li><li>Experience building high-load systems</li><li>Solid understanding of good architecture principles and ability to make technical decisions considering scalability, performance, and maintainability</li><li>Experience working with microservice architecture</li><li>Ability to quickly understand existing codebases and complex systems without a long ramp-up</li><li>Ability to work independently, ask questions, and drive tasks forward</li><li>Proactivity: willingness not only to execute tasks, but also to suggest improvements to product, processes, or architecture</li><li>Strong communication skills: ability to align with others, justify decisions, and maintain transparent status updates</li></ul><p><strong>Nice to have</strong></p><ul><li>Experience with Redis, Kubernetes, monitoring, and service operations</li><li>Understanding of Domain-Driven Design (DDD)</li><li>Experience in game development or LiveOps</li></ul><p><strong>What we offer</strong></p><ul><li>Healthcare<strong><br></strong>Medical care program (including dental service) or medical care compensation are available for you wherever you wish to work. The medical care program (basic package) is also available for your family members if you choose to work from our official locations – Cyprus, Armenia, and Kazakhstan.</li><li>Work, life, and balance<strong><br></strong>We offer a fair amount of paid vacation days and sick leave. You can work at one of our comfortable offices in official locations or from home.</li><li>Sports<strong><br></strong>You can choose various sports activities like yoga, football, and volleyball in our official locations.</li><li>Relocation support<strong><br></strong>A relocation package is available for you if you decide to join us in one of our official locations.</li><li>Skills improvement<strong><br></strong>Let's learn languages: you can visit online English language courses. Greek and Armenian language lessons are available for everyone who works in Cyprus or Armenia. Our company encourages people of Nexters to take part in game jams, hackathons, and relevant conferences and meetups as expert speakers.</li><li>Community &amp; ESG<strong><br></strong>We are proud of our local communities and support employees’ social initiatives. Dream big, act big: Nexters contribute to gaming’s positive impact on the world, hold a sustainability strategy, and take part in charity projects all over the world.</li><li>Work format<br>We’re flexible about your work location and will discuss the available options individually. Nexters also has team hubs in Armenia, Kazakhstan, and Cyprus.</li></ul>"
+    }
+   }
+  }
+ }
+]

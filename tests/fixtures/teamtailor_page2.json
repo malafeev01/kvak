@@ -1,0 +1,16 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Acme jobs",
+  "home_page_url": "https://acme.teamtailor.com/jobs",
+  "feed_url": "https://acme.teamtailor.com/jobs.json?page=2&per_page=50",
+  "items": [
+    {
+      "id": "99999999-2222-3333-4444-555555555555",
+      "title": "Hybrid QA Engineer",
+      "url": "https://acme.teamtailor.com/jobs/8114529-hybrid-qa-engineer",
+      "date_published": "2026-10-30T09:00:00+00:00",
+      "content_html": "<p>Test things.</p>",
+      "_jobposting": {"identifier": {"value": "8114529"}}
+    }
+  ]
+}

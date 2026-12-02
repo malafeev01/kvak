@@ -1,0 +1,9 @@
+{"offset": 0, "limit": 100, "totalFound": 3, "content": [
+  {"id": "7430001", "uuid": "u1", "name": "Senior Java Developer", "refNumber": "REF1",
+   "releasedDate": "2026-11-01T10:00:00.000Z",
+   "location": {"city": "Limassol", "region": "Limassol", "country": "cy", "remote": false, "hybrid": true, "fullLocation": "Limassol, Cyprus"},
+   "department": {"label": "Engineering"}, "function": {"label": "IT"}},
+  {"id": "7430002", "uuid": "u2", "name": "Remote DevOps Engineer", "refNumber": "REF2",
+   "releasedDate": "2026-11-02T10:00:00.000Z",
+   "location": {"city": "Athens", "country": "gr", "remote": true, "hybrid": false}}
+]}

@@ -1,0 +1,12 @@
+{
+  "meta": {"totalCount": 4},
+  "result": [
+    {"id": "101", "jobOpeningName": "Frontend Developer", "departmentLabel": "Engineering",
+     "employmentStatusLabel": "Full-Time", "location": {"city": "Nicosia", "state": null},
+     "atsLocation": {"country": "Cyprus", "state": null, "province": null, "city": "Nicosia"}, "isRemote": false},
+    {"id": "102", "jobOpeningName": "QA Engineer", "departmentLabel": "Quality",
+     "location": {"city": "Remote", "state": null}, "isRemote": true},
+    {"id": "103", "jobOpeningName": "Closed In Between", "departmentLabel": "Engineering", "isRemote": null},
+    {"id": "../evil", "jobOpeningName": "Injected id", "isRemote": null}
+  ]
+}

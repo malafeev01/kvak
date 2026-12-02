@@ -1,0 +1,318 @@
+[
+ {
+  "url": "https://www.comeet.co/careers-api/2.0/company/A1.00F/positions?token=1AF6BCA1AF27A1A35E86B6BC50D0&details=true",
+  "status": 200,
+  "json": [
+   {
+    "name": "Affiliate Manager",
+    "department": "Marketing",
+    "email": "plus500.09.371@applynow.io",
+    "email_alias": null,
+    "url_comeet_hosted_page": "https://www.comeet.com/jobs/plus500/A1.00F/affiliate-manager/09.371",
+    "url_recruit_hosted_page": "https://www.comeet.com/jobs/plus500/A1.00F/affiliate-manager/09.371",
+    "url_active_page": "https://careers.plus500.com/?pid=09.371",
+    "employment_type": null,
+    "experience_level": null,
+    "uid": "09.371",
+    "location": {
+     "name": "Haifa",
+     "country": "IL",
+     "city": "Haifa",
+     "state": "Israel",
+     "postal_code": null,
+     "street_name": "Building 10.2, Hareches Street 10, Matam Park,  8th floor",
+     "arrival_instructions": null,
+     "street_number": null,
+     "timezone": "Asia/Jerusalem",
+     "location_uid": "7A.40A",
+     "is_remote": false
+    },
+    "internal_use_custom_id": null,
+    "is_consent_needed": false,
+    "is_sms_consent_needed": false,
+    "referrals_reward": null,
+    "is_reward": false,
+    "company_referrals_reward": null,
+    "is_company_reward": false,
+    "url_detected_page": "https://careers.plus500.com/?pid=09.371",
+    "picture_url": null,
+    "time_updated": "2026-11-30T08:12:06Z",
+    "company_name": "Plus500",
+    "is_internal": false,
+    "linkedin_job_posting_id": null,
+    "workplace_type": "On-site",
+    "position_url": "https://www.comeet.co/careers-api/2.0/company/A1.00F/positions/09.371?token=1AF6BCA1AF27A1A35E86B6BC50D0",
+    "details": [
+     {
+      "name": "Description",
+      "value": "<p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">500Affiliates is one of the most well-known affiliation programs in the fintech area.</span></p><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">With more than thousands of registered affiliates, we keep on growing, strengthening our relationship with our partners, and penetrating new markets.&nbsp;</span></p><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">We are looking for a new affiliate manager who is passionate about online marketing and ready to build long-term relationships with some of the most well-known publishers. This person will join our top team and take part in our current team efforts and growth areas.</span></p><p class=\"editor-paragraph\"><u><b><strong class=\"editor-text-bold editor-text-underline\" style=\"white-space: pre-wrap;\">What you will do?&nbsp;</strong></b></u></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Expand our affiliation program by searching for new partners and identifying new opportunities worldwide</span></li><li value=\"2\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Upscale the current efforts - Collaborate with different teams to build and uplift the activity with our partners in order to achieve main goals</span></li><li value=\"3\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Conduct various campaigns and working methods to improve profitability</span></li><li value=\"4\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Proactively track, report, analyze, and optimize the performance of the partnerships, including identifying issues as they arise, assessing possible solutions, and executing them</span></li><li value=\"5\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Managing financial activities, responsible for monthly payments, fraud detection and special deals</span></li><li value=\"6\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Working closely with the compliance teams to ensure the affiliates' activity complies with our guidelines</span></li><li value=\"7\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Exhibit and represent the 500Affiliates program in conferences and in person meetings with affiliates</span></li></ul>",
+      "order": 1
+     },
+     {
+      "name": "Requirements",
+      "value": "<p class=\"editor-paragraph\"><u><b><strong class=\"editor-text-bold editor-text-underline\" style=\"white-space: pre-wrap;\">What You Bring to the Table</strong></b></u></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><b><strong class=\"editor-text-bold\" style=\"white-space: pre-wrap;\">B.A.&nbsp;or&nbsp;B.Sc.&nbsp;degree&nbsp;in&nbsp;Industrial&nbsp;Engineering&nbsp;&amp;&nbsp;Management,&nbsp;Business&nbsp;Administration,&nbsp;Economics,&nbsp;or&nbsp;a&nbsp;related&nbsp;field</strong></b></li><li value=\"2\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Proven experience in managing sales-related partnerships/user acquisition</span></li><li value=\"3\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Strong communication, negotiation, and interpersonal skills</span></li><li value=\"4\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Strong analytical skills</span></li><li value=\"5\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Fluency in English</span></li><li value=\"6\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Additional languages is an advantage</span></li><li value=\"7\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Passionate about finance and online marketing - an advantage</span></li><li value=\"8\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Self-starter and independent. Ability to take an entire project from A to Z</span></li><li value=\"9\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">A people person and a team player</span></li></ul>",
+      "order": 2
+     }
+    ],
+    "categories": [
+     {
+      "name": "About the department",
+      "value": null,
+      "order": 1
+     }
+    ]
+   },
+   {
+    "name": "Affiliate Manager & Analyst",
+    "department": "Marketing",
+    "email": "plus500.19.575@applynow.io",
+    "email_alias": null,
+    "url_comeet_hosted_page": "https://www.comeet.com/jobs/plus500/A1.00F/affiliate-manager--analyst/19.575",
+    "url_recruit_hosted_page": "https://www.comeet.com/jobs/plus500/A1.00F/affiliate-manager--analyst/19.575",
+    "url_active_page": "https://careers.plus500.com/?pid=19.575",
+    "employment_type": null,
+    "experience_level": null,
+    "uid": "19.575",
+    "location": {
+     "name": "Haifa",
+     "country": "IL",
+     "city": "Haifa",
+     "state": "Israel",
+     "postal_code": null,
+     "street_name": "Building 10.2, Hareches Street 10, Matam Park,  8th floor",
+     "arrival_instructions": null,
+     "street_number": null,
+     "timezone": "Asia/Jerusalem",
+     "location_uid": "7A.40A",
+     "is_remote": false
+    },
+    "internal_use_custom_id": null,
+    "is_consent_needed": false,
+    "is_sms_consent_needed": false,
+    "referrals_reward": null,
+    "is_reward": false,
+    "company_referrals_reward": null,
+    "is_company_reward": false,
+    "url_detected_page": "https://careers.plus500.com/?pid=19.575",
+    "picture_url": null,
+    "time_updated": "2026-12-01T13:04:02Z",
+    "company_name": "Plus500",
+    "is_internal": false,
+    "linkedin_job_posting_id": null,
+    "workplace_type": "On-site",
+    "position_url": "https://www.comeet.co/careers-api/2.0/company/A1.00F/positions/19.575?token=1AF6BCA1AF27A1A35E86B6BC50D0",
+    "details": [
+     {
+      "name": "Description",
+      "value": "<p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">500Affiliates is one of the leading affiliate programs in the fintech industry, with thousands of registered affiliates worldwide.</span></p><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">We are looking for a talented and motivated Junior Affiliate Manager &amp; Analyst to join our growing team. This is an exciting opportunity for a recent graduate looking to launch a career in data-driven online marketing, business development, and international partnership management.</span></p><p class=\"editor-paragraph\"><span style=\"white-space: pre-wrap;\">The role combines analytical thinking, commercial orientation, and relationship management in a dynamic, global environment.</span></p><p class=\"editor-paragraph\"><u><span class=\"editor-text-underline\" style=\"white-space: pre-wrap;\">What will you do?</span></u></p><ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Expand our affiliate program by identifying new partners and business opportunities worldwide.</span></li><li value=\"2\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Build and maintain long-term relationships with international partners.</span></li><li value=\"3\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Analyze affiliate performance, identify trends, and uncover growth opportunities.</span></li><li value=\"4\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Track, report, and optimize marketing activities to improve profitability.</span></li><li value=\"5\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Collaborate with internal teams to develop and optimize affiliate campaigns.</span></li><li value=\"6\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Manage financial activities, including monthly payments, fraud detection, and commercial deals.</span></li><li value=\"7\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Work closely with compliance teams to ensure affiliate activities meet company guidelines.</span></li><li value=\"8\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Represent the 500Affiliates program at international conferences and partner meetings.</span></li></ul>",
+      "order": 1
+     },
+     {
+      "name": "Requirements",
+      "value": "<ul class=\"editor-list-ul\"><li value=\"1\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">B.Sc. in Industrial Engineering and Management, Data Engineering, or Information Systems.</span></li><li value=\"2\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Strong analytical skills and a data-driven mindset.</span></li><li value=\"3\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Excellent written and verbal English – a must.</span></li><li value=\"4\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Strong communication, interpersonal, and negotiation skills.</span></li><li value=\"5\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Proactive, independent, and commercially oriented.</span></li><li value=\"6\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Previous experience in sales – an advantage.</span></li><li value=\"7\" class=\"editor-listitem\"><span style=\"white-space: pre-wrap;\">Interest in finance and online marketing – an advantage.</span></li></ul>",
+      "order": 2
+     }
+    ],
+    "categories": [
+     {
+      "name": "About the department",
+      "value": null,
+      "order": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://www.comeet.co/careers-api/2.0/company/2A.003/positions?token=A2346F51E6946F55B3B511832AFA23288CA23&details=true",
+  "status": 200,
+  "json": [
+   {
+    "name": "Collaborating / Supervising Physician – Psychiatry or Family Medicine",
+    "department": "Medical Operations (Providers)",
+    "email": "medvidi.6F.F6B@comeetapply.com",
+    "email_alias": null,
+    "url_comeet_hosted_page": "https://www.comeet.com/jobs/medvidi/2A.003/collaborating--supervising-physician--psychiatry-or-family-medicine/6F.F6B",
+    "url_recruit_hosted_page": "https://www.comeet.com/jobs/medvidi/2A.003/collaborating--supervising-physician--psychiatry-or-family-medicine/6F.F6B",
+    "url_active_page": "https://medvidi.com/careers/co/remote-usa/6F.F6B/collaborating-supervising-physician-psychiatry-or-family-medicine/all",
+    "employment_type": "Contract",
+    "experience_level": "Experienced",
+    "uid": "6F.F6B",
+    "location": {
+     "name": "Remote USA",
+     "country": "US",
+     "city": "San Jose",
+     "state": "CA",
+     "postal_code": null,
+     "street_name": null,
+     "arrival_instructions": null,
+     "street_number": null,
+     "timezone": "America/Iqaluit",
+     "location_uid": "EC.50A",
+     "is_remote": true
+    },
+    "internal_use_custom_id": null,
+    "is_consent_needed": false,
+    "is_sms_consent_needed": false,
+    "referrals_reward": null,
+    "is_reward": false,
+    "company_referrals_reward": null,
+    "is_company_reward": false,
+    "url_detected_page": "https://medvidi.com/careers/co/remote-usa/6F.F6B/collaborating-supervising-physician-psychiatry-or-family-medicine/all",
+    "picture_url": null,
+    "time_updated": "2026-11-23T22:30:11Z",
+    "company_name": "Medvidi",
+    "is_internal": false,
+    "linkedin_job_posting_id": "MTVfMzYzNDY0XzQ1ODYwM18xODU3NjEx",
+    "workplace_type": "Remote",
+    "position_url": "https://www.comeet.co/careers-api/2.0/company/2A.003/positions/6F.F6B?token=A2346F51E6946F55B3B511832AFA23288CA23",
+    "details": [
+     {
+      "name": "Description",
+      "value": "<p><strong>Remote | 1099 Independent Contractor | Flexible Commitment</strong></p><p>MEDvidi is seeking experienced <strong>Physicians (MD/DO)</strong> to serve as <strong>Collaborating / Supervising Physicians</strong> for our growing team of Psychiatric Mental Health Nurse Practitioners (PMHNPs).</p><p>We are especially interested in physicians who are licensed and eligible to collaborate with nurse practitioners in <strong>California, Ohio, Texas</strong>, and other states requiring or supporting physician collaboration or supervision.</p><p>This is an excellent opportunity for a physician interested in a <strong>flexible, remote collaboration role</strong> with a growing telehealth mental health organization.</p><p><br></p><p>About MEDvidi</p><p>MEDvidi is a nationwide telehealth platform focused on improving access to adult mental health care. Our providers treat conditions including ADHD, anxiety, depression, insomnia, and other common behavioral health conditions through virtual care.</p><p>Our clinical team includes physicians, psychiatrists, PMHNPs, nurses, and dedicated administrative support professionals.</p>",
+      "order": 1
+     },
+     {
+      "name": "Responsibilities",
+      "value": "<p>What You'll Do</p><p>As a Collaborating / Supervising Physician, you will:</p><ul><li>Provide physician collaboration or supervision for assigned PMHNPs in accordance with applicable state regulations</li><li>Review and execute required collaborative or supervisory agreements</li><li>Be available for clinical consultation as required</li><li>Participate in periodic chart reviews or quality oversight when required by state regulations</li><li>Support safe, compliant, evidence-based patient care</li><li>Maintain required state licensure and credentials</li><li>Work collaboratively with MEDvidi's clinical and operations teams</li></ul><p>This role is primarily focused on <strong>physician collaboration and oversight</strong> rather than maintaining a traditional patient panel.</p>",
+      "order": 2
+     },
+     {
+      "name": "Requirements",
+      "value": "<p><strong>Required:</strong></p><ul><li>Active, unrestricted <strong>MD or DO license</strong></li><li>Board certification or significant clinical experience in <strong>Psychiatry, Family Medicine, or another applicable specialty</strong></li><li>Eligible to provide physician collaboration/supervision for nurse practitioners</li><li>Active license in at least one state where physician collaboration is needed</li><li>Good professional standing with no significant licensing restrictions</li><li>Comfortable working within a telehealth environment</li></ul><p><strong>Highly Preferred:</strong></p><ul><li>Licensure in <strong>California, Ohio, and/or Texas</strong></li><li>Multiple active state medical licenses</li><li>Previous experience collaborating with or supervising PMHNPs/NPs</li><li>Experience in behavioral health, psychiatry, primary care, or telemedicine</li><li>Familiarity with controlled-substance prescribing and applicable federal and state regulations</li></ul><p>Why Collaborate With MEDvidi?</p><ul><li><strong>100% remote</strong></li><li>Flexible collaboration arrangement</li><li>Opportunity to support multiple advanced practice providers</li><li>Administrative and operational support provided</li><li>Established telehealth infrastructure</li><li>Opportunity to expand collaboration into additional states as our provider network grows</li><li>Work with an experienced multidisciplinary behavioral health team</li></ul><p>Additional State Licenses Are a Plus</p><p>We are actively expanding our physician collaboration network. Physicians licensed in <strong>multiple states</strong> are strongly encouraged to apply.</p><p>Priority needs may change based on provider growth, so physicians with licenses beyond California, Ohio, and Texas are welcome to apply and discuss current opportunities with our Talent Acquisition team.</p><p><strong>Employment Type:</strong> 1099 Independent Contractor</p><p><strong>Location:</strong> Remote – United States</p><p><strong>Specialties:</strong> Psychiatry, Family Medicine, Primary Care, Behavioral Health</p><p>Interested?</p><p>Apply today and speak with our Talent Acquisition team about your current state licenses, collaboration capacity, and available opportunities with MEDvidi.</p><p><br></p><p><strong><em>Equal Opportunity Employer Statement</em></strong></p><p><em>MEDvidi is an Equal Opportunity Employer. We celebrate diversity and are committed to creating an inclusive environment for all employees and contractors. All qualified applicants will receive consideration without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, disability, or veteran status.</em></p>",
+      "order": 3
+     },
+     {
+      "name": "What we offer",
+      "value": null,
+      "order": 4
+     }
+    ]
+   },
+   {
+    "name": "Join MEDvidi Design Talent Pool",
+    "department": "Design and User Experience",
+    "email": "medvidi.A6.D6F@comeetapply.com",
+    "email_alias": null,
+    "url_comeet_hosted_page": "https://www.comeet.com/jobs/medvidi/2A.003/join-medvidi-design-talent-pool/A6.D6F",
+    "url_recruit_hosted_page": "https://www.comeet.com/jobs/medvidi/2A.003/join-medvidi-design-talent-pool/A6.D6F",
+    "url_active_page": "https://medvidi.com/careers/co/poland-b2b/A6.D6F/join-medvidi-design-talent-pool/all",
+    "employment_type": "Full-time",
+    "experience_level": "Experienced",
+    "uid": "A6.D6F",
+    "location": {
+     "name": "Poland - B2B",
+     "country": "RS",
+     "city": "Belgrade",
+     "state": null,
+     "postal_code": null,
+     "street_name": null,
+     "arrival_instructions": null,
+     "street_number": null,
+     "timezone": "Europe/Vilnius",
+     "location_uid": "68.50F",
+     "is_remote": true
+    },
+    "internal_use_custom_id": null,
+    "is_consent_needed": false,
+    "is_sms_consent_needed": false,
+    "referrals_reward": null,
+    "is_reward": false,
+    "company_referrals_reward": null,
+    "is_company_reward": false,
+    "url_detected_page": "https://medvidi.com/careers/co/poland-b2b/A6.D6F/join-medvidi-design-talent-pool/all",
+    "picture_url": "https://comeet-euw-app.s3.amazonaws.com/2595/9fb60b7e13882a469aea8b71fff3d7bdf1e28021",
+    "time_updated": "2026-12-01T02:28:40Z",
+    "company_name": "Medvidi",
+    "is_internal": false,
+    "linkedin_job_posting_id": "MTVfMzYzNDY0XzQ0ODE3NV8xODE2NTA3",
+    "workplace_type": "Remote",
+    "position_url": "https://www.comeet.co/careers-api/2.0/company/2A.003/positions/A6.D6F?token=A2346F51E6946F55B3B511832AFA23288CA23",
+    "details": [
+     {
+      "name": "Description",
+      "value": "<p><strong>MEDvidi</strong> is an AI-powered mental healthcare platform setting a new standard for safe, effective, and scalable psychiatric care in the United States. We combine licensed providers with proprietary AI tools to deliver consistent, outcomes-driven treatment for conditions like ADHD, anxiety, depression, and more. MEDvidi's technology automates charting, follow-ups, and treatment planning, freeing providers to focus on patient care while improving efficiency and clinical quality.</p><p><br></p><p>As the platform is growing, our design team is expanding with it. <strong>If you're a talented Product Designer, we'd love to connect now so you're first in line when new opportunities open up.</strong></p><p><br></p><p>At MEDvidi, Design is much more than creating beautiful interfaces. Our designers partner closely with Product, Engineering, AI, Data, Clinical, and Operations teams to create experiences that help people achieve better mental health outcomes. We design products that build trust, create emotional connection, and guide patients through their treatment journey, while continuously improving our design system and supporting rapid product innovation.</p>",
+      "order": 1
+     },
+     {
+      "name": "Responsibilities",
+      "value": null,
+      "order": 2
+     },
+     {
+      "name": "Requirements",
+      "value": "<p><br></p><p><strong><span class=\"ql-cursor\">﻿</span>Languages:</strong> Our day-to-day collaboration involves both <strong>English</strong> and <strong>Russian</strong>, so for most roles we're looking for candidates with <strong>Upper-Intermediate (B2+) English</strong> and <strong>fluent Russian</strong> to ensure effective communication across teams.</p>",
+      "order": 3
+     },
+     {
+      "name": "What we offer",
+      "value": "<ul><li><strong>High-impact environment</strong> – help shape products that improve access to mental healthcare for thousands of patients.</li><li><strong>Growth &amp; compensation</strong> – competitive compensation and clear opportunities for professional growth.</li><li><strong>Remote-first culture</strong> – fully remote, long-term B2B collaboration designed for professionals across Europe and nearby regions.</li><li><strong>Flexible working model</strong> – CET-aligned working hours and the freedom to work from your own equipment and preferred workspace.</li><li><strong>Health &amp; wellness</strong> – health insurance after the probation period, plus sports and wellness compensation.</li><li><strong>Career development</strong> – ongoing career growth opportunities, including personalized English lessons via Preply.</li><li><strong>Time off</strong> – annual vacation, wellness days, and paid sick leave for the first 5 working days.</li><li><strong>Team culture</strong> – virtual and in-person corporate events, team gatherings, and thoughtful gifts for important life events.</li><li><strong>Cross-functional collaboration</strong> – work alongside Product, Engineering, AI, Data, Clinical, and Operations teams to solve meaningful problems.</li><li><strong>Meaningful challenges</strong> – design intuitive, user-centered experiences at the intersection of healthcare, AI, and technology.</li></ul><p><br></p><p><br></p><p><strong>How the Talent Pool works</strong></p><p>By joining our Design Talent Pool:</p><ul><li>Your profile will be reviewed by our Talent Acquisition team.</li><li>We'll keep your information in our internal talent network.</li><li>We'll reach out directly when a relevant Design opportunity becomes available.</li><li>You'll be among the first candidates considered for future openings.</li></ul><p><br></p><p><br></p><p><strong><em>If you're passionate about designing products that make a meaningful impact on people's lives, we'd love to hear from you.</em></strong></p>",
+      "order": 4
+     }
+    ]
+   },
+   {
+    "name": "Internal only role",
+    "department": "Design and User Experience",
+    "email": "medvidi.A6.D6F@comeetapply.com",
+    "email_alias": null,
+    "url_comeet_hosted_page": "https://www.comeet.com/jobs/medvidi/2A.003/join-medvidi-design-talent-pool/A6.D6F",
+    "url_recruit_hosted_page": "https://www.comeet.com/jobs/medvidi/2A.003/join-medvidi-design-talent-pool/A6.D6F",
+    "url_active_page": "https://medvidi.com/careers/co/poland-b2b/A6.D6F/join-medvidi-design-talent-pool/all",
+    "employment_type": "Full-time",
+    "experience_level": "Experienced",
+    "uid": "00.000",
+    "location": {
+     "name": "Poland - B2B",
+     "country": "RS",
+     "city": "Belgrade",
+     "state": null,
+     "postal_code": null,
+     "street_name": null,
+     "arrival_instructions": null,
+     "street_number": null,
+     "timezone": "Europe/Vilnius",
+     "location_uid": "68.50F",
+     "is_remote": true
+    },
+    "internal_use_custom_id": null,
+    "is_consent_needed": false,
+    "is_sms_consent_needed": false,
+    "referrals_reward": null,
+    "is_reward": false,
+    "company_referrals_reward": null,
+    "is_company_reward": false,
+    "url_detected_page": "https://medvidi.com/careers/co/poland-b2b/A6.D6F/join-medvidi-design-talent-pool/all",
+    "picture_url": "https://comeet-euw-app.s3.amazonaws.com/2595/9fb60b7e13882a469aea8b71fff3d7bdf1e28021",
+    "time_updated": "2026-12-01T02:28:40Z",
+    "company_name": "Medvidi",
+    "is_internal": true,
+    "linkedin_job_posting_id": "MTVfMzYzNDY0XzQ0ODE3NV8xODE2NTA3",
+    "workplace_type": "Remote",
+    "position_url": "https://www.comeet.co/careers-api/2.0/company/2A.003/positions/A6.D6F?token=A2346F51E6946F55B3B511832AFA23288CA23",
+    "details": [
+     {
+      "name": "Description",
+      "value": "<p><strong>MEDvidi</strong> is an AI-powered mental healthcare platform setting a new standard for safe, effective, and scalable psychiatric care in the United States. We combine licensed providers with proprietary AI tools to deliver consistent, outcomes-driven treatment for conditions like ADHD, anxiety, depression, and more. MEDvidi's technology automates charting, follow-ups, and treatment planning, freeing providers to focus on patient care while improving efficiency and clinical quality.</p><p><br></p><p>As the platform is growing, our design team is expanding with it. <strong>If you're a talented Product Designer, we'd love to connect now so you're first in line when new opportunities open up.</strong></p><p><br></p><p>At MEDvidi, Design is much more than creating beautiful interfaces. Our designers partner closely with Product, Engineering, AI, Data, Clinical, and Operations teams to create experiences that help people achieve better mental health outcomes. We design products that build trust, create emotional connection, and guide patients through their treatment journey, while continuously improving our design system and supporting rapid product innovation.</p>",
+      "order": 1
+     },
+     {
+      "name": "Responsibilities",
+      "value": null,
+      "order": 2
+     },
+     {
+      "name": "Requirements",
+      "value": "<p><br></p><p><strong><span class=\"ql-cursor\">﻿</span>Languages:</strong> Our day-to-day collaboration involves both <strong>English</strong> and <strong>Russian</strong>, so for most roles we're looking for candidates with <strong>Upper-Intermediate (B2+) English</strong> and <strong>fluent Russian</strong> to ensure effective communication across teams.</p>",
+      "order": 3
+     },
+     {
+      "name": "What we offer",
+      "value": "<ul><li><strong>High-impact environment</strong> – help shape products that improve access to mental healthcare for thousands of patients.</li><li><strong>Growth &amp; compensation</strong> – competitive compensation and clear opportunities for professional growth.</li><li><strong>Remote-first culture</strong> – fully remote, long-term B2B collaboration designed for professionals across Europe and nearby regions.</li><li><strong>Flexible working model</strong> – CET-aligned working hours and the freedom to work from your own equipment and preferred workspace.</li><li><strong>Health &amp; wellness</strong> – health insurance after the probation period, plus sports and wellness compensation.</li><li><strong>Career development</strong> – ongoing career growth opportunities, including personalized English lessons via Preply.</li><li><strong>Time off</strong> – annual vacation, wellness days, and paid sick leave for the first 5 working days.</li><li><strong>Team culture</strong> – virtual and in-person corporate events, team gatherings, and thoughtful gifts for important life events.</li><li><strong>Cross-functional collaboration</strong> – work alongside Product, Engineering, AI, Data, Clinical, and Operations teams to solve meaningful problems.</li><li><strong>Meaningful challenges</strong> – design intuitive, user-centered experiences at the intersection of healthcare, AI, and technology.</li></ul><p><br></p><p><br></p><p><strong>How the Talent Pool works</strong></p><p>By joining our Design Talent Pool:</p><ul><li>Your profile will be reviewed by our Talent Acquisition team.</li><li>We'll keep your information in our internal talent network.</li><li>We'll reach out directly when a relevant Design opportunity becomes available.</li><li>You'll be among the first candidates considered for future openings.</li></ul><p><br></p><p><br></p><p><strong><em>If you're passionate about designing products that make a meaningful impact on people's lives, we'd love to hear from you.</em></strong></p>",
+      "order": 4
+     }
+    ]
+   }
+  ]
+ }
+]

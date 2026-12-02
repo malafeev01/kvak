@@ -1,0 +1,29 @@
+{
+  "offers": [
+    {
+      "id": 2800490, "slug": "data-scientist-marketing-3", "title": "Data Scientist Marketing",
+      "company_name": "Acme", "location": "Amsterdam, Noord-Holland, Netherlands",
+      "city": "Amsterdam", "country": "Netherlands", "country_code": "NL",
+      "remote": false, "hybrid": true, "on_site": false, "status": "published",
+      "published_at": "2026-10-28 13:21:58 UTC",
+      "careers_url": "https://careers.acme.com/o/data-scientist-marketing-3",
+      "employment_type_code": "fulltime_permanent", "department": "Growth",
+      "description": "<p>Analyse campaigns.</p>", "requirements": "<ul><li>SQL</li><li>Python</li></ul>",
+      "salary": {"min": null, "max": null, "period": null, "currency": null}
+    },
+    {
+      "id": 2800491, "slug": "support-agent", "title": "Support Agent", "location": "Remote job",
+      "remote": true, "hybrid": false, "on_site": false, "status": "published",
+      "created_at": "2026-10-30 08:00:00 UTC",
+      "careers_url": "https://careers.acme.com/o/support-agent",
+      "description": "<p>Answer tickets.</p>"
+    },
+    {
+      "id": 2800492, "slug": "office-manager", "title": "Office Manager", "location": "Limassol",
+      "remote": false, "hybrid": false, "on_site": true, "status": "published",
+      "careers_url": "https://careers.acme.com/o/office-manager"
+    },
+    {"id": 2800493, "slug": "draft", "title": "Draft job", "status": "draft", "careers_url": "https://careers.acme.com/o/draft"},
+    {"id": 2800494, "title": "", "careers_url": "https://careers.acme.com/o/x"}
+  ]
+}

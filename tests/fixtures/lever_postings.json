@@ -1,0 +1,24 @@
+[
+  {
+    "id": "aaaa-1111",
+    "text": "Senior DevOps Engineer",
+    "hostedUrl": "https://jobs.eu.lever.co/acme/aaaa-1111",
+    "createdAt": 1762761600000,
+    "workplaceType": "hybrid",
+    "categories": {"location": "Limassol", "team": "Platform", "commitment": "Full-time"},
+    "descriptionPlain": "Run our Kubernetes platform.",
+    "lists": [
+      {"text": "Requirements", "content": "<li>Kubernetes</li><li>AWS</li>"}
+    ],
+    "additionalPlain": "We offer relocation support."
+  },
+  {
+    "id": "bbbb-2222",
+    "text": "QA Engineer (Remote)",
+    "hostedUrl": "https://jobs.eu.lever.co/acme/bbbb-2222",
+    "createdAt": 1762848000000,
+    "workplaceType": "unspecified",
+    "categories": {"location": "Cyprus"},
+    "description": "<div>Test automation with Playwright</div>"
+  }
+]

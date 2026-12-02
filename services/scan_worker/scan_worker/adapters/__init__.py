@@ -1,0 +1,22 @@
+from .ashby import AshbyAdapter
+from .bamboohr import BambooHRAdapter
+from .base import BaseAdapter, PermanentAdapterError
+from .comeet import ComeetAdapter
+from .custom import CustomSiteAdapter
+from .greenhouse import GreenhouseAdapter
+from .lever import LeverAdapter
+from .recruitee import RecruiteeAdapter
+from .smartrecruiters import SmartRecruitersAdapter
+from .teamtailor import TeamtailorAdapter
+from .workable import WorkableAdapter
+
+ADAPTERS: dict[str, BaseAdapter] = {a.ats_type: a for a in (
+    GreenhouseAdapter(), LeverAdapter(), AshbyAdapter(), WorkableAdapter(), RecruiteeAdapter(),
+    TeamtailorAdapter(), BambooHRAdapter(), SmartRecruitersAdapter(), ComeetAdapter(), CustomSiteAdapter())}
+
+
+def get_adapter(ats_type: str) -> BaseAdapter:
+    try:
+        return ADAPTERS[ats_type]
+    except KeyError:
+        raise PermanentAdapterError(f"no adapter for ats_type={ats_type!r}") from None

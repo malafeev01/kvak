@@ -1,0 +1,166 @@
+# Kvak 🐸
+
+*Ribbit! New jobs on the pond.* · [kvak.me](https://kvak.me)
+
+IT job monitoring: scans company career pages through their ATS APIs, keeps the history of every vacancy and
+sends a digest of new vacancies to Telegram. The mascot is a frog that hops from lily pad to lily pad (company to
+company) and croaks when something new shows up.
+
+> Formerly *jobradar*. The Docker Compose project, the Postgres volume (`jobradar_pgdata`) and the Postgres user/database
+> keep the old name on purpose, so an existing installation keeps its data. The Python package is `kvak_common`.
+
+This is the **stage 2** skeleton: separate services + RabbitMQ + scan run tracking.
+Parsers (9 ATS): Greenhouse, Lever, Ashby, Workable, Recruitee, Teamtailor, BambooHR, SmartRecruiters, Comeet,
+plus scrapers for companies' own career pages (`ats_type=custom`, see below).
+
+## Architecture
+
+```
+scheduler ──(1 message per company)──▶ [scan.company] ──▶ scan_worker ×N ──▶ PostgreSQL
+                                                                │ the last worker closes the run
+                                                                ▼
+ notifier ◀────────────────────────── [scan.run.completed] ◀────┘      watchdog (safety net)
+    │
+    ▼ Telegram (or stdout if no token is set)                          api (FastAPI): companies, vacancies, stats, start a run
+```
+
+| Service | What it does |
+|---|---|
+| `scheduler` | on a timer, creates a run (`scan_runs` + `scan_run_items`) and publishes the messages; takes no further part |
+| `scan_worker` | downloads a company's vacancies (ATS adapter), reconciles them with the DB, writes versions/events, closes its item; the last worker moves the run to `completed`/`partial` and publishes `scan.run.completed` |
+| `notifier` | on `run.completed`, builds the digest of new vacancies and sends it |
+| `watchdog` | closes stuck runs after a timeout and re-sends lost `run.completed` messages |
+| `api` | FastAPI: `/companies`, `/vacancies`, `/runs`, `/companies/{id}/stats`, `POST /runs` |
+
+Shared code: `libs/common/kvak_common` (models, reconciliation, messages, broker, migrations). Pure logic with no
+external dependencies (tested without Docker): `models`, `reconcile`, `text`, `messages`, `digest`, adapters (`parse`).
+
+## Running
+
+Requires Docker.
+
+```bash
+cp .env.example .env          # Telegram is optional: without it the digest is printed to the notifier logs
+make up                       # postgres, rabbitmq, migrations, api, scheduler, 2x scan_worker, notifier, watchdog
+make seed                     # Cyprus companies (every token confirmed by a successful scan)
+make scan                     # start a run now (the scheduler also does this on startup)
+make logs
+```
+
+- API and docs: http://localhost:8000/docs
+- RabbitMQ UI: http://localhost:15672 (guest / guest)
+- Runs: `curl localhost:8000/runs` and `curl localhost:8000/runs/<id>`
+- Vacancies: `curl 'localhost:8000/vacancies?q=angular&work_mode=remote'`
+
+**The first run for a company is a baseline**: vacancies are stored but not included in the digest, so you don't get
+hundreds of "new" ones. New vacancies appear in the digest from the second run on. To see a digest quickly, delete
+some vacancies from the DB and run `make scan` twice, or wait for real changes.
+
+## Tests
+
+```bash
+make test                     # unit tests: parsers on fixtures, reconciliation, messages, digest (stdlib only)
+make test-integration         # SQL logic on a real Postgres (docker compose up -d postgres)
+```
+
+What the unit tests cover: parsing for every adapter and custom site, HTML cleanup, EU/global hosts and the 404
+fallback, the content hash (whitespace does not create a version), reconciliation (new / changed / reopened / missed /
+closed with a two-miss threshold), protection against "empty answers", message contracts, splitting the digest at the
+Telegram limit. Integration tests: the vacancy lifecycle in the DB (versions, events, closing after the first miss,
+reopening) and that run completion is detected **exactly once** when workers finish at the same time.
+
+## Supported ATS
+
+| ATS | `board_token` | Requests per scan | Notes |
+|---|---|---|---|
+| greenhouse | board token | 1 | `ats_region=eu` tries `boards-api.eu.greenhouse.io` first, but that host currently has no DNS record, so the scan fails on a network error instead of falling back; EU boards are also served by the global host, so use `global` |
+| lever | slug | 1 | `ats_region=eu` for `jobs.eu.lever.co` |
+| ashby | board name | 1 | |
+| workable | subdomain `apply.workable.com/<token>` | 1 | duplicates across locations are merged; Cloudflare may answer 429 (retried later) |
+| recruitee | subdomain or career page domain | 1 | **from 2027-02-10 requires `X-Careers-Sites-Token`** (otherwise 401, the adapter fails with a clear message); fallback: the XML feed |
+| teamtailor | subdomain or custom domain (`career.example.com`) | 1 per page | JSON Feed `/jobs.json`, paginated via `next_url`; remote/hybrid only in `/jobs.rss` |
+| bamboohr | subdomain | 1 + **1 per vacancy** | undocumented widget endpoint; the list has no descriptions |
+| smartrecruiters | company identifier (case-sensitive) | 1 per 100 vacancies + **1 per vacancy** | robots.txt on `api.smartrecruiters.com` disallows everyone except LinkedInBot (see below) |
+| comeet | `<uid>_<token>`, e.g. `A1.00F_1AF6BCA1AF27A1A35E86B6BC50D0` | 1 | Careers API with `details=true` (descriptions in the same answer). The uid and token are public: the company's career page sends them to the browser (look for `comeet_uid`/`comeet_token`, `COMEET.init({"company-uid": ...})` or a `careers-api` URL in the HTML and scripts). A wrong pair answers 400, which is a permanent error; internal postings (`is_internal`) are skipped |
+
+Common safeguards: tokens are validated with regexes (no `/`, `@`, `:` can be injected into a host name), `next_url`
+is only followed to the same host over https, the number of pages is capped, vacancy details are fetched with capped
+concurrency (5), a vacancy that disappears between the list and its details (404) is skipped, and any other detail
+error retries the scan (so no "versions" without descriptions are created).
+
+**Kill switch:** `DISABLED_ATS=smartrecruiters,workable` in `.env` stops scanning the listed platforms
+(their run items get `failed` with an explanation).
+
+**SmartRecruiters and robots.txt.** The Posting API is documented as public, but robots.txt on `api.smartrecruiters.com`
+disallows crawling for everyone except LinkedInBot. Whether to use it is your call; if you don't want to, add
+`smartrecruiters` to `DISABLED_ATS`. For BambooHR and SmartRecruiters, one scan of a large board means hundreds of
+requests: optimisation (caching descriptions by id, polling less often) is planned.
+
+To try the adapters on real data: `make seed-smoke` adds small public Workable, Recruitee and Teamtailor boards.
+
+## Adding a new ATS
+
+1. `services/scan_worker/scan_worker/adapters/<ats>.py`: a class with `candidate_urls()` and a pure `parse()`.
+2. Register it in `adapters/__init__.py` and add the name to `SUPPORTED_ATS` (`kvak_common/models.py`);
+   the API takes the allowed values from there (the `test_registry_matches_supported_ats` test reminds you if you forget).
+   If you need pagination or a request per vacancy, override `fetch()` (example: `smartrecruiters.py`).
+3. Record real traffic: `PYTHONPATH=libs/common:services/scan_worker python3 scripts/record_fixture.py <ats> <token>`
+   (records every request the adapter makes, including pages and details) and replay it in a test with `load_recording(...)`.
+
+## Good to know
+
+- **Fixtures for the original ATS adapters in `tests/fixtures` were written by hand** from format descriptions
+  (documentation and third-party write-ups), not recorded from live services. Record real ones with
+  `scripts/record_fixture.py` and compare the fields, especially for BambooHR (the `/careers/{id}/detail` answer format
+  was reconstructed from third-party descriptions) and Teamtailor. The fixtures for custom sites (`site_*.json`,
+  `bolt_positions.html`) and Comeet (`comeet_positions.json`) are trimmed real traffic.
+- `scripts/seed_companies.py` mirrors the companies table of the running instance, so every token in it has been
+  confirmed by a successful scan.
+- Reliability: ack after commit; redelivering a message is safe (an item is only taken while `pending`);
+  a network failure → retry through the `scan.company.retry` queue (TTL 30 s) up to `MAX_ATTEMPTS`, then the item is
+  `failed`; a vacancy is closed after **two** successful runs without it, and on an empty answer or a drop of more than
+  50% in the vacancy count the result is not applied (the company becomes `degraded`).
+- `RETRY_DELAY_MS` sets the queue TTL; if you change it on a running broker, delete the `scan.company.retry` queue
+  (RabbitMQ does not allow redeclaring a queue with different arguments).
+- Next steps: Extractor (skills/seniority), Matcher, a multi-user bot, Alembic instead of the simple migration runner.
+
+## Companies' own career pages (`ats_type=custom`)
+
+For companies without an ATS whose job list can be fetched with a plain GET. Here `board_token` is the key of a scraper
+in `services/scan_worker/scan_worker/adapters/sites/` (e.g. `bolt`). The site URL is fixed in code, not in the DB, so
+`board_token` cannot point the worker at an arbitrary address.
+
+| Site | `board_token` | Requests per scan | Where the data comes from |
+|---|---|---|---|
+| Bolt | `bolt` | 1 | Next.js flight data (`"parsedJobs"`): every role, although the HTML links only 20; short description (the full text is only on each role's page) |
+| Playrix | `playrix` | 2 | The site's JSON API (`/api/v1/index.php`, `job/getList` + `job/getSectionList`). Needs **POST**: a GET on the same URL returns empty descriptions. Hidden postings are skipped |
+| Nexters (GDEV) | `nexters` | 1 + 1 per vacancy | JSON:API `/back/api/vacancies` (list without descriptions) and `/back/api/vacancies/{slug}`; the API has no locations |
+| WiseBits | `wisebits` | 1 + 1 per vacancy | `__NEXT_DATA__` of the home page (list) and of `/vacancies/{id}-{slug}` (description); `/api/*` is disallowed in robots.txt, so the pages are read |
+| Spotware (cTrader) | `spotware` | 1 + 1 per vacancy | HTML: `<article wire:key="vacancy-N">` cards on `/jobs`, description in `div.prose` |
+| FXBO | `fxbo` | 1 + 1 per vacancy | HTML: `a.vacancy-item` (locations in `data-division`), description in `div.text-content` |
+| G5 Games | `g5` | 1 + 1 per location | HTML: one page per location; a vacancy open in several locations is merged by id; short description (from the list) |
+| Amdocs | `amdocs-cyprus` | 1 per 10 vacancies + 1 per vacancy | Eightfold `/api/pcsx/search?location=Cyprus` and `/api/pcsx/position_details` (both paths allowed in robots.txt); Cyprus only, otherwise it is thousands of vacancies |
+
+Not connected: **Revolut** and **CFI** (both answer with a Cloudflare challenge), **Mitrade** (no job list of its own,
+only LinkedIn/Seek), **3CX** (vacancies on Odoo, `ops.3cx.com/jobs`, currently empty: no markup to check against).
+
+Adding a site:
+1. Download the page (`curl -A ... <url>`) and find where the data lives. Helpers in `adapters/pages.py`:
+   `json_ld(html, "JobPosting")` (schema.org, the most stable option), `next_data(html)` (Next.js pages router),
+   `next_flight_text(html)` + `json_values(text, key)` (Next.js app router and inline JSON state).
+   For server-rendered markup without data: `elements(html, cls)` (every element with a CSS class, e.g. job cards) and
+   `inner_html(html, cls)` (the description block). A SPA often has a JSON API behind it: look for `fetch(`/`/api/` in the JS bundle.
+2. `adapters/sites/<site>.py`: a `SiteScraper` subclass with `key`, `url` and a pure `parse(html)`; for pagination or
+   detail pages override `fetch()` and request details through `self.details(...)` (concurrency 3, a 404 is skipped,
+   other errors fail the scan). Register it in `sites/__init__.py`.
+3. If the data is missing from the page, raise `AdapterError` instead of returning an empty list: an empty answer
+   would close all of the company's vacancies.
+4. Fixture: trimmed real traffic in `tests/fixtures/site_<key>.json` (`load_recording` format, HTML in the `text` field,
+   POST requests keyed as `"POST <url>"`), test in `tests/unit/test_custom_sites.py`.
+   To record the full traffic: `scripts/record_fixture.py custom <key>` (HTML is stored in the `text` field).
+
+**Bot protection.** If a site answers with a JS challenge (Cloudflare: the `cf-mitigated: challenge` header or a
+`/cdn-cgi/challenge-platform/` page), `get_html()` raises `BlockedByBotProtection`: a permanent error, no retries.
+Such sites (e.g. revolut.com/careers) cannot be scanned with a plain GET, and we do not try to bypass the protection.
+First check whether one of the supported ATS is behind the career page ("Apply" links often lead to
+greenhouse/lever/ashby/workable) and connect the company through it.
