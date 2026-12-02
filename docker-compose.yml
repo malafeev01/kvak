@@ -1,12 +1,9 @@
-# Compose project name, pinned so containers and the pgdata volume (jobradar_pgdata) keep their names
-# even if the project folder is renamed. The Postgres user/db are also still called jobradar on purpose:
-# renaming them would mean migrating the existing data.
-name: jobradar
+name: kvak
 
 x-app: &app
   build: .
   environment: &env
-    DATABASE_URL: postgresql://jobradar:jobradar@postgres:5432/jobradar
+    DATABASE_URL: postgresql://kvak:kvak@postgres:5432/kvak
     RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
     TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
     TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
@@ -21,13 +18,13 @@ services:
   postgres:
     image: postgres:16
     environment:
-      POSTGRES_USER: jobradar
-      POSTGRES_PASSWORD: jobradar
-      POSTGRES_DB: jobradar
+      POSTGRES_USER: kvak
+      POSTGRES_PASSWORD: kvak
+      POSTGRES_DB: kvak
     ports: ["5432:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U jobradar"]
+      test: ["CMD-SHELL", "pg_isready -U kvak"]
       interval: 5s
       timeout: 3s
       retries: 10

@@ -40,7 +40,7 @@ class Settings:
     @staticmethod
     def from_env() -> "Settings":
         return Settings(
-            database_url=os.environ.get("DATABASE_URL", "postgresql://jobradar:jobradar@localhost:5432/jobradar"),
+            database_url=os.environ.get("DATABASE_URL", "postgresql://kvak:kvak@localhost:5432/kvak"),
             rabbitmq_url=os.environ.get("RABBITMQ_URL", "amqp://guest:guest@localhost:5672/"),
             telegram_bot_token=os.environ.get("TELEGRAM_BOT_TOKEN", ""),
             telegram_chat_id=os.environ.get("TELEGRAM_CHAT_ID", ""),

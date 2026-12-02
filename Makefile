@@ -22,5 +22,5 @@ test:          ## unit tests (stdlib only, no Docker needed)
 	PYTHONPATH=libs/common:services/scan_worker python3 -m unittest discover -s tests/unit -v
 
 test-integration:   ## needs Postgres: docker compose up -d postgres
-	RUN_INTEGRATION=1 DATABASE_URL=postgresql://jobradar:jobradar@localhost:5432/jobradar \
+	RUN_INTEGRATION=1 DATABASE_URL=postgresql://kvak:kvak@localhost:5432/kvak \
 	PYTHONPATH=libs/common:services/scan_worker python3 -m unittest discover -s tests/integration -v
