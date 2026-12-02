@@ -6,9 +6,6 @@ IT job monitoring: scans company career pages through their ATS APIs, keeps the 
 sends a digest of new vacancies to Telegram. The mascot is a frog that hops from lily pad to lily pad (company to
 company) and croaks when something new shows up.
 
-> Formerly *jobradar*. The Docker Compose project, the Postgres volume (`jobradar_pgdata`) and the Postgres user/database
-> keep the old name on purpose, so an existing installation keeps its data. The Python package is `kvak_common`.
-
 This is the **stage 2** skeleton: separate services + RabbitMQ + scan run tracking.
 Parsers (9 ATS): Greenhouse, Lever, Ashby, Workable, Recruitee, Teamtailor, BambooHR, SmartRecruiters, Comeet,
 plus scrapers for companies' own career pages (`ats_type=custom`, see below).
