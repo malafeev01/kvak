@@ -7,7 +7,6 @@ x-app: &app
     DATABASE_URL: postgresql://kvak:kvak@postgres:5432/kvak
     RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
     TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
-    TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
     SCAN_INTERVAL_MINUTES: ${SCAN_INTERVAL_MINUTES:-30}
     DISABLED_ATS: ${DISABLED_ATS:-}
   depends_on: &deps

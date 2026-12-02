@@ -100,10 +100,6 @@ async def main() -> None:
     setup_logging("notifier", settings.log_level)
     logging.getLogger("httpx").setLevel(logging.WARNING)   # its request log line contains the bot token
     pool = await create_pool(settings, max_size=2)
-    if settings.telegram_chat_id:
-        # the single chat of the pre-bot setup becomes a regular subscriber (once: a later /stop is respected)
-        await pool.execute("""INSERT INTO subscribers (chat_id, chat_type) VALUES ($1, 'legacy')
-                              ON CONFLICT (chat_id) DO NOTHING""", int(settings.telegram_chat_id))
     connection = await broker.connect(settings)
     channel = await connection.channel()
     await broker.declare_topology(channel, settings)

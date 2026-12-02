@@ -41,7 +41,6 @@ adapters (`parse`).
 1. Create a bot with [@BotFather](https://t.me/BotFather) and put its token into `.env` as `TELEGRAM_BOT_TOKEN`.
 2. `make up`. Anyone who sends `/start` to the bot (or adds it to a group and sends `/start` there) gets the digest
    after every run that found something new. Subscribers live in the `subscribers` table.
-3. `TELEGRAM_CHAT_ID` is optional and kept for older setups: that chat is added as a subscriber once.
 
 Only relevant vacancies go into the digest (`kvak_common/relevance.py`):
 - the location mentions Cyprus (`Cyprus`, `CY`, Limassol, Nicosia, Larnaca, Paphos and other towns), or
