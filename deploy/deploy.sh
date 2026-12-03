@@ -2,7 +2,7 @@
 # Runs ON THE SERVER, as root, started by GitHub Actions through SSM Run Command:
 #     /opt/kvak/deploy.sh <image tag (git sha)>
 # Writes .env from SSM Parameter Store, pulls the image, (re)starts the stack, adds companies from the seed list,
-# checks that every service is up, installs the daily backup timer.
+# checks that every service is up, installs the daily backup timer and the landing page stats timer.
 set -euo pipefail
 
 TAG="${1:?usage: deploy.sh <image tag>}"
@@ -58,6 +58,12 @@ echo "== backup timer"
 install -m 644 kvak-backup.service kvak-backup.timer /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable --now kvak-backup.timer >/dev/null
+
+echo "== landing page stats timer"
+install -m 644 kvak-stats.service kvak-stats.timer /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now kvak-stats.timer >/dev/null
+systemctl start kvak-stats.service || echo "!! publishing stats failed (the deploy itself is fine): journalctl -u kvak-stats" >&2
 
 echo "== cleanup old images"
 docker image prune -af --filter "until=168h" >/dev/null

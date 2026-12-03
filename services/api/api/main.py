@@ -1,10 +1,14 @@
+import asyncio
 import logging
+import os
 import re
+import time
 import uuid
 from contextlib import asynccontextmanager
 from typing import Literal, Optional
 
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import FastAPI, HTTPException, Query, Request, Response
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, field_validator
 
 from kvak_common import broker
@@ -12,6 +16,7 @@ from kvak_common.config import get_settings
 from kvak_common.db import create_pool
 from kvak_common.logging_setup import setup_logging
 from kvak_common.models import SUPPORTED_ATS
+from kvak_common.public_stats import collect_public_stats
 from kvak_common.runs import NoCompanies, RunAlreadyActive, start_run
 
 settings = get_settings()
@@ -31,6 +36,17 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Kvak", version="0.2.0", lifespan=lifespan)
+
+# In production the landing page reads a static stats.json that deploy/publish_stats.sh uploads to S3; this endpoint
+# serves the same data for local development (PUBLIC_CORS_ORIGINS = the local dev server). Only GET is allowed
+# cross-origin, so the admin endpoints (POST /runs, POST /companies) cannot be called from another site.
+_cors_origins = [o.strip() for o in os.environ.get("PUBLIC_CORS_ORIGINS", "").split(",") if o.strip()]
+if _cors_origins:
+    app.add_middleware(CORSMiddleware, allow_origins=_cors_origins, allow_methods=["GET"], allow_headers=[])
+
+PUBLIC_STATS_TTL = int(os.environ.get("PUBLIC_STATS_TTL_SECONDS", "300"))
+_stats_cache: dict = {"at": 0.0, "data": None}
+_stats_lock = asyncio.Lock()
 
 
 class CompanyIn(BaseModel):
@@ -178,3 +194,14 @@ async def trigger_run(request: Request):
     except NoCompanies:
         raise HTTPException(400, "no companies yet: POST /companies or run `make seed`")
     return {"run_id": run_id, "companies": total}
+
+
+@app.get("/public/stats")
+async def public_stats(request: Request, response: Response):
+    """Aggregates for the landing page: relevant vacancies only, nothing about subscribers. Cached in memory."""
+    async with _stats_lock:
+        if _stats_cache["data"] is None or time.monotonic() - _stats_cache["at"] > PUBLIC_STATS_TTL:
+            _stats_cache["data"] = await collect_public_stats(_pool(request), settings.scan_interval_minutes)
+            _stats_cache["at"] = time.monotonic()
+    response.headers["Cache-Control"] = f"public, max-age={min(PUBLIC_STATS_TTL, 300)}"
+    return _stats_cache["data"]

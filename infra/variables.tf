@@ -35,3 +35,21 @@ variable "create_github_oidc_provider" {
   type        = bool
   default     = true
 }
+
+variable "site_domain" {
+  description = "domain of the landing page; Terraform creates its Route 53 zone, certificate and records (\"\" = only the cloudfront.net address)"
+  type        = string
+  default     = "kvak.me"
+}
+
+variable "site_dns_ready" {
+  description = "true once the registrar points the domain at the zone's name servers: validates the certificate and attaches the domain to CloudFront"
+  type        = bool
+  default     = false
+}
+
+variable "github_frontend_repo" {
+  description = "owner/name of the landing page repository that is allowed to upload the site (only its main branch)"
+  type        = string
+  default     = "malafeev01/kvak-frontend"
+}

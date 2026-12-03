@@ -31,7 +31,7 @@ scheduler ──(1 message per company)──▶ [scan.company] ──▶ scan_w
 | `notifier` | on `run.completed`, picks the relevant new vacancies (see below), builds the digest and sends it to every active subscriber |
 | `bot` | Telegram bot (long polling, one replica): `/start` subscribes a chat, `/stop` unsubscribes, `/status`, `/help`, search by text or `/search`, `/companies` (monitored companies with their open relevant vacancies); blocking the bot or removing it from a group also unsubscribes |
 | `watchdog` | closes stuck runs after a timeout and re-sends lost `run.completed` messages |
-| `api` | FastAPI: `/companies`, `/vacancies`, `/runs`, `/companies/{id}/stats`, `POST /runs` |
+| `api` | FastAPI: `/companies`, `/vacancies`, `/runs`, `/companies/{id}/stats`, `POST /runs`, `/public/stats` (landing page) |
 
 Shared code: `libs/common/kvak_common` (models, reconciliation, messages, broker, migrations). Pure logic with no
 external dependencies (tested without Docker): `models`, `reconcile`, `text`, `messages`, `digest`, `relevance`,
@@ -110,6 +110,17 @@ git push main ──▶ GitHub Actions: unit + integration tests ──▶ docke
   Store (`/kvak/prod/POSTGRES_PASSWORD`, `RABBITMQ_PASSWORD`, `TELEGRAM_BOT_TOKEN`). Every deploy also runs the seed
   script, so a company added to `scripts/seed_companies.py` appears in production with the next push.
 - **Backups**: `pg_dump` to `s3://<bucket>/backups/` every night at 03:00 UTC (systemd timer), kept 30 days.
+- **Landing page** (kvak.me, repository `kvak-frontend`): a private S3 bucket behind CloudFront (`infra/site.tf`).
+  Every 5 minutes `kvak-stats.timer` runs `deploy/publish_stats.sh`: `python -m api.export_stats` inside the api
+  container builds the stats (`kvak_common/public_stats.py`, relevant vacancies only, nothing about subscribers) and
+  uploads them to `s3://<site bucket>/stats/stats.json`. The page reads that file from its own origin, so the API
+  stays closed to the internet. The server may write only `stats/*` in that bucket; the bucket name reaches it as the
+  SSM parameter `/kvak/prod/SITE_BUCKET` (created by Terraform). The domain (`site_domain`, default `kvak.me`) gets a
+  Route 53 zone, an ACM certificate in `us-east-1` and A/AAAA records from Terraform, in two steps: `terraform apply`,
+  put `terraform output site_name_servers` at the registrar, then `terraform apply -var site_dns_ready=true` (validates
+  the certificate and attaches the domain to CloudFront). The page is uploaded by the kvak-frontend repository's
+  GitHub Actions through the `kvak-github-site-deploy` role, which cannot touch `stats/`. Locally the same data is
+  served by `GET /public/stats` (CORS: `PUBLIC_CORS_ORIGINS`).
 - **Access** (no SSH): `aws ssm start-session --target <instance-id> --region eu-north-1`, then
   `cd /opt/kvak && sudo docker compose -f compose.prod.yml ps`. API: `aws ssm start-session --target <instance-id>
   --document-name AWS-StartPortForwardingSession --parameters portNumber=8000,localPortNumber=8000`, then
