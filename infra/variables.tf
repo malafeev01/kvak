@@ -24,6 +24,12 @@ variable "github_repo" {
   default     = "malafeev01/kvak"
 }
 
+variable "github_repo_with_ids" {
+  description = "the same repository in the newer OIDC subject format with immutable ids: owner@id/name@id"
+  type        = string
+  default     = "malafeev01@4310451/kvak@1480517237"
+}
+
 variable "create_github_oidc_provider" {
   description = "false if the AWS account already has the token.actions.githubusercontent.com OIDC provider"
   type        = bool

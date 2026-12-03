@@ -217,8 +217,11 @@ resource "aws_iam_role" "github_deploy" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          # only workflows running on the main branch of this repository
-          "token.actions.githubusercontent.com:sub" = "repo:${var.github_repo}:ref:refs/heads/main"
+          # only workflows running on the main branch of this repository (GitHub sends either subject format)
+          "token.actions.githubusercontent.com:sub" = [
+            "repo:${var.github_repo}:ref:refs/heads/main",
+            "repo:${var.github_repo_with_ids}:ref:refs/heads/main",
+          ]
         }
       }
     }]

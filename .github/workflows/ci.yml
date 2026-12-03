@@ -24,8 +24,8 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U kvak" --health-interval 5s --health-timeout 3s --health-retries 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -54,7 +54,7 @@ jobs:
       BUCKET: ${{ vars.DEPLOY_BUCKET }}
       INSTANCE_ID: ${{ vars.PROD_INSTANCE_ID }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
