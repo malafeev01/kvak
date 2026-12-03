@@ -1,0 +1,22 @@
+terraform {
+  required_version = ">= 1.6"
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = ">= 5.80"
+    }
+  }
+  # State is kept locally in infra/terraform.tfstate (git-ignored). It holds no secrets: passwords and the
+  # bot token live in SSM Parameter Store and are put there with the AWS CLI, not with Terraform.
+  # Back it up, or move it to an S3 backend if more than one machine will run terraform.
+}
+
+provider "aws" {
+  region = var.region
+  default_tags {
+    tags = {
+      Project = var.name
+      Env     = "prod"
+    }
+  }
+}

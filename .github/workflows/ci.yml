@@ -1,0 +1,108 @@
+name: CI/CD
+
+# push to main: tests -> build image -> push to ECR -> deploy to the EC2 server through SSM.
+# pull requests: tests only.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:                       # throw-away database for the integration tests
+        image: postgres:16
+        env:
+          POSTGRES_USER: kvak
+          POSTGRES_PASSWORD: kvak
+          POSTGRES_DB: kvak
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U kvak" --health-interval 5s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Unit tests
+        run: make test
+      - name: Integration tests
+        env:
+          RUN_INTEGRATION: "1"
+          DATABASE_URL: postgresql://kvak:kvak@localhost:5432/kvak
+        run: PYTHONPATH=libs/common:services/scan_worker python -m unittest discover -s tests/integration -v
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-prod              # one deploy at a time; a newer push waits for the running one
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write                 # OIDC token for AWS: no access keys stored in GitHub
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      IMAGE: ${{ vars.ECR_REPOSITORY_URL }}:${{ github.sha }}
+      BUCKET: ${{ vars.DEPLOY_BUCKET }}
+      INSTANCE_ID: ${{ vars.PROD_INSTANCE_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - uses: aws-actions/amazon-ecr-login@v2
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build and push the image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ env.IMAGE }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Upload deploy files
+        run: aws s3 cp deploy/ "s3://${BUCKET}/deploy/${GITHUB_SHA}/" --recursive --only-show-errors
+
+      - name: Deploy to the server
+        run: |
+          params=$(jq -nc --arg b "$BUCKET" --arg s "$GITHUB_SHA" --arg r "$AWS_REGION" '{
+            commands: [
+              "set -euo pipefail",
+              "aws s3 cp --recursive --only-show-errors s3://\($b)/deploy/\($s)/ /opt/kvak/ --region \($r)",
+              "chmod +x /opt/kvak/*.sh",
+              "/opt/kvak/deploy.sh \($s)"
+            ],
+            executionTimeout: ["900"]
+          }')
+          cmd=$(aws ssm send-command --instance-ids "$INSTANCE_ID" --document-name AWS-RunShellScript \
+                  --comment "kvak ${GITHUB_SHA::7}" --parameters "$params" \
+                  --query Command.CommandId --output text)
+          echo "SSM command $cmd"
+          status=Pending
+          for _ in $(seq 1 180); do
+            sleep 5
+            status=$(aws ssm get-command-invocation --command-id "$cmd" --instance-id "$INSTANCE_ID" \
+                       --query Status --output text 2>/dev/null || echo Pending)
+            case "$status" in Pending|InProgress|Delayed) continue ;; *) break ;; esac
+          done
+          aws ssm get-command-invocation --command-id "$cmd" --instance-id "$INSTANCE_ID" \
+            --query StandardOutputContent --output text
+          echo "---- stderr"
+          aws ssm get-command-invocation --command-id "$cmd" --instance-id "$INSTANCE_ID" \
+            --query StandardErrorContent --output text
+          echo "status: $status"
+          test "$status" = "Success"

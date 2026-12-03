@@ -1,0 +1,8 @@
+[Unit]
+Description=Kvak database backup to S3
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/kvak/backup.sh

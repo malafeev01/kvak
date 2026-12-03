@@ -1,0 +1,87 @@
+# Production stack on the EC2 server. Same services as docker-compose.yml, but:
+# images come from ECR (built by GitHub Actions), passwords come from SSM Parameter Store (via .env written by
+# deploy.sh), no port is reachable from outside (the API listens on 127.0.0.1 only: use SSM port forwarding),
+# and everything restarts after a crash or a reboot.
+name: kvak
+
+x-app: &app
+  image: ${KVAK_IMAGE:?KVAK_IMAGE is not set}
+  restart: unless-stopped
+  environment: &env
+    DATABASE_URL: postgresql://kvak:${POSTGRES_PASSWORD:?}@postgres:5432/kvak
+    RABBITMQ_URL: amqp://kvak:${RABBITMQ_PASSWORD:?}@rabbitmq:5672/
+    TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+    SCAN_INTERVAL_MINUTES: ${SCAN_INTERVAL_MINUTES:-30}
+    DISABLED_ATS: ${DISABLED_ATS:-}
+  depends_on: &deps
+    postgres: {condition: service_healthy}
+    rabbitmq: {condition: service_healthy}
+    migrate: {condition: service_completed_successfully}
+
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: kvak
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: kvak
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kvak"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:3.13
+    restart: unless-stopped
+    hostname: rabbitmq          # RabbitMQ keeps its data per node name: a fixed name keeps queues across restarts
+    environment:
+      RABBITMQ_DEFAULT_USER: kvak
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?}
+    volumes: [rabbitdata:/var/lib/rabbitmq]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+
+  migrate:
+    image: ${KVAK_IMAGE:?}
+    environment: *env
+    command: python -m kvak_common.migrate
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: "no"
+
+  api:
+    <<: *app
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    ports: ["127.0.0.1:8000:8000"]
+
+  scheduler:
+    <<: *app
+    command: python -m scheduler.main
+
+  scan_worker:
+    <<: *app
+    command: python -m scan_worker.main
+    deploy:
+      replicas: 2
+
+  notifier:
+    <<: *app
+    command: python -m notifier.main
+
+  watchdog:
+    <<: *app
+    command: python -m watchdog.main
+
+  bot:                     # exactly one replica: Telegram allows a single getUpdates poller per token
+    <<: *app
+    command: python -m bot.main
+
+volumes:
+  pgdata:
+  rabbitdata:
