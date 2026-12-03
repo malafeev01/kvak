@@ -18,7 +18,7 @@ async def main() -> None:
     settings = get_settings()
     pool = await create_pool(settings, max_size=1)
     try:
-        stats = await collect_public_stats(pool, settings.scan_interval_minutes)
+        stats = await collect_public_stats(pool, settings.scan_interval_minutes, settings.link_secret, settings.site_url)
     finally:
         await pool.close()
     json.dump(stats, sys.stdout, ensure_ascii=False, separators=(",", ":"))

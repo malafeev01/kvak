@@ -201,7 +201,8 @@ async def public_stats(request: Request, response: Response):
     """Aggregates for the landing page: relevant vacancies only, nothing about subscribers. Cached in memory."""
     async with _stats_lock:
         if _stats_cache["data"] is None or time.monotonic() - _stats_cache["at"] > PUBLIC_STATS_TTL:
-            _stats_cache["data"] = await collect_public_stats(_pool(request), settings.scan_interval_minutes)
+            _stats_cache["data"] = await collect_public_stats(_pool(request), settings.scan_interval_minutes,
+                                                             settings.link_secret, settings.site_url)
             _stats_cache["at"] = time.monotonic()
     response.headers["Cache-Control"] = f"public, max-age={min(PUBLIC_STATS_TTL, 300)}"
     return _stats_cache["data"]

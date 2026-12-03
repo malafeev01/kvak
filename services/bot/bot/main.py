@@ -13,12 +13,13 @@ import httpx
 from kvak_common.config import get_settings
 from kvak_common.db import create_pool
 from kvak_common.i18n import lang_of
+from kvak_common.links import add_links
 from kvak_common.logging_setup import setup_logging
 from kvak_common.relevance import is_relevant
 from kvak_common.telegram import ChatUnavailable, TelegramClient, TelegramError
 
 from .commands import (COMMANDS, FEEDBACK_MAX_LEN, FEEDBACK_PER_HOUR, SEARCH_LIMIT, command_args, feedback_list_header,
-                       feedback_ref, format_admin_feedback, format_companies, format_results, is_feedback_prompt,
+                       feedback_ref, format_admin_feedback, format_admin_stats, format_companies, format_results, is_feedback_prompt,
                        like_pattern, parse_command, parse_query, rank_results, text)
 
 log = logging.getLogger("bot")
@@ -65,7 +66,7 @@ async def search(pool, words: list[str]) -> tuple[list[dict], int]:
     where = " AND ".join(f"({fields.format(i=i)} OR coalesce(ver.description, '') ILIKE ${i})"
                          for i in range(1, len(args) + 1))
     rows = await pool.fetch(
-        f"""SELECT c.name AS company, c.city, v.title, v.location, v.work_mode, v.url, v.first_seen_at,
+        f"""SELECT v.id AS vacancy_id, c.name AS company, c.city, v.title, v.location, v.work_mode, v.url, v.first_seen_at,
                    ARRAY[{hits}] AS hits
             FROM vacancies v
             JOIN companies c ON c.id = v.company_id
@@ -73,7 +74,8 @@ async def search(pool, words: list[str]) -> tuple[list[dict], int]:
             WHERE v.closed_at IS NULL AND {where}
             LIMIT 2000""", *args)
     found = rank_results([dict(r) for r in rows if is_relevant(r["location"], r["work_mode"], r["city"])])
-    return found[:SEARCH_LIMIT], len(found)
+    settings = get_settings()
+    return add_links(found[:SEARCH_LIMIT], settings.link_secret, settings.site_url), len(found)
 
 
 async def company_list(pool) -> list[dict]:
@@ -158,6 +160,32 @@ async def list_feedback(pool, tg: TelegramClient, admin_chat: int, limit: int = 
         await tg.send_message(admin_chat, format_admin_feedback(dict(row)))
 
 
+async def admin_stats(pool) -> str:
+    subs = await pool.fetchrow(
+        """SELECT count(*) FILTER (WHERE active) AS active,
+                  count(*) FILTER (WHERE active AND chat_type = 'private') AS people,
+                  count(*) FILTER (WHERE active AND chat_type <> 'private') AS groups,
+                  count(*) FILTER (WHERE active AND language = 'ru') AS ru,
+                  count(*) FILTER (WHERE active AND language = 'en') AS en,
+                  count(*) FILTER (WHERE active AND subscribed_at > now() - interval '7 days') AS new_7d,
+                  count(*) FILTER (WHERE active AND subscribed_at > now() - interval '30 days') AS new_30d,
+                  count(*) FILTER (WHERE NOT active AND unsubscribed_at > now() - interval '7 days') AS left_7d,
+                  count(*) FILTER (WHERE NOT active AND unsubscribed_at > now() - interval '30 days') AS left_30d
+           FROM subscribers""")
+    clicks = await pool.fetchrow(
+        """SELECT coalesce(sum(clicks) FILTER (WHERE day = (now() AT TIME ZONE 'UTC')::date), 0) AS today,
+                  coalesce(sum(clicks) FILTER (WHERE day > (now() AT TIME ZONE 'UTC')::date - 7), 0) AS d7,
+                  coalesce(sum(clicks) FILTER (WHERE day > (now() AT TIME ZONE 'UTC')::date - 30), 0) AS d30
+           FROM vacancy_clicks""")
+    top = await pool.fetch(
+        """SELECT c.name AS company, sum(k.clicks) AS clicks
+           FROM vacancy_clicks k JOIN vacancies v ON v.id = k.vacancy_id JOIN companies c ON c.id = v.company_id
+           WHERE k.day > (now() AT TIME ZONE 'UTC')::date - 30
+           GROUP BY c.name ORDER BY clicks DESC LIMIT 5""")
+    feedback_open = await pool.fetchval("SELECT count(*) FROM feedback WHERE answered_at IS NULL")
+    return format_admin_stats(dict(subs), dict(clicks), [dict(t) for t in top], feedback_open)
+
+
 def _replied_bot_text(msg: dict, bot_username: str) -> str | None:
     """Text of the bot's message this message replies to (None if it is not a reply to the bot)."""
     target = msg.get("reply_to_message") or {}
@@ -228,6 +256,8 @@ async def handle_update(pool, tg: TelegramClient, bot_username: str, update: dic
                                   reply_parameters={"message_id": msg["message_id"]},
                                   # no input_field_placeholder: clients keep showing it in the input field
                                   reply_markup={"force_reply": True, "selective": True})
+    elif cmd == "stats" and admin_chat and chat["id"] == admin_chat:
+        await tg.send_message(chat["id"], await admin_stats(pool))
     elif cmd == "feedbacks" and admin_chat and chat["id"] == admin_chat:
         await list_feedback(pool, tg, admin_chat)
     elif cmd == "myid":   # for setting FEEDBACK_CHAT_ID

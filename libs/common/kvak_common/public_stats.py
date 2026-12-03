@@ -14,6 +14,7 @@ from datetime import datetime, timedelta
 from statistics import median
 from typing import Iterable, Mapping, Optional
 
+from .links import tracked_url
 from .relevance import is_relevant, mentions_cyprus
 
 DAILY_DAYS = 30
@@ -295,14 +296,14 @@ def build_public_stats(vacancies: Iterable[Mapping], companies: Iterable[Mapping
                        "new_7d": comp_new7[cid], "new_30d": comp_new30[cid]} for cid in top],
         "hot_companies": [{"name": comp[cid]["name"], "new_30d": comp_new30[cid]} for cid in hot],
         "latest": [{"title": v["title"], "company": comp[v["company_id"]]["name"], "location": v.get("location"),
-                    "work_mode": work_mode(v), "url": v["url"],
+                    "work_mode": work_mode(v), "url": v["url"], "vacancy_id": v.get("vacancy_id"),
                     "first_seen_at": v["first_seen_at"].isoformat() if v.get("first_seen_at") else None}
                    for v in latest],
     }
 
 
 PUBLIC_STATS_SQL = """
-SELECT v.company_id, v.title, v.location, v.work_mode, v.url, v.first_seen_at,
+SELECT v.id AS vacancy_id, v.company_id, v.title, v.location, v.work_mode, v.url, v.first_seen_at,
        v.first_seen_at AT TIME ZONE 'Asia/Nicosia' AS seen_local,
        v.closed_at AT TIME ZONE 'Asia/Nicosia' AS closed_local,
        f.vacancy_id IS NOT NULL AS fresh,
@@ -316,12 +317,17 @@ WHERE v.closed_at IS NULL OR v.closed_at > now() - interval '120 days'
 """
 
 
-async def collect_public_stats(pool, scan_interval_minutes: int = 30) -> dict:
-    """Run the queries on an asyncpg pool and build the stats."""
+async def collect_public_stats(pool, scan_interval_minutes: int = 30, link_secret: str = "",
+                               site_url: str = "https://kvak.me") -> dict:
+    """Run the queries on an asyncpg pool and build the stats. With link_secret the latest vacancies get
+    tracked links (kvak_common.links), so clicks from the landing page are counted too."""
     async with pool.acquire() as conn:
         companies = await conn.fetch("SELECT id, name, city, domain FROM companies WHERE status <> 'disabled'")
         vacancies = await conn.fetch(PUBLIC_STATS_SQL)
         now_local = await conn.fetchval("SELECT (now() AT TIME ZONE 'Asia/Nicosia')::timestamp")
         last_scan_at = await conn.fetchval("SELECT max(finished_at) FROM scan_runs")
-    return build_public_stats([dict(v) for v in vacancies], [dict(c) for c in companies], now_local,
-                              last_scan_at=last_scan_at, scan_interval_minutes=scan_interval_minutes)
+    stats = build_public_stats([dict(v) for v in vacancies], [dict(c) for c in companies], now_local,
+                               last_scan_at=last_scan_at, scan_interval_minutes=scan_interval_minutes)
+    for item in stats["latest"]:
+        item["url"] = tracked_url(item.pop("vacancy_id", None), item["url"], link_secret, site_url)
+    return stats

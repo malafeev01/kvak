@@ -17,6 +17,7 @@ from kvak_common.config import get_settings
 from kvak_common.db import create_pool
 from kvak_common.digest import build_digest
 from kvak_common.i18n import digest_header
+from kvak_common.links import add_links
 from kvak_common.logging_setup import setup_logging
 from kvak_common.messages import RUN_COMPLETED_QUEUE, RunCompleted
 from kvak_common.relevance import is_relevant
@@ -60,7 +61,7 @@ async def broadcast(pool, tg: TelegramClient | None, run_id: str, messages: dict
     log.info("run %s: digest sent to %d chats (%d gone, %d failed)", run_id, sent, gone, failed)
 
 
-async def process_run(pool, tg: TelegramClient | None, run_id: str) -> None:
+async def process_run(pool, tg: TelegramClient | None, run_id: str, link_secret: str = "", site_url: str = "") -> None:
     run = await pool.fetchrow(
         """SELECT r.status, r.total, r.notified_at,
                   (SELECT count(*) FROM scan_run_items i WHERE i.run_id = r.id AND i.status = 'failed') AS failed
@@ -73,14 +74,15 @@ async def process_run(pool, tg: TelegramClient | None, run_id: str) -> None:
         return
 
     rows = await pool.fetch(
-        """SELECT e.id, c.name AS company, c.city, v.title, v.location, v.work_mode, v.url
+        """SELECT e.id, v.id AS vacancy_id, c.name AS company, c.city, v.title, v.location, v.work_mode, v.url
            FROM vacancy_events e
            JOIN vacancies v ON v.id = e.vacancy_id
            JOIN companies c ON c.id = e.company_id
            WHERE e.run_id = $1::uuid AND e.type IN ('new', 'reopened')
              AND e.notified_at IS NULL AND v.closed_at IS NULL
            ORDER BY c.name, v.title""", run_id)
-    relevant = [dict(r) for r in rows if is_relevant(r["location"], r["work_mode"], r["city"])]
+    relevant = add_links([dict(r) for r in rows if is_relevant(r["location"], r["work_mode"], r["city"])],
+                         link_secret, site_url or "https://kvak.me")
     log.info("run %s: %d new vacancies, %d relevant", run_id, len(rows), len(relevant))
 
     if relevant:
@@ -111,7 +113,7 @@ async def main() -> None:
 
         async def handle(body: bytes) -> None:
             msg = RunCompleted.from_bytes(body)
-            await process_run(pool, tg, msg.run_id)
+            await process_run(pool, tg, msg.run_id, settings.link_secret, settings.site_url)
 
         await broker.start_consumer(channel, RUN_COMPLETED_QUEUE, handle, prefetch=1)
         stop = asyncio.Event()

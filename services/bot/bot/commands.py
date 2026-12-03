@@ -229,6 +229,27 @@ def feedback_list_header(count: int, shown: int) -> str:
     return f"📬 Без ответа: {count}{more}. Ответьте (reply) на любое, чтобы написать автору."
 
 
+def format_admin_stats(subs: Mapping, clicks: Mapping, top: Sequence[Mapping], feedback_open: int) -> str:
+    """/stats for the admin chat (Russian). subs: active, people, groups, ru, en, new_7d, new_30d, left_7d, left_30d;
+    clicks: today, d7, d30 (UTC days); top: company, clicks (30 days)."""
+    lines = [
+        "📊 <b>Kvak</b>",
+        "",
+        f"👥 <b>Подписчики: {subs['active']}</b>",
+        f"люди {subs['people']} · группы {subs['groups']}",
+        f"ru {subs['ru']} · en {subs['en']}",
+        f"за 7 дней: +{subs['new_7d']} / −{subs['left_7d']}",
+        f"за 30 дней: +{subs['new_30d']} / −{subs['left_30d']}",
+        "",
+        "🖱 <b>Переходы на вакансии</b>",
+        f"сегодня {clicks['today']} · 7 дней {clicks['d7']} · 30 дней {clicks['d30']}",
+    ]
+    if top:
+        lines.append("топ компаний за 30 дней: " + ", ".join(f"{html.escape(t['company'])} {t['clicks']}" for t in top))
+    lines += ["", f"📝 Отзывов без ответа: {feedback_open}" + (" (/feedbacks)" if feedback_open else "")]
+    return "\n".join(lines)
+
+
 def _plural(n: int, one: str, few: str, many: str) -> str:
     if n % 10 == 1 and n % 100 != 11:
         return one

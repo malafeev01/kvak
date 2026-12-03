@@ -11,6 +11,8 @@ if [ -z "$SITE_BUCKET" ]; then
   exit 0
 fi
 
+/opt/kvak/sync_clicks.sh || echo "!! syncing clicks failed (stats are published anyway)" >&2
+
 tmp=$(mktemp)
 trap 'rm -f "$tmp"' EXIT
 docker compose -f compose.prod.yml exec -T api python -m api.export_stats > "$tmp"

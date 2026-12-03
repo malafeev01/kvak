@@ -50,6 +50,18 @@ and the bot delivers the reply to the author in their language and stores it as 
 chat re-sends the latest unanswered ones. At most 5 messages per chat per hour, 2000 characters each. Without
 `FEEDBACK_CHAT_ID` the messages are only stored: `SELECT * FROM feedback WHERE answered_at IS NULL`.
 
+**Admin stats.** `/stats` in the admin chat (`FEEDBACK_CHAT_ID`): active subscribers (people / groups, ru / en),
+subscribed and unsubscribed in 7 and 30 days, clicks on vacancy links today / 7 / 30 days with the top companies,
+unanswered feedback.
+
+**Click counting.** Vacancy links in the digest, in search results and in the landing page's "latest" list are
+`https://kvak.me/j/<vacancy id>?u=<url>&s=<signature>` (`kvak_common/links.py`; HMAC with the SSM SecureString
+`/kvak/prod/LINK_SECRET`). CloudFront sends `/j/*` to the `kvak-redirect` Lambda (`infra/lambda/redirect.py`,
+`infra/clicks.tf`): it checks the signature (a forged link goes to the home page, so the domain is no open redirect),
+adds 1 to a per-day, per-vacancy counter in the `kvak-clicks` DynamoDB table and redirects. No IP, user agent or
+cookie is stored; known crawlers are not counted. `deploy/sync_clicks.sh` (run by the stats timer every 5 minutes)
+copies today's and yesterday's counters into `vacancy_clicks`. Without `LINK_SECRET` links stay plain.
+
 **Languages.** The bot speaks Russian to people whose Telegram app language is `ru*` (Telegram sends it as
 `from.language_code` with every message) and English to everyone else (`kvak_common/i18n.py`). The language is stored
 per chat (`subscribers.language`): in a private chat it follows the owner's latest message, in a group it is set by

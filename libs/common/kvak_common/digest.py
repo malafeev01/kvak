@@ -7,7 +7,7 @@ TELEGRAM_LIMIT = 4096
 
 def format_line(row: Mapping) -> str:
     line = (f'• <b>{html.escape(row["company"])}</b>: '
-            f'<a href="{html.escape(row["url"], quote=True)}">{html.escape(row["title"])}</a>')
+            f'<a href="{html.escape(row.get("link") or row["url"], quote=True)}">{html.escape(row["title"])}</a>')
     if row.get("location"):
         line += f' ({html.escape(row["location"])})'
     if row.get("work_mode"):

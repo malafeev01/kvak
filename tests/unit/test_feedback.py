@@ -2,6 +2,7 @@ import unittest
 from datetime import datetime
 
 from bot.commands import (FEEDBACK_PROMPTS, TEXTS, feedback_list_header, feedback_ref, format_admin_feedback,
+                          format_admin_stats,
                           is_feedback_prompt, parse_command)
 
 ROW = {"id": 12, "chat_id": 5, "chat_type": "private", "user_id": 7, "username": "frog", "name": "Kermit <K>",
@@ -41,6 +42,14 @@ class FeedbackTest(unittest.TestCase):
         self.assertIn("Без ответа: 3.", feedback_list_header(3, 3))
         self.assertIn("последние 10", feedback_list_header(14, 10))
 
+
+    def test_admin_stats(self):
+        subs = dict(active=120, people=110, groups=10, ru=90, en=30, new_7d=15, new_30d=60, left_7d=2, left_30d=5)
+        msg = format_admin_stats(subs, dict(today=4, d7=80, d30=310), [{"company": "A&B", "clicks": 40}], 2)
+        for part in ("Подписчики: 120", "люди 110 · группы 10", "ru 90 · en 30", "+15 / −2", "+60 / −5",
+                     "сегодня 4 · 7 дней 80 · 30 дней 310", "A&amp;B 40", "без ответа: 2 (/feedbacks)"):
+            self.assertIn(part, msg)
+        self.assertNotIn("топ", format_admin_stats(subs, dict(today=0, d7=0, d30=0), [], 0))
 
 
 if __name__ == "__main__":
