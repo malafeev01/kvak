@@ -41,9 +41,6 @@ class FeedbackTest(unittest.TestCase):
         self.assertIn("Без ответа: 3.", feedback_list_header(3, 3))
         self.assertIn("последние 10", feedback_list_header(14, 10))
 
-    def test_placeholder_fits_telegram_limit_after_cut(self):
-        for lang in ("ru", "en"):
-            self.assertTrue(TEXTS[lang]["feedback_placeholder"][:64])
 
 
 if __name__ == "__main__":

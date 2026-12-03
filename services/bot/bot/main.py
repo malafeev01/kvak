@@ -129,7 +129,8 @@ async def save_feedback(pool, tg: TelegramClient, msg: dict, body: str, lang: st
             await pool.execute("UPDATE feedback SET admin_message_id = $2 WHERE id = $1", row["id"], sent["message_id"])
         except (TelegramError, ChatUnavailable) as e:   # stored anyway: /feedbacks shows it later
             log.error("could not copy feedback #%s to the admin chat: %s", row["id"], e)
-    await tg.send_message(chat["id"], text(lang, "feedback_thanks"))
+    # remove_keyboard resets the client's input field after the force-reply prompt
+    await tg.send_message(chat["id"], text(lang, "feedback_thanks"), reply_markup={"remove_keyboard": True})
 
 
 async def answer_feedback(pool, tg: TelegramClient, msg: dict, feedback_id: int) -> None:
@@ -225,8 +226,8 @@ async def handle_update(pool, tg: TelegramClient, bot_username: str, update: dic
         else:   # ask for the text as a reply: works in groups too and needs no conversation state
             await tg.send_message(chat["id"], text(lang, "feedback_prompt"),
                                   reply_parameters={"message_id": msg["message_id"]},
-                                  reply_markup={"force_reply": True, "selective": True,
-                                                "input_field_placeholder": text(lang, "feedback_placeholder")[:64]})
+                                  # no input_field_placeholder: clients keep showing it in the input field
+                                  reply_markup={"force_reply": True, "selective": True})
     elif cmd == "feedbacks" and admin_chat and chat["id"] == admin_chat:
         await list_feedback(pool, tg, admin_chat)
     elif cmd == "myid":   # for setting FEEDBACK_CHAT_ID
