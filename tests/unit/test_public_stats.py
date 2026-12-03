@@ -30,7 +30,13 @@ class ClassifyTest(unittest.TestCase):
             "Data Scientist": "data", "Unity Developer": "gamedev", "Game Designer": "gamedev",
             "Product Manager": "product", "Business Analyst": "analyst", "Talent Acquisition Partner": "hr",
             "Compliance Officer": "finance", "Full Stack Developer": "fullstack", "UX/UI Designer": "design",
-            "Customer Support Agent": "support", "Software Engineer": "dev", "Office Manager": "other",
+            "Customer Support Agent": "support", "Software Engineer": "dev", "Office Manager": "office",
+            "С++ Development": "backend", "Embedded Linux Engineer": "embedded", "Solutions Architect": "presales",
+            "Technical Account Manager": "presales", "Drivers Verification Group Lead": "operations",
+            "Head of Engineering": "leadership", "Engineering Manager": "leadership", "PR & Event Manager": "marketing",
+            "Lead Software Engineer (Gameplay)": "gamedev", "Infra / IT Engineer": "devops", "Art Director": "design",
+            "Executive Assistant": "office", "Ubuntu Kernel Engineer": "embedded", "Nurse": "other",
+            "Fraud Prevention Specialist": "operations", "Payments Authorization Specialist": "finance",
         }
         for title, role in cases.items():
             self.assertEqual(classify(ROLES, title, OTHER_ROLE)[0], role, title)

@@ -28,35 +28,48 @@ _I = re.IGNORECASE
 ROLES: list[tuple[str, str, re.Pattern]] = [
     ("qa", "QA и тестирование", re.compile(r"\bqa\b|quality assurance|\btest(?:ing)?\b|tester|\bsdet\b", _I)),
     ("devops", "DevOps / SRE", re.compile(
-        r"devops|\bsre\b|site reliability|platform engineer|infrastructure|cloud engineer|kubernetes"
-        r"|sys(?:tem)?\s*admin|network engineer|\bnoc\b", _I)),
+        r"devops|\bsre\b|site reliability|platform engineer|infrastructure|\binfra\b|cloud engineer|kubernetes"
+        r"|sys(?:tem)?\s*admin|network engineer|\bnoc\b|\bit engineer|data cent(?:er|re)|\bdc\b", _I)),
     ("security", "Безопасность", re.compile(r"secur|appsec|pentest|\bsoc\b|\bciso\b", _I)),
     ("data", "Data / ML", re.compile(
         r"\bdata\b|machine learning|\bml\b|\bai\b|\bllm\b|analytics engineer|\bbi\b|\bdba\b|database|scientist", _I)),
     ("mobile", "Mobile", re.compile(r"\bios\b|android|mobile|flutter|react native|swift", _I)),
     ("gamedev", "Gamedev", re.compile(
-        r"unity|unreal|\bgame\b|level design|technical artist|\b[23]d\b|artist|animator|vfx", _I)),
+        r"unity|unreal|\bgame|gameplay|level design|technical artist|\b[23]d\b|artist|animator|vfx", _I)),
     ("frontend", "Frontend", re.compile(
         r"front[\s-]*end|react|angular|\bvue|javascript|typescript|\bui developer|web developer", _I)),
     ("fullstack", "Fullstack", re.compile(r"full[\s-]*stack", _I)),
+    ("embedded", "Embedded и системы", re.compile(
+        r"embedded|firmware|kernel|\blinux\b|hardware|electronic|fpga|robotic|\bdriver developer|silicon", _I)),
+    # [сc] — the Cyrillic "С" turns up in "С++ Development"
     ("backend", "Backend", re.compile(
-        r"back[\s-]*end|server|python|\bjava\b|golang|\bgo\b|\bphp\b|node|\.net|c#|c\+\+|ruby|rust|scala|kotlin"
-        r"|elixir|erlang", _I)),
-    ("design", "Дизайн", re.compile(r"design|\bux\b|\bui\b|graphic|motion|illustrat", _I)),
+        r"back[\s-]*end|server|python|\bjava\b|golang|\bgo\b|\bphp\b|node|\.net|[cс]#|[cс]\+\+|ruby|rust|scala"
+        r"|kotlin|elixir|erlang", _I)),
+    ("design", "Дизайн", re.compile(r"design|\bux\b|\bui\b|graphic|motion|illustrat|art director", _I)),
     ("product", "Продукт и проекты", re.compile(
-        r"product (?:manager|owner|lead|director)|project manager|delivery|scrum|program manager|\bpm\b|\bcpo\b", _I)),
+        r"product (?:manager|owner|lead|director|management)|project manager|delivery|scrum|program manager|\bpm\b"
+        r"|\bcpo\b", _I)),
     ("analyst", "Аналитика", re.compile(r"analyst|analytics", _I)),
-    ("marketing", "Маркетинг", re.compile(
+    ("marketing", "Маркетинг и контент", re.compile(
         r"marketing|\bseo\b|\bsmm\b|content|copywrit|growth|\bppc\b|affiliate|user acquisition|\bua\b|\bcrm\b"
-        r"|brand|social media|community", _I)),
+        r"|brand|social media|community|\bpr\b|public relations|\bevents?\b|writer|\bauthor\b|editor|translat|locali[sz]", _I)),
+    ("presales", "Внедрение и пресейл", re.compile(
+        r"solutions? (?:architect|engineer|consultant)|pre[\s-]*sales|field engineer|technical account"
+        r"|implementation|integration|customer engineer|professional services", _I)),
     ("sales", "Продажи и BD", re.compile(
         r"sales|account (?:manager|executive)|business development|\bbdm?\b|partnership|partner manager", _I)),
-    ("support", "Поддержка", re.compile(r"support|customer|client (?:service|success)|operator|helpdesk", _I)),
+    ("support", "Поддержка", re.compile(r"support|customer|client (?:service|success)|operator|helpdesk|\brma\b", _I)),
     ("hr", "HR и рекрутинг", re.compile(r"recruit|talent|\bhr\b|human resources|people|sourcer", _I)),
     ("finance", "Финансы, риски, legal", re.compile(
-        r"complian|\baml\b|\bkyc\b|legal|lawyer|counsel|account(?:ant|ing)|financ|\brisk\b|payment|treasur|audit"
-        r"|\btax\b|dealer|trader|trading", _I)),
-    ("dev", "Разработка (другое)", re.compile(r"engineer|developer|programmer|architect|\bcto\b", _I)),
+        r"complian|\baml\b|\bkyc\b|legal|lawyer|counsel|paralegal|account(?:ant|ing)|financ|\brisk\b|payment"
+        r"|treasur|audit|\btax\b|dealer|trader|trading|controller", _I)),
+    ("operations", "Операции", re.compile(
+        r"operations|\bops\b|back[\s-]*office|verification|logistic|procure|supply|fraud|moderat|dispatch", _I)),
+    ("office", "Офис и администрирование", re.compile(
+        r"\boffice\b|assistant|administrat|reception|facilit|cleaner|driver|secretar|housekeep|chef|cook", _I)),
+    ("leadership", "Руководство", re.compile(
+        r"\bhead\b|director|\bvp\b|vice president|chief|\bc[etio]o\b|general manager|managing|engineering manager", _I)),
+    ("dev", "Разработка без стека", re.compile(r"engineer|developer|programmer|architect|development", _I)),
 ]
 OTHER_ROLE = ("other", "Другое")
 
