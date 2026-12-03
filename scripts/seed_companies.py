@@ -59,6 +59,11 @@ COMPANIES = [
     ("MEDvidi",                    "comeet",          "global", "2A.003_A2346F51E6946F55B3B511832AFA23288CA23", "healthtech", None, "https://medvidi.com/careers/"),
     ("Plus500",                    "comeet",          "global", "A1.00F_1AF6BCA1AF27A1A35E86B6BC50D0", "fintech", "Limassol", "https://careers.plus500.com/"),
     ("inDrive",                    "pinpoint",        "global", "indrive",               "mobility",     "Limassol", "https://indrive.pinpointhq.com/"),
+    ("Wheely",                     "greenhouse",      "global", "wheely",                "mobility",     "Nicosia",  "https://job-boards.greenhouse.io/wheely"),
+    ("IC Markets",                 "bamboohr",        "global", "icmarkets",             "fintech",      "Limassol", "https://icmarkets.bamboohr.com/careers"),
+    ("Tether",                     "recruitee",       "global", "tether",                "crypto",       None,       "https://tether.recruitee.com/"),
+    ("Zexter",                     "teamtailor",      "global", "careers.zexter.com",    "igaming",      "Limassol", "https://careers.zexter.com/"),
+    ("Nexcess (Servers.com)",      "rippling",        "global", "nexcess",               "hosting",      "Limassol", "https://ats.rippling.com/nexcess/jobs"),
     # own career pages (ats_type=custom, board_token = scraper key in scan_worker/adapters/sites):
     ("Playrix",                    "custom", "global", "playrix",       "gamedev",  "Limassol", "https://playrix.com/job/open"),
     ("Nexters (GDEV)",             "custom", "global", "nexters",       "gamedev",  "Limassol", "https://www.nexters.com/careers/"),
@@ -70,6 +75,9 @@ COMPANIES = [
     ("Bolt",                       "custom", "global", "bolt",          "mobility", None,       "https://bolt.eu/en/careers/positions/"),
     # not added: CFI (cfi.trade answers with a Cloudflare JS challenge), Mitrade (no own job list: LinkedIn/Seek only),
     # 3CX (Odoo job page at ops.3cx.com/jobs, empty at the moment: no markup to write a scraper against)
+    # NCR Atleos and FIS (Workday: the jobs API answers with a Cloudflare JS challenge), HFM and B2Tech (Cloudflare
+    # challenge on the career site), NetU (403 for non-browser clients), Deloitte Cyprus (cydeloittecareers.com has an
+    # expired TLS certificate)
 ]
 
 # Small public boards (not Cyprus) to try each adapter on real data:  python scripts/seed_companies.py --smoke

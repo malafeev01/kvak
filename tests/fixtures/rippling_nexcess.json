@@ -1,0 +1,137 @@
+[
+ {
+  "url": "https://ats.rippling.com/api/v2/board/nexcess/jobs?page=0&pageSize=100",
+  "status": 200,
+  "json": {
+   "items": [
+    {
+     "id": "0dac7977-95f8-4a61-a53b-f5180772cb3f",
+     "name": "SAP Systems Analyst",
+     "url": "https://ats.rippling.com/nexcess/jobs/0dac7977-95f8-4a61-a53b-f5180772cb3f",
+     "department": {
+      "name": "Administration",
+      "displayName": "Administration"
+     },
+     "locations": [
+      {
+       "name": "India",
+       "country": "India",
+       "countryCode": "IN",
+       "state": null,
+       "stateCode": null,
+       "city": null,
+       "workplaceType": "REMOTE"
+      }
+     ],
+     "language": "en-US"
+    },
+    {
+     "id": "f2ff10ad-b39c-4f1c-b165-01143e8e7d9b",
+     "name": "RMA Specialist",
+     "url": "https://ats.rippling.com/nexcess/jobs/f2ff10ad-b39c-4f1c-b165-01143e8e7d9b",
+     "department": {
+      "name": "DC Operations",
+      "displayName": "DC Operations"
+     },
+     "locations": [
+      {
+       "name": "Santa Clara, CA",
+       "country": "United States",
+       "countryCode": "US",
+       "state": "California",
+       "stateCode": "CA",
+       "city": "Santa Clara",
+       "workplaceType": "ON_SITE"
+      }
+     ],
+     "language": "en-US"
+    },
+    {
+     "id": "f2ff10ad-b39c-4f1c-b165-01143e8e7d9b",
+     "name": "RMA Specialist",
+     "url": "https://ats.rippling.com/nexcess/jobs/f2ff10ad-b39c-4f1c-b165-01143e8e7d9b",
+     "department": {
+      "name": "DC Operations",
+      "displayName": "DC Operations"
+     },
+     "locations": [
+      {
+       "name": "Santa Clara, CA",
+       "country": "United States",
+       "countryCode": "US",
+       "state": "California",
+       "stateCode": "CA",
+       "city": "Santa Clara",
+       "workplaceType": "ON_SITE"
+      }
+     ],
+     "language": "en-US"
+    },
+    {
+     "id": "f2ff10ad-b39c-4f1c-b165-01143e8e7d9b",
+     "name": "RMA Specialist",
+     "url": "https://ats.rippling.com/nexcess/jobs/f2ff10ad-b39c-4f1c-b165-01143e8e7d9b",
+     "department": {
+      "name": "DC Operations",
+      "displayName": "DC Operations"
+     },
+     "locations": [
+      {
+       "name": "Sunnyvale, CA",
+       "country": "United States",
+       "countryCode": "US",
+       "state": "California",
+       "stateCode": "CA",
+       "city": "Sunnyvale",
+       "workplaceType": "ON_SITE"
+      }
+     ],
+     "language": "en-US"
+    },
+    {
+     "id": "8d41f1b7-2307-4869-bb7a-2c0dafbf5e9f",
+     "name": "Backend Developer (Cloud Services)",
+     "url": "https://ats.rippling.com/nexcess/jobs/8d41f1b7-2307-4869-bb7a-2c0dafbf5e9f",
+     "department": {
+      "name": "Development",
+      "displayName": "Development"
+     },
+     "locations": [
+      {
+       "name": "Lemesos, Cyprus",
+       "country": "Cyprus",
+       "countryCode": "CY",
+       "state": "Lemesos",
+       "stateCode": "02",
+       "city": "Lemesos",
+       "workplaceType": "ON_SITE"
+      }
+     ],
+     "language": "en-US"
+    }
+   ],
+   "page": 0,
+   "pageSize": 100,
+   "totalItems": 5,
+   "totalPages": 1
+  }
+ },
+ {
+  "url": "https://ats.rippling.com/nexcess/jobs/8d41f1b7-2307-4869-bb7a-2c0dafbf5e9f",
+  "status": 200,
+  "json": null,
+  "text": "<!DOCTYPE html><html><head><title>job</title></head><body><div id=\"__next\"></div><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"apiData\": {\"jobPost\": {\"name\": \"Backend Developer (Cloud Services)\", \"createdOn\": \"2026-10-06T00:38:06.665000-07:00\", \"description\": {\"company\": \"<p>Company boilerplate (trimmed)</p>\", \"role\": \"<div><body><p style='font-family:\\\"Basel Grotesk\\\",Arial,sans-serif;font-size:11pt;font-weight:400;line-height:1.38;letter-spacing:0.25px;margin:4px 0px;padding:0px;text-align:justify;'><span style=\\\"color:rgb(32,32,34);font-size:11pt;white-space:pre-wrap;\\\">Cloud Services delivers the data protection, security, and edge services - SSL, email, EADN, and CDN/WAF - that keep our customers’ applications safe and performant.</span></p><p style='font-family:\\\"Basel Grotesk\\\",Arial,sans-serif;font-size:11pt;font-weight:400;line-height:1.38;letter-spacing:0.25px;margin:4px 0px;padding:0px;text-align:justify;'><span style=\\\"color:rgb(32,32,34);font-size:11pt;white-space:pre-wrap;\\\">You will own features end to end: the specification, the code, the tests and how it behaves in production. This is an individual contributor role with no direct reports, and you are the engineer who answers for whether what you shipped actually works.</span></p><p style='font-family:\\\"Basel Grotesk\\\",Arial,sans-serif;font-size:11pt;font-weight:400;line-height:1.38;letter-spacing:0.25px;margin:4px 0px;padding:0px;text-align:justify;'><span style=\\\"color:rgb(32,32,34);font-size:11pt;white-space:pre-wrap;\\\">The pull request is the visible part. The job is the machine behind it: turning a loosely worded need into something precise enough to build against, naming what can break before it does, proving the change is correct rather than asserting it, and staying with it once it is live.</span></p><p style='font-family:\\\"Basel Grotesk\\\",Arial,sans-serif;font-size:12pt;font-weight:400;line-height:1.38;letter-spacing:0.25px;margin:4px 0px;padding:0px;text-align:justify;'><b><strong style=\\\"color:rgb(32,32,34);font-size:12pt;white-space:pre-wrap;\\\">How we work</strong></b></p></body></div>\"}}}}}}</script></body></html>"
+ },
+ {
+  "url": "https://ats.rippling.com/nexcess/jobs/f2ff10ad-b39c-4f1c-b165-01143e8e7d9b",
+  "status": 200,
+  "json": null,
+  "text": "<!DOCTYPE html><html><head><title>job</title></head><body><div id=\"__next\"></div><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"apiData\": {\"jobPost\": {\"name\": \"RMA Specialist\", \"createdOn\": \"2026-08-28T12:27:38.689000-07:00\", \"description\": {\"company\": \"<p>Company boilerplate (trimmed)</p>\", \"role\": \"<div><body><h1 style='font-family:\\\"Basel Grotesk\\\",Arial,sans-serif;line-height:1.6;font-size:15pt;font-weight:600;letter-spacing:1px;margin-top:24px;margin-bottom:4px;padding-left:0px;'><b><strong style=\\\"font-size:15pt;white-space:pre-wrap;\\\">About the rol</strong></b><span style=\\\"white-space:pre-wrap;\\\">e</span></h1><p style='font-family:\\\"Basel Grotesk\\\",Arial,sans-serif;font-size:11pt;font-weight:400;line-height:1.6;letter-spacing:0.25px;margin:4px 0px;padding:0px;'><span style=\\\"color:rgb(0,0,0);font-size:11pt;white-space:pre-wrap;\\\">The RMA Specialist  supports the 24/7 operations of our data centers with a focus on hardware lifecycle management, including setup, testing, diagnostics, repair coordination, and RMA processing. This role ensures that all physical infrastructure; servers, storage devices, and network equipment, operates reliably and meets quality standards. </span></p><p style='font-family:\\\"Basel Grotesk\\\",Arial,sans-serif;font-size:12pt;font-weight:400;line-height:1.6;letter-spacing:0.25px;margin:4px 0px;padding:0px;'><br></p><p style='font-family:\\\"Basel Grotesk\\\",Arial,sans-serif;font-size:11pt;font-weight:400;line-height:1.6;letter-spacing:0.25px;margin:4px 0px;padding:0px;'><b><strong style=\\\"color:rgb(0,0,0);font-size:12pt;white-space:pre-wrap;\\\">Location: </strong></b><span style=\\\"color:rgb(0,0,0);font-size:12pt;white-space:pre-wrap;\\\">On-Site | Sunnyvale, CA</span></p><p style='font-family:\\\"Basel Grotesk\\\",Arial,sans-serif;font-size:11pt;font-weight:400;line-height:1.6;letter-spacing:0.25px;margin:4px 0px;padding:0px;'><b><strong style=\\\"color:rgb(0,0,0);font-size:12pt;white-space:pre-wrap;\\\">Employment type: </strong></b><span style=\\\"color:rgb(0,0,0);font-size:12pt;white-space:pre-wrap;\\\">Permanent, Full-time</span></p><p style='font-family:\\\"Basel Grotesk\\\",Arial,sans-serif;font-size:11pt;font-weight:400;line-height:1.6;letter-spacing:0.25px;margin:4px 0px;padding:0px;'><b><strong style=\\\"color:rgb(0,0,0);font-size:12pt;white-space:pre-wrap;\\\">Pay Range: </strong></b><span style=\\\"color:rgb(0,0,0);font-size:12pt;white-space:pre-wrap;\\\">$32 - 36 /hr</span></p></body></div>\"}}}}}}</script></body></html>"
+ },
+ {
+  "url": "https://ats.rippling.com/nexcess/jobs/0dac7977-95f8-4a61-a53b-f5180772cb3f",
+  "status": 200,
+  "json": null,
+  "text": "<!DOCTYPE html><html><head><title>job</title></head><body><div id=\"__next\"></div><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"props\": {\"pageProps\": {\"apiData\": {\"jobPost\": {\"name\": \"SAP Systems Analyst\", \"createdOn\": \"2026-10-26T00:41:28.824000-07:00\", \"description\": {\"company\": \"<p>Company boilerplate (trimmed)</p>\", \"role\": \"<div><body><p style='font-family:\\\"Basel Grotesk\\\",Arial,sans-serif;font-size:11pt;font-weight:400;line-height:1.6;letter-spacing:0.25px;margin:4px 0px;padding:0px;'><span style=\\\"font-size:11pt;white-space:pre-wrap;\\\">The SAP Systems Analyst is the hands-on technical owner of SAP S/4HANA Public Cloud. This position bridges the gap between technical data management and functional system design.</span></p><p style='font-family:\\\"Basel Grotesk\\\",Arial,sans-serif;font-size:11pt;font-weight:400;line-height:1.6;letter-spacing:0.25px;margin:4px 0px;padding:0px;'><span style=\\\"font-size:11pt;white-space:pre-wrap;\\\">The role combines the finance core (general ledger, close support, procure-to-pay, and user provisioning) with integration, data, and cloud administration work. The role works closely with Finance, Accounting, and business stakeholders to design, configure, and document new system functionalities, ensuring our SAP platform evolves to meet growing business needs.</span></p></body></div>\"}}}}}}</script></body></html>"
+ }
+]

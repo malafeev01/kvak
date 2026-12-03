@@ -8,7 +8,7 @@ from datetime import datetime
 from typing import Optional
 
 SUPPORTED_ATS = ("greenhouse", "lever", "ashby", "workable", "recruitee",
-                 "teamtailor", "bamboohr", "smartrecruiters", "comeet", "pinpoint", "custom")
+                 "teamtailor", "bamboohr", "smartrecruiters", "comeet", "pinpoint", "rippling", "custom")
 ATS_REGIONS = ("global", "eu")
 WORK_MODES = ("remote", "hybrid", "onsite")
 
