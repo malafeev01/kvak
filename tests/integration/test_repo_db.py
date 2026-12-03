@@ -120,6 +120,26 @@ class RepoIntegrationTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await self.pool.fetchval("SELECT status FROM scan_runs WHERE id = $1::uuid", run_id),
                          "completed")
 
+    async def test_no_deadlock_when_workers_already_reference_the_run(self):
+        # A worker writes rows that reference the run (vacancy events/versions: the foreign key takes FOR KEY SHARE
+        # on the scan_runs row) and only then locks the run. Two workers doing that at the same time used to
+        # deadlock with SELECT ... FOR UPDATE (seen in production).
+        other = await self.pool.fetchval(
+            "INSERT INTO companies (name, ats_type, board_token) VALUES ('B','lever','b') RETURNING id")
+        run_id = await self.new_run([self.company_id, other])
+        both_wrote = asyncio.Barrier(2)
+
+        async def finish(cid, chat_id):
+            async with self.pool.acquire() as conn:
+                async with conn.transaction():
+                    await conn.execute("INSERT INTO digest_deliveries (run_id, chat_id) VALUES ($1::uuid, $2)",
+                                       run_id, chat_id)          # any FK to scan_runs takes the same lock
+                    await both_wrote.wait()
+                    return await repo.finish_item_and_check(conn, run_id, cid, "done")
+
+        results = await asyncio.wait_for(asyncio.gather(finish(self.company_id, 1), finish(other, 2)), 30)
+        self.assertEqual([r for r in results if r is not None], ["completed"])
+
     async def test_failed_item_makes_run_partial_and_duplicates_are_ignored(self):
         other = await self.pool.fetchval(
             "INSERT INTO companies (name, ats_type, board_token) VALUES ('B','lever','b') RETURNING id")

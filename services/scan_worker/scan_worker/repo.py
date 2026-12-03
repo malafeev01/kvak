@@ -134,7 +134,10 @@ async def finish_item_and_check(conn: asyncpg.Connection, run_id: str, company_i
            WHERE run_id = $1::uuid AND company_id = $2 AND status = 'pending'""",
         run_id, company_id, status, error, stats.get("seen"), stats.get("new"), stats.get("closed"))
 
-    run = await conn.fetchrow("SELECT status FROM scan_runs WHERE id = $1::uuid FOR UPDATE", run_id)
+    # FOR NO KEY UPDATE, not FOR UPDATE: this transaction (and every other worker's) already holds FOR KEY SHARE
+    # on the run row, taken by the foreign keys of the vacancy events/versions it wrote. FOR UPDATE conflicts with
+    # those and two finishing workers deadlock; FOR NO KEY UPDATE does not, but still excludes itself.
+    run = await conn.fetchrow("SELECT status FROM scan_runs WHERE id = $1::uuid FOR NO KEY UPDATE", run_id)
     if run is None or run["status"] != "running":
         return None
     pending = await conn.fetchval(

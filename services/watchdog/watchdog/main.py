@@ -24,7 +24,9 @@ async def close_stale_runs(pool, timeout_minutes: int) -> int:
     for row in stale:
         async with pool.acquire() as conn:
             async with conn.transaction():
-                run = await conn.fetchrow("SELECT status FROM scan_runs WHERE id = $1::uuid FOR UPDATE", row["id"])
+                # same lock as the workers (see repo.finish_item_and_check): serialised with them, no deadlock
+                run = await conn.fetchrow("SELECT status FROM scan_runs WHERE id = $1::uuid FOR NO KEY UPDATE",
+                                          row["id"])
                 if run is None or run["status"] != "running":
                     continue
                 await conn.execute(
