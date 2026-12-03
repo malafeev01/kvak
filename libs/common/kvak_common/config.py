@@ -17,6 +17,7 @@ class Settings:
     database_url: str
     rabbitmq_url: str
     telegram_bot_token: str
+    feedback_chat_id: int | None   # where /feedback messages go (the owner's chat with the bot); None = only stored
     log_level: str
     # scheduler
     scan_interval_minutes: int
@@ -42,6 +43,7 @@ class Settings:
             database_url=os.environ.get("DATABASE_URL", "postgresql://kvak:kvak@localhost:5432/kvak"),
             rabbitmq_url=os.environ.get("RABBITMQ_URL", "amqp://guest:guest@localhost:5672/"),
             telegram_bot_token=os.environ.get("TELEGRAM_BOT_TOKEN", ""),
+            feedback_chat_id=int(os.environ["FEEDBACK_CHAT_ID"]) if os.environ.get("FEEDBACK_CHAT_ID") else None,
             log_level=os.environ.get("LOG_LEVEL", "INFO"),
             scan_interval_minutes=_int("SCAN_INTERVAL_MINUTES", 30),
             scheduler_run_on_start=os.environ.get("SCHEDULER_RUN_ON_START", "1") == "1",

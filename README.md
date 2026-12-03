@@ -43,6 +43,13 @@ adapters (`parse`).
 2. `make up`. Anyone who sends `/start` to the bot (or adds it to a group and sends `/start` there) gets the digest
    after every run that found something new. Subscribers live in the `subscribers` table.
 
+**Feedback.** `/feedback <text>` (or `/feedback` and then a reply to the bot's prompt, which also works in groups)
+stores the message in the `feedback` table and sends a copy to the admin chat `FEEDBACK_CHAT_ID` (SSM parameter
+`/kvak/prod/FEEDBACK_CHAT_ID`; send `/myid` to the bot to learn a chat's id). Reply to a copy (it carries `#fb<id>`)
+and the bot delivers the reply to the author in their language and stores it as the answer. `/feedbacks` in the admin
+chat re-sends the latest unanswered ones. At most 5 messages per chat per hour, 2000 characters each. Without
+`FEEDBACK_CHAT_ID` the messages are only stored: `SELECT * FROM feedback WHERE answered_at IS NULL`.
+
 **Languages.** The bot speaks Russian to people whose Telegram app language is `ru*` (Telegram sends it as
 `from.language_code` with every message) and English to everyone else (`kvak_common/i18n.py`). The language is stored
 per chat (`subscribers.language`): in a private chat it follows the owner's latest message, in a group it is set by

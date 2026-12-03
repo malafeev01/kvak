@@ -11,6 +11,7 @@ x-app: &app
     DATABASE_URL: postgresql://kvak:${POSTGRES_PASSWORD:?}@postgres:5432/kvak
     RABBITMQ_URL: amqp://kvak:${RABBITMQ_PASSWORD:?}@rabbitmq:5672/
     TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+    FEEDBACK_CHAT_ID: ${FEEDBACK_CHAT_ID:-}
     SCAN_INTERVAL_MINUTES: ${SCAN_INTERVAL_MINUTES:-30}
     DISABLED_ATS: ${DISABLED_ATS:-}
   depends_on: &deps

@@ -55,9 +55,10 @@ class TelegramClient:
             raise TelegramError(f"{method}: {code} {description}")
         raise TelegramError(f"{method}: gave up after {self._max_retries} attempts")
 
-    async def send_message(self, chat_id: int | str, text: str) -> None:
-        await self.call("sendMessage", chat_id=chat_id, text=text, parse_mode="HTML",
-                        link_preview_options={"is_disabled": True})
+    async def send_message(self, chat_id: int | str, text: str, **extra) -> dict:
+        """extra: more sendMessage parameters (reply_markup, reply_parameters). Returns the sent Message."""
+        return await self.call("sendMessage", chat_id=chat_id, text=text, parse_mode="HTML",
+                               link_preview_options={"is_disabled": True}, **extra)
 
     async def get_updates(self, offset: int | None, timeout: int = 50) -> list[dict]:
         params = {"timeout": timeout, "allowed_updates": ["message", "my_chat_member"]}

@@ -18,6 +18,7 @@ _USAGE_RU = ("<b>Как пользоваться</b>\n"
              "/search — поиск по вакансиям\n"
              "/companies — список компаний\n"
              "/status — статус подписки\n"
+             "/feedback — написать нам: проблема, идея или компания, которую стоит добавить\n"
              "/stop — отписаться от рассылки\n"
              "/help — эта справка")
 _USAGE_EN = ("<b>How to use</b>\n"
@@ -32,8 +33,19 @@ _USAGE_EN = ("<b>How to use</b>\n"
              "/search — search jobs\n"
              "/companies — the companies I watch\n"
              "/status — subscription status\n"
+             "/feedback — write to us: a problem, an idea or a company to add\n"
              "/stop — unsubscribe from the digest\n"
              "/help — this help")
+
+FEEDBACK_MAX_LEN = 2000
+FEEDBACK_PER_HOUR = 5
+# plain text (no HTML): a reply to one of these messages is the feedback itself, so they are matched literally
+FEEDBACK_PROMPTS = {
+    "ru": "✍️ Напишите ответом на это сообщение: что не так, чего не хватает или какую компанию добавить "
+          "(название и ссылку на вакансии).",
+    "en": "✍️ Reply to this message: what is wrong, what is missing or which company to add "
+          "(its name and a link to its jobs).",
+}
 
 TEXTS = {
     "ru": {
@@ -44,6 +56,12 @@ TEXTS = {
         "not_subscribed": "Вы не подписаны. /start — подписаться.",
         "search_usage": "Напишите, что искать: <code>/search python</code>",
         "search_too_short": "Слишком короткий запрос: нужно хотя бы одно слово из двух букв.",
+        "feedback_prompt": FEEDBACK_PROMPTS["ru"],
+        "feedback_placeholder": "Например: добавьте компанию Example, вот их вакансии…",
+        "feedback_thanks": "Спасибо! Сообщение передано, ответ придёт сюда же 🐸",
+        "feedback_too_long": f"Слишком длинно: не больше {FEEDBACK_MAX_LEN} символов.",
+        "feedback_rate_limited": "Вы уже отправили несколько сообщений за последний час. Попробуйте чуть позже.",
+        "feedback_answer": "💬 Ответ на ваше сообщение:\n\n",
     },
     "en": {
         "welcome": "🐸 Ribbit! You are subscribed to new IT jobs in Cyprus.\n\n" + _USAGE_EN,
@@ -53,14 +71,22 @@ TEXTS = {
         "not_subscribed": "You are not subscribed. /start to subscribe.",
         "search_usage": "Tell me what to search for: <code>/search python</code>",
         "search_too_short": "The query is too short: it needs at least one word of two or more letters.",
+        "feedback_prompt": FEEDBACK_PROMPTS["en"],
+        "feedback_placeholder": "E.g. please add Example Ltd, here are their jobs…",
+        "feedback_thanks": "Thank you! Your message has been passed on, the reply will come here 🐸",
+        "feedback_too_long": f"Too long: {FEEDBACK_MAX_LEN} characters at most.",
+        "feedback_rate_limited": "You have sent several messages in the last hour already. Please try again later.",
+        "feedback_answer": "💬 A reply to your message:\n\n",
     },
 }
 # the bot's command menu; Telegram shows the list that matches the app language (default: English)
 COMMANDS = {
     "en": [("start", "Subscribe to new jobs"), ("stop", "Unsubscribe"), ("search", "Search open jobs"),
-           ("companies", "Companies I watch"), ("status", "Subscription status"), ("help", "How to use")],
+           ("companies", "Companies I watch"), ("status", "Subscription status"),
+           ("feedback", "Report a problem or suggest a company"), ("help", "How to use")],
     "ru": [("start", "Подписаться на новые вакансии"), ("stop", "Отписаться"), ("search", "Поиск по открытым вакансиям"),
-           ("companies", "За какими компаниями слежу"), ("status", "Статус подписки"), ("help", "Как пользоваться")],
+           ("companies", "За какими компаниями слежу"), ("status", "Статус подписки"),
+           ("feedback", "Сообщить о проблеме или предложить компанию"), ("help", "Как пользоваться")],
 }
 
 # Russian names kept for existing imports
@@ -169,6 +195,40 @@ def format_results(query: str, rows: Sequence[Mapping], total: int, lang: str = 
         messages[-1] += (f"\n\nПоказаны {len(rows)} самых подходящих. Уточните запрос, чтобы увидеть остальные." if ru
                          else f"\n\nShowing the {len(rows)} best matches. Narrow the query to see the rest.")
     return messages
+
+
+def is_feedback_prompt(text: str | None) -> bool:
+    return (text or "").strip() in {p.strip() for p in FEEDBACK_PROMPTS.values()}
+
+
+_FEEDBACK_REF = re.compile(r"#fb(\d+)\b")
+
+
+def feedback_ref(text: str | None) -> int | None:
+    """The feedback id in an admin copy ('📝 #fb12 · ...'), so a reply to it reaches the author."""
+    m = _FEEDBACK_REF.search(text or "")
+    return int(m.group(1)) if m else None
+
+
+def _author(row: Mapping) -> str:
+    who = html.escape(row.get("name") or "")
+    if row.get("username"):
+        who = f"@{html.escape(row['username'])}" + (f" ({who})" if who else "")
+    where = "" if row.get("chat_type") == "private" else f", {html.escape(row.get('chat_type') or '')} chat"
+    return (who or f"id {row.get('user_id')}") + where
+
+
+def format_admin_feedback(row: Mapping) -> str:
+    """The copy for the admin chat (in Russian: the admin is the owner). It must keep '#fb<id>'."""
+    return (f"📝 <b>#fb{row['id']}</b> · {_author(row)} · {row['language']}\n\n{html.escape(row['text'])}\n\n"
+            "<i>Ответьте на это сообщение (reply), и бот перешлёт ответ автору.</i>")
+
+
+def feedback_list_header(count: int, shown: int) -> str:
+    if not count:
+        return "Неотвеченных сообщений нет 🐸"
+    more = f", показываю последние {shown}" if count > shown else ""
+    return f"📬 Без ответа: {count}{more}. Ответьте (reply) на любое, чтобы написать автору."
 
 
 def _plural(n: int, one: str, few: str, many: str) -> str:

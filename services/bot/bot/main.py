@@ -4,6 +4,7 @@ Long polling (getUpdates), so no public URL is needed. Run exactly one replica: 
 concurrent getUpdates with 409 Conflict.
 """
 import asyncio
+import html
 import logging
 import signal
 
@@ -16,8 +17,9 @@ from kvak_common.logging_setup import setup_logging
 from kvak_common.relevance import is_relevant
 from kvak_common.telegram import ChatUnavailable, TelegramClient, TelegramError
 
-from .commands import (COMMANDS, SEARCH_LIMIT, command_args, format_companies, format_results, like_pattern,
-                       parse_command, parse_query, rank_results, text)
+from .commands import (COMMANDS, FEEDBACK_MAX_LEN, FEEDBACK_PER_HOUR, SEARCH_LIMIT, command_args, feedback_list_header,
+                       feedback_ref, format_admin_feedback, format_companies, format_results, is_feedback_prompt,
+                       like_pattern, parse_command, parse_query, rank_results, text)
 
 log = logging.getLogger("bot")
 
@@ -103,7 +105,69 @@ async def reply_search(pool, tg: TelegramClient, chat_id: int, query: str, lang:
         await tg.send_message(chat_id, m)
 
 
-async def handle_update(pool, tg: TelegramClient, bot_username: str, update: dict) -> None:
+async def save_feedback(pool, tg: TelegramClient, msg: dict, body: str, lang: str, admin_chat: int | None) -> None:
+    """Store a /feedback message, copy it to the admin chat and thank the author."""
+    chat, user = msg["chat"], msg.get("from") or {}
+    body = body.strip()
+    if len(body) > FEEDBACK_MAX_LEN:
+        await tg.send_message(chat["id"], text(lang, "feedback_too_long"))
+        return
+    recent = await pool.fetchval(
+        "SELECT count(*) FROM feedback WHERE chat_id = $1 AND created_at > now() - interval '1 hour'", chat["id"])
+    if recent >= FEEDBACK_PER_HOUR:
+        await tg.send_message(chat["id"], text(lang, "feedback_rate_limited"))
+        return
+    name = " ".join(x for x in (user.get("first_name"), user.get("last_name")) if x) or chat.get("title")
+    row = await pool.fetchrow(
+        """INSERT INTO feedback (chat_id, chat_type, user_id, username, name, language, text)
+           VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *""",
+        chat["id"], chat.get("type", "private"), user.get("id"), user.get("username"), name, lang, body)
+    log.info("feedback #%s from chat %s", row["id"], chat["id"])
+    if admin_chat:
+        try:
+            sent = await tg.send_message(admin_chat, format_admin_feedback(dict(row)))
+            await pool.execute("UPDATE feedback SET admin_message_id = $2 WHERE id = $1", row["id"], sent["message_id"])
+        except (TelegramError, ChatUnavailable) as e:   # stored anyway: /feedbacks shows it later
+            log.error("could not copy feedback #%s to the admin chat: %s", row["id"], e)
+    await tg.send_message(chat["id"], text(lang, "feedback_thanks"))
+
+
+async def answer_feedback(pool, tg: TelegramClient, msg: dict, feedback_id: int) -> None:
+    """The admin replied to a copy of feedback #id: deliver the reply to the author."""
+    row = await pool.fetchrow("SELECT chat_id, language FROM feedback WHERE id = $1", feedback_id)
+    reply = (msg.get("text") or "").strip()
+    if row is None or not reply:
+        await tg.send_message(msg["chat"]["id"], f"Не нашёл #fb{feedback_id} или ответ пустой.")
+        return
+    try:
+        await tg.send_message(row["chat_id"], text(row["language"], "feedback_answer") + html.escape(reply))
+    except ChatUnavailable:
+        await tg.send_message(msg["chat"]["id"], f"❌ #fb{feedback_id}: автор заблокировал бота, ответ не доставлен.")
+        return
+    await pool.execute("UPDATE feedback SET answer = $2, answered_at = now() WHERE id = $1", feedback_id, reply)
+    log.info("feedback #%s answered", feedback_id)
+    await tg.send_message(msg["chat"]["id"], f"✅ Ответ на #fb{feedback_id} отправлен.")
+
+
+async def list_feedback(pool, tg: TelegramClient, admin_chat: int, limit: int = 10) -> None:
+    count = await pool.fetchval("SELECT count(*) FROM feedback WHERE answered_at IS NULL")
+    rows = await pool.fetch("SELECT * FROM feedback WHERE answered_at IS NULL ORDER BY created_at DESC LIMIT $1", limit)
+    await tg.send_message(admin_chat, feedback_list_header(count, len(rows)))
+    for row in reversed(rows):   # oldest first, so the newest ends up at the bottom of the chat
+        await tg.send_message(admin_chat, format_admin_feedback(dict(row)))
+
+
+def _replied_bot_text(msg: dict, bot_username: str) -> str | None:
+    """Text of the bot's message this message replies to (None if it is not a reply to the bot)."""
+    target = msg.get("reply_to_message") or {}
+    author = target.get("from") or {}
+    if author.get("is_bot") and (author.get("username") or "").lower() == bot_username.lower():
+        return target.get("text") or ""
+    return None
+
+
+async def handle_update(pool, tg: TelegramClient, bot_username: str, update: dict,
+                        admin_chat: int | None = None) -> None:
     member = update.get("my_chat_member")
     if member:   # the bot was blocked by a user or removed from a group
         if member.get("new_chat_member", {}).get("status") in ("kicked", "left"):
@@ -119,6 +183,16 @@ async def handle_update(pool, tg: TelegramClient, bot_username: str, update: dic
     lang = lang_of((msg.get("from") or {}).get("language_code"))
     private = chat.get("type") == "private"
     cmd = parse_command(msg.get("text"), bot_username)
+
+    replied = _replied_bot_text(msg, bot_username)
+    if replied is not None and cmd is None and msg.get("text"):
+        if admin_chat and chat["id"] == admin_chat and feedback_ref(replied):
+            await answer_feedback(pool, tg, msg, feedback_ref(replied))
+            return
+        if is_feedback_prompt(replied):
+            await save_feedback(pool, tg, msg, msg["text"], lang, admin_chat)
+            return
+
     if cmd is None:
         # in a private chat any text is a search query; in groups only /search, to stay quiet
         if private and msg.get("text") and not msg["text"].startswith("/"):
@@ -144,6 +218,19 @@ async def handle_update(pool, tg: TelegramClient, bot_username: str, update: dic
     elif cmd == "companies":
         for m in format_companies(await company_list(pool), lang=lang):
             await tg.send_message(chat["id"], m)
+    elif cmd == "feedback":
+        body = command_args(msg["text"])
+        if body.strip():
+            await save_feedback(pool, tg, msg, body, lang, admin_chat)
+        else:   # ask for the text as a reply: works in groups too and needs no conversation state
+            await tg.send_message(chat["id"], text(lang, "feedback_prompt"),
+                                  reply_parameters={"message_id": msg["message_id"]},
+                                  reply_markup={"force_reply": True, "selective": True,
+                                                "input_field_placeholder": text(lang, "feedback_placeholder")[:64]})
+    elif cmd == "feedbacks" and admin_chat and chat["id"] == admin_chat:
+        await list_feedback(pool, tg, admin_chat)
+    elif cmd == "myid":   # for setting FEEDBACK_CHAT_ID
+        await tg.send_message(chat["id"], f"chat id: <code>{chat['id']}</code>")
     elif cmd == "status":
         subscribed = await is_subscribed(pool, chat["id"])
         await tg.send_message(chat["id"], text(lang, "already" if subscribed else "not_subscribed"))
@@ -151,7 +238,7 @@ async def handle_update(pool, tg: TelegramClient, bot_username: str, update: dic
         await tg.send_message(chat["id"], text(lang, "help"))
 
 
-async def poll(pool, tg: TelegramClient, stop: asyncio.Event) -> None:
+async def poll(pool, tg: TelegramClient, stop: asyncio.Event, admin_chat: int | None = None) -> None:
     me = await tg.call("getMe")
     bot_username = me.get("username", "")
     await tg.call("deleteWebhook")   # getUpdates does not work while a webhook is set
@@ -172,7 +259,7 @@ async def poll(pool, tg: TelegramClient, stop: asyncio.Event) -> None:
         for update in updates:
             offset = update["update_id"] + 1
             try:
-                await handle_update(pool, tg, bot_username, update)
+                await handle_update(pool, tg, bot_username, update, admin_chat)
             except ChatUnavailable:
                 pass
             except Exception:   # one bad update must not stop the bot
@@ -190,7 +277,9 @@ async def main() -> None:
     stop = asyncio.Event()
     async with httpx.AsyncClient(timeout=30) as http:
         tg = TelegramClient(settings.telegram_bot_token, http)
-        task = asyncio.create_task(poll(pool, tg, stop))
+        if not settings.feedback_chat_id:
+            log.warning("FEEDBACK_CHAT_ID is not set: /feedback messages are only stored in the DB")
+        task = asyncio.create_task(poll(pool, tg, stop, settings.feedback_chat_id))
         for sig in (signal.SIGINT, signal.SIGTERM):
             asyncio.get_running_loop().add_signal_handler(sig, lambda: (stop.set(), task.cancel()))
         try:
