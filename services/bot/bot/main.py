@@ -11,30 +11,35 @@ import httpx
 
 from kvak_common.config import get_settings
 from kvak_common.db import create_pool
+from kvak_common.i18n import lang_of
 from kvak_common.logging_setup import setup_logging
 from kvak_common.relevance import is_relevant
 from kvak_common.telegram import ChatUnavailable, TelegramClient, TelegramError
 
-from .commands import (ALREADY, HELP, NOT_SUBSCRIBED, SEARCH_LIMIT, SEARCH_TOO_SHORT, SEARCH_USAGE, STOPPED,
-                       WELCOME, command_args, format_companies, format_results, like_pattern, parse_command, parse_query,
-                       rank_results)
+from .commands import (COMMANDS, SEARCH_LIMIT, command_args, format_companies, format_results, like_pattern,
+                       parse_command, parse_query, rank_results, text)
 
 log = logging.getLogger("bot")
 
 
-async def subscribe(pool, chat: dict) -> bool:
-    """Returns False if the chat was already subscribed."""
+async def subscribe(pool, chat: dict, lang: str = "ru") -> bool:
+    """Returns False if the chat was already subscribed. The digest goes out in `lang`."""
     title = chat.get("title") or chat.get("first_name")
     row = await pool.fetchrow(
-        """INSERT INTO subscribers (chat_id, chat_type, username, title) VALUES ($1, $2, $3, $4)
+        """INSERT INTO subscribers (chat_id, chat_type, username, title, language) VALUES ($1, $2, $3, $4, $5)
            ON CONFLICT (chat_id) DO UPDATE SET
                chat_type = EXCLUDED.chat_type, username = EXCLUDED.username, title = EXCLUDED.title,
-               active = true, unsubscribed_at = NULL,
+               language = EXCLUDED.language, active = true, unsubscribed_at = NULL,
                subscribed_at = CASE WHEN subscribers.active THEN subscribers.subscribed_at ELSE now() END
            RETURNING (xmax = 0) AS inserted,
                      (SELECT active FROM subscribers s WHERE s.chat_id = $1) AS was_active""",
-        chat["id"], chat.get("type", "private"), chat.get("username"), title)
+        chat["id"], chat.get("type", "private"), chat.get("username"), title, lang)
     return row["inserted"] or not row["was_active"]
+
+
+async def remember_language(pool, chat_id: int, lang: str) -> None:
+    """A person may switch the Telegram app language: the next digest follows it."""
+    await pool.execute("UPDATE subscribers SET language = $2 WHERE chat_id = $1 AND language <> $2", chat_id, lang)
 
 
 async def unsubscribe(pool, chat_id: int) -> bool:
@@ -84,17 +89,17 @@ async def company_list(pool) -> list[dict]:
             for c in companies]
 
 
-async def reply_search(pool, tg: TelegramClient, chat_id: int, query: str) -> None:
+async def reply_search(pool, tg: TelegramClient, chat_id: int, query: str, lang: str = "ru") -> None:
     if not query.strip():
-        await tg.send_message(chat_id, SEARCH_USAGE)
+        await tg.send_message(chat_id, text(lang, "search_usage"))
         return
     words = parse_query(query)
     if not words:
-        await tg.send_message(chat_id, SEARCH_TOO_SHORT)
+        await tg.send_message(chat_id, text(lang, "search_too_short"))
         return
     rows, total = await search(pool, words)
     log.info("search %r: %d found", " ".join(words), total)
-    for m in format_results(query[:100], rows, total):
+    for m in format_results(query[:100], rows, total, lang):
         await tg.send_message(chat_id, m)
 
 
@@ -110,46 +115,50 @@ async def handle_update(pool, tg: TelegramClient, bot_username: str, update: dic
     if not msg:
         return
     chat = msg["chat"]
+    # replies follow the language of whoever wrote; a private chat's digest follows its owner's app language
+    lang = lang_of((msg.get("from") or {}).get("language_code"))
+    private = chat.get("type") == "private"
     cmd = parse_command(msg.get("text"), bot_username)
     if cmd is None:
         # in a private chat any text is a search query; in groups only /search, to stay quiet
-        if chat.get("type") == "private" and msg.get("text") and not msg["text"].startswith("/"):
-            await reply_search(pool, tg, chat["id"], msg["text"])
+        if private and msg.get("text") and not msg["text"].startswith("/"):
+            await remember_language(pool, chat["id"], lang)
+            await reply_search(pool, tg, chat["id"], msg["text"], lang)
         return
+    if private and cmd != "start":
+        await remember_language(pool, chat["id"], lang)
 
     if cmd == "start":
-        new = await subscribe(pool, chat)
+        # in a group the digest language is set by whoever sends /start
+        new = await subscribe(pool, chat, lang)
         if new:
-            log.info("subscribed chat %s (%s)", chat["id"], chat.get("type"))
-        await tg.send_message(chat["id"], WELCOME if new else ALREADY)
+            log.info("subscribed chat %s (%s, %s)", chat["id"], chat.get("type"), lang)
+        await tg.send_message(chat["id"], text(lang, "welcome" if new else "already"))
     elif cmd == "stop":
         gone = await unsubscribe(pool, chat["id"])
         if gone:
             log.info("unsubscribed chat %s", chat["id"])
-        await tg.send_message(chat["id"], STOPPED if gone else NOT_SUBSCRIBED)
+        await tg.send_message(chat["id"], text(lang, "stopped" if gone else "not_subscribed"))
     elif cmd in ("search", "find"):
-        await reply_search(pool, tg, chat["id"], command_args(msg["text"]))
+        await reply_search(pool, tg, chat["id"], command_args(msg["text"]), lang)
     elif cmd == "companies":
-        for m in format_companies(await company_list(pool)):
+        for m in format_companies(await company_list(pool), lang=lang):
             await tg.send_message(chat["id"], m)
     elif cmd == "status":
-        await tg.send_message(chat["id"], ALREADY if await is_subscribed(pool, chat["id"]) else NOT_SUBSCRIBED)
+        subscribed = await is_subscribed(pool, chat["id"])
+        await tg.send_message(chat["id"], text(lang, "already" if subscribed else "not_subscribed"))
     else:
-        await tg.send_message(chat["id"], HELP)
+        await tg.send_message(chat["id"], text(lang, "help"))
 
 
 async def poll(pool, tg: TelegramClient, stop: asyncio.Event) -> None:
     me = await tg.call("getMe")
     bot_username = me.get("username", "")
     await tg.call("deleteWebhook")   # getUpdates does not work while a webhook is set
-    await tg.call("setMyCommands", commands=[
-        {"command": "start", "description": "Подписаться на новые вакансии"},
-        {"command": "stop", "description": "Отписаться"},
-        {"command": "search", "description": "Поиск по открытым вакансиям"},
-        {"command": "companies", "description": "За какими компаниями слежу"},
-        {"command": "status", "description": "Статус подписки"},
-        {"command": "help", "description": "Как пользоваться"},
-    ])
+    # the default menu is English; Telegram shows the Russian one to users whose app language is Russian
+    for language_code, commands in (("", COMMANDS["en"]), ("ru", COMMANDS["ru"])):
+        await tg.call("setMyCommands", language_code=language_code,
+                      commands=[{"command": c, "description": d} for c, d in commands])
     log.info("bot @%s is polling", bot_username)
 
     offset = None

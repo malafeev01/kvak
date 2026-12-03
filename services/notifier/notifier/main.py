@@ -2,6 +2,7 @@
 
 At-least-once and idempotent: each chat that got the digest is recorded in digest_deliveries, so a crash
 mid-broadcast resends only to the chats that were not reached yet; runs.notified_at marks the run as done.
+Each chat gets the digest in its language (subscribers.language: ru | en).
 Only relevant vacancies go into the digest (Cyprus or remote from a region that includes Cyprus, see
 kvak_common.relevance); the rest are marked notified too, so they never show up later.
 """
@@ -15,6 +16,7 @@ from kvak_common import broker
 from kvak_common.config import get_settings
 from kvak_common.db import create_pool
 from kvak_common.digest import build_digest
+from kvak_common.i18n import digest_header
 from kvak_common.logging_setup import setup_logging
 from kvak_common.messages import RUN_COMPLETED_QUEUE, RunCompleted
 from kvak_common.relevance import is_relevant
@@ -25,13 +27,14 @@ log = logging.getLogger("notifier")
 SEND_INTERVAL = 0.05   # ~20 messages/s, under Telegram's ~30/s broadcast limit
 
 
-async def broadcast(pool, tg: TelegramClient | None, run_id: str, messages: list[str]) -> None:
+async def broadcast(pool, tg: TelegramClient | None, run_id: str, messages: dict[str, list[str]]) -> None:
+    """messages: the digest per language ("ru", "en"); a chat gets the one in its language."""
     if tg is None:
-        for m in messages:
+        for m in messages["ru"]:
             print("\n--- DIGEST (Telegram is not configured) ---\n" + m + "\n-------------------------------------------")
         return
     chats = await pool.fetch(
-        """SELECT s.chat_id FROM subscribers s
+        """SELECT s.chat_id, s.language FROM subscribers s
            WHERE s.active AND NOT EXISTS (
                SELECT 1 FROM digest_deliveries d WHERE d.run_id = $1::uuid AND d.chat_id = s.chat_id)
            ORDER BY s.chat_id""", run_id)
@@ -39,7 +42,7 @@ async def broadcast(pool, tg: TelegramClient | None, run_id: str, messages: list
     for row in chats:
         chat_id = row["chat_id"]
         try:
-            for m in messages:
+            for m in messages.get(row["language"], messages["en"]):
                 await tg.send_message(chat_id, m)
                 await asyncio.sleep(SEND_INTERVAL)
             sent += 1
@@ -81,10 +84,9 @@ async def process_run(pool, tg: TelegramClient | None, run_id: str) -> None:
     log.info("run %s: %d new vacancies, %d relevant", run_id, len(rows), len(relevant))
 
     if relevant:
-        header = f"Новые вакансии: {len(relevant)}"
-        if run["failed"]:
-            header += f" (не удалось просканировать компаний: {run['failed']} из {run['total']})"
-        await broadcast(pool, tg, run_id, build_digest(relevant, header))
+        messages = {lang: build_digest(relevant, digest_header(lang, len(relevant), run["failed"], run["total"]))
+                    for lang in ("ru", "en")}
+        await broadcast(pool, tg, run_id, messages)
 
     # mark AFTER sending: a crash in between means a retry for unreached chats, never a lost digest
     async with pool.acquire() as conn:

@@ -43,6 +43,12 @@ adapters (`parse`).
 2. `make up`. Anyone who sends `/start` to the bot (or adds it to a group and sends `/start` there) gets the digest
    after every run that found something new. Subscribers live in the `subscribers` table.
 
+**Languages.** The bot speaks Russian to people whose Telegram app language is `ru*` (Telegram sends it as
+`from.language_code` with every message) and English to everyone else (`kvak_common/i18n.py`). The language is stored
+per chat (`subscribers.language`): in a private chat it follows the owner's latest message, in a group it is set by
+whoever sends `/start`. The notifier sends each chat the digest in its language; the command menu is registered in
+English by default and in Russian for `ru`. Bot texts live in `bot/commands.py` (`TEXTS`, `COMMANDS`).
+
 Only relevant vacancies go into the digest (`kvak_common/relevance.py`):
 - the location mentions Cyprus (`Cyprus`, `CY`, Limassol, Nicosia, Larnaca, Paphos and other towns), or
 - the vacancy is remote and the region does not exclude Cyprus: no region, Worldwide/Anywhere/Global, EMEA, Europe, EU.
