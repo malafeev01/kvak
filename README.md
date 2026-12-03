@@ -83,7 +83,7 @@ some vacancies from the DB and run `make scan` twice, or wait for real changes.
 
 ```bash
 make test                     # unit tests: parsers on fixtures, reconciliation, messages, digest, filter, bot commands (stdlib only)
-make test-integration         # SQL logic on a real Postgres (docker compose up -d postgres)
+make test-integration         # SQL logic on a throw-away Postgres container (the tests truncate every table)
 ```
 
 What the unit tests cover: parsing for every adapter and custom site, HTML cleanup, EU/global hosts and the 404
@@ -91,6 +91,35 @@ fallback, the content hash (whitespace does not create a version), reconciliatio
 closed with a two-miss threshold), protection against "empty answers", message contracts, splitting the digest at the
 Telegram limit, the Cyprus/remote filter on real location strings, bot command parsing. Integration tests: the vacancy lifecycle in the DB (versions, events, closing after the first miss,
 reopening) and that run completion is detected **exactly once** when workers finish at the same time.
+
+## Production (AWS)
+
+```
+git push main ──▶ GitHub Actions: unit + integration tests ──▶ docker build ──▶ ECR
+                                                          └──▶ SSM Run Command ──▶ EC2: deploy/deploy.sh <sha>
+```
+
+- **Infrastructure** is Terraform in `infra/` (region `eu-north-1`: the AWS organization's policy allows EC2 only
+  there): one EC2 t3.small (Amazon Linux 2023, Docker, no inbound ports at all), an ECR repository, an S3 bucket for
+  deploy bundles and backups, IAM roles. GitHub Actions gets into AWS through OIDC (no access keys stored anywhere),
+  and only from the `main` branch of this repository. State is local (`infra/terraform.tfstate`, git-ignored).
+- **Pipeline** (`.github/workflows/ci.yml`): every push and pull request runs the tests; a push to `main` that passes
+  them builds the image (tag = git sha), pushes it to ECR, uploads `deploy/` to S3 and runs `deploy.sh` on the server.
+  The deploy log shows up in the Actions run. Rollback: re-run the workflow of an older commit.
+- **Server**: `/opt/kvak` holds `deploy/compose.prod.yml` and a `.env` that `deploy.sh` writes from SSM Parameter
+  Store (`/kvak/prod/POSTGRES_PASSWORD`, `RABBITMQ_PASSWORD`, `TELEGRAM_BOT_TOKEN`). Every deploy also runs the seed
+  script, so a company added to `scripts/seed_companies.py` appears in production with the next push.
+- **Backups**: `pg_dump` to `s3://<bucket>/backups/` every night at 03:00 UTC (systemd timer), kept 30 days.
+- **Access** (no SSH): `aws ssm start-session --target <instance-id> --region eu-north-1`, then
+  `cd /opt/kvak && sudo docker compose -f compose.prod.yml ps`. API: `aws ssm start-session --target <instance-id>
+  --document-name AWS-StartPortForwardingSession --parameters portNumber=8000,localPortNumber=8000`, then
+  http://localhost:8000/docs (needs the Session Manager plugin).
+- **Do not run the local stack with the production bot token**: two bots on one token conflict, and two notifiers
+  send every digest twice. Use a separate test bot for local runs, or leave `TELEGRAM_BOT_TOKEN` empty.
+
+From scratch: `cd infra && terraform apply`, put the three parameters into SSM (`aws ssm put-parameter --type
+SecureString ...`), set the repository variables `AWS_REGION`, `AWS_DEPLOY_ROLE_ARN`, `ECR_REPOSITORY_URL`,
+`DEPLOY_BUCKET`, `PROD_INSTANCE_ID` from `terraform output`, push.
 
 ## Supported ATS
 
