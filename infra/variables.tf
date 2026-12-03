@@ -45,7 +45,7 @@ variable "site_domain" {
 variable "site_dns_ready" {
   description = "true once the registrar points the domain at the zone's name servers: validates the certificate and attaches the domain to CloudFront"
   type        = bool
-  default     = false
+  default     = true # kvak.me is delegated to the zone since 2026-12-03
 }
 
 variable "github_frontend_repo" {
