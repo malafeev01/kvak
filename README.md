@@ -62,6 +62,19 @@ adds 1 to a per-day, per-vacancy counter in the `kvak-clicks` DynamoDB table and
 cookie is stored; known crawlers are not counted. `deploy/sync_clicks.sh` (run by the stats timer every 5 minutes)
 copies today's and yesterday's counters into `vacancy_clicks`. Without `LINK_SECRET` links stay plain.
 
+**Privacy.** The policy is at https://kvak.me/privacy (`privacy.html` in kvak-frontend): update it when the bot
+starts storing something new. `/privacy` replies with a summary and the link (Telegram clients send it from the bot's
+profile). `/deletedata` explains what it deletes and asks for `/deletedata_confirm`, which deletes the chat's
+`subscribers` row and `digest_deliveries`, and the person's `feedback` (in a private chat also everything sent from
+it; in a group only their own messages) with the copies in the admin chat. Bots may delete their messages only within
+48 hours, so for an older copy the bot replies to it asking the admin to delete it by hand. Backups expire after 30
+days. Click counters are anonymous and stay.
+
+**Bot profile.** The description (shown in an empty chat before `/start`) and the short description (the profile
+page, shared links) come from `DESCRIPTIONS` / `SHORT_DESCRIPTIONS` in `services/bot/bot/commands.py`: English is the
+default, Russian for `ru` apps. The bot sets them at startup when they differ. The name and the avatar are set by
+hand in @BotFather (the avatar: `brand/avatar.png` in kvak-frontend).
+
 **Languages.** The bot speaks Russian to people whose Telegram app language is `ru*` (Telegram sends it as
 `from.language_code` with every message) and English to everyone else (`kvak_common/i18n.py`). The language is stored
 per chat (`subscribers.language`): in a private chat it follows the owner's latest message, in a group it is set by

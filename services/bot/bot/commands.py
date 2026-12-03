@@ -20,7 +20,9 @@ _USAGE_RU = ("<b>Как пользоваться</b>\n"
              "/status — статус подписки\n"
              "/feedback — написать нам: проблема, идея или компания, которую стоит добавить\n"
              "/stop — отписаться от рассылки\n"
-             "/help — эта справка")
+             "/deletedata — удалить мои данные\n"
+             "/help — эта справка\n\n"
+             "Какие данные я храню: https://kvak.me/privacy")
 _USAGE_EN = ("<b>How to use</b>\n"
              "🔔 <b>Digest.</b> After every scan (about every 30 minutes) I send the new jobs, if there are any. "
              "Only jobs with an office in Cyprus and remote roles you can take from Cyprus.\n"
@@ -35,7 +37,9 @@ _USAGE_EN = ("<b>How to use</b>\n"
              "/status — subscription status\n"
              "/feedback — write to us: a problem, an idea or a company to add\n"
              "/stop — unsubscribe from the digest\n"
-             "/help — this help")
+             "/deletedata — delete my data\n"
+             "/help — this help\n\n"
+             "What data I keep: https://kvak.me/privacy")
 
 FEEDBACK_MAX_LEN = 2000
 FEEDBACK_PER_HOUR = 5
@@ -61,6 +65,17 @@ TEXTS = {
         "feedback_too_long": f"Слишком длинно: не больше {FEEDBACK_MAX_LEN} символов.",
         "feedback_rate_limited": "Вы уже отправили несколько сообщений за последний час. Попробуйте чуть позже.",
         "feedback_answer": "💬 Ответ на ваше сообщение:\n\n",
+        "deletedata_ask": ("🗑 <b>Удалить ваши данные из Kvak?</b>\n\n"
+                           "Удалю подписку этого чата (chat id, имя, username, язык, даты), журнал отправленных "
+                           "в него рассылок и все ваши сообщения через /feedback вместе с их копиями у администратора. "
+                           "Отменить это нельзя, но подписаться снова можно в любой момент через /start.\n\n"
+                           "Подтвердите: /deletedata_confirm"),
+        "deletedata_done": ("Готово, данные удалены 🐸\n"
+                            "Резервные копии базы хранятся 30 дней, потом удаляются сами. /start — подписаться снова."),
+        "deletedata_nothing": "У меня нет данных об этом чате и ваших сообщениях. Ква!",
+        "privacy": ("🔒 Храню только то, что нужно для рассылки и ответов на /feedback: chat id, имя, username, язык "
+                    "и ваши сообщения. Переходы по ссылкам считаю без привязки к людям.\n\n"
+                    "Подробно: https://kvak.me/privacy\n/deletedata — удалить всё"),
     },
     "en": {
         "welcome": "🐸 Ribbit! You are subscribed to new IT jobs in Cyprus.\n\n" + _USAGE_EN,
@@ -75,6 +90,17 @@ TEXTS = {
         "feedback_too_long": f"Too long: {FEEDBACK_MAX_LEN} characters at most.",
         "feedback_rate_limited": "You have sent several messages in the last hour already. Please try again later.",
         "feedback_answer": "💬 A reply to your message:\n\n",
+        "deletedata_ask": ("🗑 <b>Delete your data from Kvak?</b>\n\n"
+                           "I will delete this chat's subscription (chat id, name, username, language, dates), the log "
+                           "of digests sent to it and all your /feedback messages with their copies in the admin chat. "
+                           "This cannot be undone, but you can subscribe again any time with /start.\n\n"
+                           "To confirm: /deletedata_confirm"),
+        "deletedata_done": ("Done, your data is deleted 🐸\n"
+                            "Database backups are kept for 30 days and then removed automatically. /start to subscribe again."),
+        "deletedata_nothing": "I have no data about this chat or your messages. Ribbit!",
+        "privacy": ("🔒 I keep only what the digest and /feedback replies need: chat id, name, username, language "
+                    "and your messages. Link clicks are counted without knowing who clicked.\n\n"
+                    "Details: https://kvak.me/privacy\n/deletedata to delete everything"),
     },
 }
 # the bot's command menu; Telegram shows the list that matches the app language (default: English)
@@ -85,6 +111,27 @@ COMMANDS = {
     "ru": [("start", "Подписаться на новые вакансии"), ("stop", "Отписаться"), ("search", "Поиск по открытым вакансиям"),
            ("companies", "За какими компаниями слежу"), ("status", "Статус подписки"),
            ("feedback", "Сообщить о проблеме или предложить компанию"), ("help", "Как пользоваться")],
+}
+
+# the bot's profile: the description is shown in an empty chat before /start (up to 512 characters), the short
+# description on the profile page and in shared links (up to 120); set at startup, "" is the default (English)
+DESCRIPTIONS = {
+    "en": ("🐸 Kvak watches the career pages of dozens of IT companies in Cyprus and sends you new jobs every "
+           "30 minutes: an office in Cyprus or remote roles you can take from Cyprus.\n\n"
+           "• /start — subscribe to the digest\n"
+           "• just type python limassol — search open jobs\n"
+           "• /companies — the companies I watch\n\n"
+           "Free. Website and market stats: kvak.me"),
+    "ru": ("🐸 Kvak следит за карьерными страницами десятков IT-компаний Кипра и каждые полчаса присылает новые "
+           "вакансии: офис на Кипре или удалёнка, на которую можно выйти с Кипра.\n\n"
+           "• /start — подписка на рассылку\n"
+           "• просто напишите python limassol — поиск по открытым вакансиям\n"
+           "• /companies — за какими компаниями слежу\n\n"
+           "Бесплатно. Сайт и статистика рынка: kvak.me"),
+}
+SHORT_DESCRIPTIONS = {
+    "en": "New IT jobs in Cyprus straight from company career pages. Every 30 minutes, free. kvak.me",
+    "ru": "Новые IT-вакансии Кипра прямо с сайтов компаний. Каждые 30 минут, бесплатно. kvak.me",
 }
 
 # Russian names kept for existing imports

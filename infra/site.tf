@@ -228,7 +228,8 @@ resource "aws_iam_role_policy" "github_site_deploy" {
         Action = ["s3:PutObject", "s3:DeleteObject"]
         # explicit list: an IAM "*" also matches "/", so "*.*" would cover stats/stats.json too
         Resource = concat(
-          [for f in ["index.html", "styles.css", "app.js", "i18n.js", "config.js"] : "${aws_s3_bucket.site.arn}/${f}"],
+          [for f in ["index.html", "styles.css", "app.js", "i18n.js", "config.js", "favicon.svg", "og.png", "privacy"] :
+          "${aws_s3_bucket.site.arn}/${f}"],
           ["${aws_s3_bucket.site.arn}/data/*"],
         )
       },

@@ -18,7 +18,7 @@ from kvak_common.logging_setup import setup_logging
 from kvak_common.relevance import is_relevant
 from kvak_common.telegram import ChatUnavailable, TelegramClient, TelegramError
 
-from .commands import (COMMANDS, FEEDBACK_MAX_LEN, FEEDBACK_PER_HOUR, SEARCH_LIMIT, command_args, feedback_list_header,
+from .commands import (COMMANDS, DESCRIPTIONS, FEEDBACK_MAX_LEN, SHORT_DESCRIPTIONS, FEEDBACK_PER_HOUR, SEARCH_LIMIT, command_args, feedback_list_header,
                        feedback_ref, format_admin_feedback, format_admin_stats, format_companies, format_results, is_feedback_prompt,
                        like_pattern, parse_command, parse_query, rank_results, text)
 
@@ -186,6 +186,48 @@ async def admin_stats(pool) -> str:
     return format_admin_stats(dict(subs), dict(clicks), [dict(t) for t in top], feedback_open)
 
 
+async def delete_data(pool, tg: TelegramClient, chat: dict, user_id: int | None, admin_chat: int | None) -> bool:
+    """/deletedata: the chat's subscription and delivery log, and the person's feedback (in a private chat also
+    everything sent from it), with the copies in the admin chat. Returns False if there was nothing to delete."""
+    private = chat.get("type") == "private"
+    async with pool.acquire() as conn, conn.transaction():
+        copies = await conn.fetch(
+            """DELETE FROM feedback WHERE ($3 AND chat_id = $1) OR (user_id IS NOT NULL AND user_id = $2)
+               RETURNING admin_message_id""", chat["id"], user_id, private)
+        deliveries = await conn.execute("DELETE FROM digest_deliveries WHERE chat_id = $1", chat["id"])
+        subs = await conn.execute("DELETE FROM subscribers WHERE chat_id = $1", chat["id"])
+    if admin_chat:
+        for row in copies:
+            if row["admin_message_id"]:
+                try:
+                    await tg.call("deleteMessage", chat_id=admin_chat, message_id=row["admin_message_id"])
+                except (TelegramError, ChatUnavailable):   # older than 48 h: bots may not delete it, the admin can
+                    try:
+                        await tg.send_message(admin_chat, "🗑 Автор удалил свои данные (/deletedata): удалите это "
+                                              "сообщение вручную.",
+                                              reply_parameters={"message_id": row["admin_message_id"],
+                                                                "allow_sending_without_reply": True})
+                    except (TelegramError, ChatUnavailable):
+                        pass
+    found = bool(copies) or deliveries != "DELETE 0" or subs != "DELETE 0"
+    if found:
+        log.info("deleted a chat's data on request (%d feedback messages)", len(copies))   # no ids: they are gone
+    return found
+
+
+async def set_profile(tg: TelegramClient) -> None:
+    """The description and short description, per language; only the ones that changed (Telegram rate-limits these)."""
+    for language_code, lang in (("", "en"), ("ru", "ru")):
+        for method, field, value in (("MyDescription", "description", DESCRIPTIONS[lang]),
+                                     ("MyShortDescription", "short_description", SHORT_DESCRIPTIONS[lang])):
+            try:
+                current = await tg.call("get" + method, language_code=language_code)
+                if (current or {}).get(field) != value:
+                    await tg.call("set" + method, language_code=language_code, **{field: value})
+            except (TelegramError, httpx.HTTPError) as e:   # the bot works without it
+                log.warning("could not set the bot %s (%s): %s", field, language_code or "default", e)
+
+
 def _replied_bot_text(msg: dict, bot_username: str) -> str | None:
     """Text of the bot's message this message replies to (None if it is not a reply to the bot)."""
     target = msg.get("reply_to_message") or {}
@@ -260,6 +302,13 @@ async def handle_update(pool, tg: TelegramClient, bot_username: str, update: dic
         await tg.send_message(chat["id"], await admin_stats(pool))
     elif cmd == "feedbacks" and admin_chat and chat["id"] == admin_chat:
         await list_feedback(pool, tg, admin_chat)
+    elif cmd == "deletedata":
+        await tg.send_message(chat["id"], text(lang, "deletedata_ask"))
+    elif cmd == "deletedata_confirm":
+        found = await delete_data(pool, tg, chat, (msg.get("from") or {}).get("id"), admin_chat)
+        await tg.send_message(chat["id"], text(lang, "deletedata_done" if found else "deletedata_nothing"))
+    elif cmd == "privacy":   # Telegram clients send /privacy from the bot's profile
+        await tg.send_message(chat["id"], text(lang, "privacy"))
     elif cmd == "myid":   # for setting FEEDBACK_CHAT_ID
         await tg.send_message(chat["id"], f"chat id: <code>{chat['id']}</code>")
     elif cmd == "status":
@@ -277,6 +326,7 @@ async def poll(pool, tg: TelegramClient, stop: asyncio.Event, admin_chat: int | 
     for language_code, commands in (("", COMMANDS["en"]), ("ru", COMMANDS["ru"])):
         await tg.call("setMyCommands", language_code=language_code,
                       commands=[{"command": c, "description": d} for c, d in commands])
+    profile = asyncio.create_task(set_profile(tg))   # in the background: a flood wait must not delay polling
     log.info("bot @%s is polling", bot_username)
 
     offset = None
