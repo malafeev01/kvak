@@ -148,6 +148,16 @@ git push main ──▶ GitHub Actions: unit + integration tests ──▶ docke
   Store (`/kvak/prod/POSTGRES_PASSWORD`, `RABBITMQ_PASSWORD`, `TELEGRAM_BOT_TOKEN`). Every deploy also runs the seed
   script, so a company added to `scripts/seed_companies.py` appears in production with the next push.
 - **Backups**: `pg_dump` to `s3://<bucket>/backups/` every night at 03:00 UTC (systemd timer), kept 30 days.
+- **Monitoring**, all of it into the admin chat (`FEEDBACK_CHAT_ID`), no e-mail:
+  - *From inside* (`services/watchdog/watchdog/health.py`, every 5 minutes): no finished scan for 2 h, half of the
+    companies failing in the last run, a company `degraded` or without a successful scan for 6 h (not `disabled`
+    ones), a digest that has not gone out for 15 minutes or did not reach some chats (`scan_runs.digest_failed`),
+    `stats.json` on the site older than 30 minutes (`STATS_CHECK_URL`). Open problems live in the `alerts` table:
+    each one is reported once when it starts and once when it is over, all changes of a check in one message.
+  - *From outside* (`infra/monitoring.tf`): `deploy/heartbeat.sh` sends `Kvak/ScanAgeMinutes` to CloudWatch every
+    5 minutes (from `kvak-stats.timer`); an alarm fires when it is over 150 or missing for 15 minutes (server, Docker,
+    the DB or the timer down). EC2 status check alarms recover or reboot the instance. Alarms go through SNS to the
+    `kvak-alarm-telegram` Lambda (`infra/lambda/alarm_telegram.py`), which posts them to the same chat.
 - **Landing page** (kvak.me, repository `kvak-frontend`): a private S3 bucket behind CloudFront (`infra/site.tf`).
   Every 5 minutes `kvak-stats.timer` runs `deploy/publish_stats.sh`: `python -m api.export_stats` inside the api
   container builds the stats (`kvak_common/public_stats.py`, relevant vacancies only, nothing about subscribers) and

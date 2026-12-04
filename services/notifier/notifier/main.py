@@ -28,12 +28,13 @@ log = logging.getLogger("notifier")
 SEND_INTERVAL = 0.05   # ~20 messages/s, under Telegram's ~30/s broadcast limit
 
 
-async def broadcast(pool, tg: TelegramClient | None, run_id: str, messages: dict[str, list[str]]) -> None:
-    """messages: the digest per language ("ru", "en"); a chat gets the one in its language."""
+async def broadcast(pool, tg: TelegramClient | None, run_id: str, messages: dict[str, list[str]]) -> int:
+    """messages: the digest per language ("ru", "en"); a chat gets the one in its language.
+    Returns how many chats it could not reach (Telegram errors other than a gone chat)."""
     if tg is None:
         for m in messages["ru"]:
             print("\n--- DIGEST (Telegram is not configured) ---\n" + m + "\n-------------------------------------------")
-        return
+        return 0
     chats = await pool.fetch(
         """SELECT s.chat_id, s.language FROM subscribers s
            WHERE s.active AND NOT EXISTS (
@@ -59,6 +60,7 @@ async def broadcast(pool, tg: TelegramClient | None, run_id: str, messages: dict
         await pool.execute("INSERT INTO digest_deliveries (run_id, chat_id) VALUES ($1::uuid, $2) ON CONFLICT DO NOTHING",
                            run_id, chat_id)
     log.info("run %s: digest sent to %d chats (%d gone, %d failed)", run_id, sent, gone, failed)
+    return failed
 
 
 async def process_run(pool, tg: TelegramClient | None, run_id: str, link_secret: str = "", site_url: str = "") -> None:
@@ -85,10 +87,11 @@ async def process_run(pool, tg: TelegramClient | None, run_id: str, link_secret:
                          link_secret, site_url or "https://kvak.me")
     log.info("run %s: %d new vacancies, %d relevant", run_id, len(rows), len(relevant))
 
+    digest_failed = None   # NULL: no digest for this run
     if relevant:
         messages = {lang: build_digest(relevant, digest_header(lang, len(relevant), run["failed"], run["total"]))
                     for lang in ("ru", "en")}
-        await broadcast(pool, tg, run_id, messages)
+        digest_failed = await broadcast(pool, tg, run_id, messages)
 
     # mark AFTER sending: a crash in between means a retry for unreached chats, never a lost digest
     async with pool.acquire() as conn:
@@ -96,7 +99,9 @@ async def process_run(pool, tg: TelegramClient | None, run_id: str, link_secret:
             if rows:
                 await conn.execute("UPDATE vacancy_events SET notified_at = now() WHERE id = ANY($1::bigint[])",
                                    [r["id"] for r in rows])
-            await conn.execute("UPDATE scan_runs SET notified_at = now() WHERE id = $1::uuid", run_id)
+            # the watchdog alerts on digest_failed > 0 (watchdog/health.py)
+            await conn.execute("UPDATE scan_runs SET notified_at = now(), digest_failed = $2 WHERE id = $1::uuid",
+                               run_id, digest_failed)
 
 
 async def main() -> None:

@@ -19,7 +19,7 @@ scan:          ## start one scan run right now
 	docker compose run --rm scheduler python -m scheduler.main --once
 
 test:          ## unit tests (stdlib only, no Docker needed)
-	PYTHONPATH=libs/common:services/scan_worker:services/bot python3 -m unittest discover -s tests/unit -v
+	PYTHONPATH=libs/common:services/scan_worker:services/bot:services/watchdog python3 -m unittest discover -s tests/unit -v
 
 test-integration:   ## SQL logic on a throw-away Postgres container (the tests TRUNCATE every table)
 	docker network create kvak-it >/dev/null

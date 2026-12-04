@@ -1,10 +1,12 @@
 #!/bin/bash
 # Landing page stats: builds stats.json inside the running api container and uploads it to the site bucket
-# (s3://$SITE_BUCKET/stats/stats.json, served by CloudFront next to the page). Started by kvak-stats.timer.
+# (s3://$SITE_BUCKET/stats/stats.json, served by CloudFront next to the page). Started by kvak-stats.timer,
+# which also sends the monitoring heartbeat (heartbeat.sh).
 set -euo pipefail
 cd /opt/kvak
 # shellcheck source=/dev/null
 source ./env.sh                                   # REGION
+bash /opt/kvak/heartbeat.sh || echo "!! heartbeat failed (the CloudWatch alarm will notice)" >&2
 SITE_BUCKET=$(sed -n 's/^SITE_BUCKET=//p' .env)    # from SSM ${PARAM_PREFIX}/SITE_BUCKET, written by deploy.sh
 if [ -z "$SITE_BUCKET" ]; then
   echo "SITE_BUCKET is not set (SSM parameter missing): nothing to publish"

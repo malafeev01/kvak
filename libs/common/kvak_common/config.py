@@ -20,6 +20,7 @@ class Settings:
     link_secret: str               # signs tracked vacancy links (kvak_common.links); "" = plain links
     site_url: str
     feedback_chat_id: int | None   # where /feedback messages go (the owner's chat with the bot); None = only stored
+    stats_check_url: str           # the published stats.json; the watchdog alerts if it gets stale ('' = no check)
     log_level: str
     # scheduler
     scan_interval_minutes: int
@@ -48,6 +49,7 @@ class Settings:
             link_secret=os.environ.get("LINK_SECRET", ""),
             site_url=os.environ.get("SITE_URL", "https://kvak.me"),
             feedback_chat_id=int(os.environ["FEEDBACK_CHAT_ID"]) if os.environ.get("FEEDBACK_CHAT_ID") else None,
+            stats_check_url=os.environ.get("STATS_CHECK_URL", ""),
             log_level=os.environ.get("LOG_LEVEL", "INFO"),
             scan_interval_minutes=_int("SCAN_INTERVAL_MINUTES", 30),
             scheduler_run_on_start=os.environ.get("SCHEDULER_RUN_ON_START", "1") == "1",
