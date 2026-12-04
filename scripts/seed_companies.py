@@ -64,6 +64,7 @@ COMPANIES = [
     ("Tether",                     "recruitee",       "global", "tether",                "crypto",       None,       "https://tether.recruitee.com/"),
     ("Zexter",                     "teamtailor",      "global", "careers.zexter.com",    "igaming",      "Limassol", "https://careers.zexter.com/"),
     ("Nexcess (Servers.com)",      "rippling",        "global", "nexcess",               "hosting",      "Limassol", "https://ats.rippling.com/nexcess/jobs"),
+    ("Plata",                      "greenhouse",      "global", "platacard",             "fintech",      "Limassol", "https://plata.careers/vacancy"),
     # own career pages (ats_type=custom, board_token = scraper key in scan_worker/adapters/sites):
     ("Playrix",                    "custom", "global", "playrix",       "gamedev",  "Limassol", "https://playrix.com/job/open"),
     ("Nexters (GDEV)",             "custom", "global", "nexters",       "gamedev",  "Limassol", "https://www.nexters.com/careers/"),
@@ -73,11 +74,14 @@ COMPANIES = [
     ("G5 Games",                   "custom", "global", "g5",            "gamedev",  "Limassol", "https://jobs.g5.com/cyprus"),
     ("Amdocs",                     "custom", "global", "amdocs-cyprus", "software", "Limassol", "https://jobs.amdocs.com/careers?location=Cyprus"),
     ("Bolt",                       "custom", "global", "bolt",          "mobility", None,       "https://bolt.eu/en/careers/positions/"),
+    ("Fanzino",                    "custom", "global", "fanzino",       "gamedev",  "Limassol", "https://fanzino.com/careers"),
+    ("Albourne Partners",          "custom", "global", "albourne",      "fintech",  "Nicosia",  "https://www-eu.albourne.com/albourne/workwithus"),
     # not added: CFI (cfi.trade answers with a Cloudflare JS challenge), Mitrade (no own job list: LinkedIn/Seek only),
     # 3CX (Odoo job page at ops.3cx.com/jobs, empty at the moment: no markup to write a scraper against)
     # NCR Atleos and FIS (Workday: the jobs API answers with a Cloudflare JS challenge), HFM and B2Tech (Cloudflare
     # challenge on the career site), NetU (403 for non-browser clients), Deloitte Cyprus (cydeloittecareers.com has an
-    # expired TLS certificate)
+    # expired TLS certificate), Revolut (Cloudflare challenge), Equiti (SAP SuccessFactors career portal: no
+    # adapter yet)
 ]
 
 # Small public boards (not Cyprus) to try each adapter on real data:  python scripts/seed_companies.py --smoke

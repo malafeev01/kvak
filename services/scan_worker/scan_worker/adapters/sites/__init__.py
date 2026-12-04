@@ -1,7 +1,9 @@
 """Scrapers for companies' own career pages (ats_type='custom', board_token=<site key>)."""
+from .albourne import AlbourneSite
 from .amdocs import AmdocsCyprusSite
 from .base import SiteScraper
 from .bolt import BoltSite
+from .fanzino import FanzinoSite
 from .fxbo import FxboSite
 from .g5 import G5Site
 from .nexters import NextersSite
@@ -11,4 +13,4 @@ from .wisebits import WisebitsSite
 
 SITES: dict[str, SiteScraper] = {s.key: s for s in (
     BoltSite(), PlayrixSite(), NextersSite(), WisebitsSite(), SpotwareSite(), FxboSite(), G5Site(),
-    AmdocsCyprusSite())}
+    AmdocsCyprusSite(), FanzinoSite(), AlbourneSite())}

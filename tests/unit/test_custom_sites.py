@@ -180,7 +180,8 @@ async def run_site(key, fixture):
 
 class SitesOnRecordingsTest(unittest.IsolatedAsyncioTestCase):
     async def test_all_registered_sites_have_a_recording(self):
-        recorded = {"bolt", "playrix", "nexters", "wisebits", "spotware", "fxbo", "g5", "amdocs-cyprus"}
+        recorded = {"bolt", "playrix", "nexters", "wisebits", "spotware", "fxbo", "g5", "amdocs-cyprus", "fanzino",
+                    "albourne"}
         self.assertEqual(set(SITES), recorded)
 
     async def test_playrix(self):
@@ -214,6 +215,41 @@ class SitesOnRecordingsTest(unittest.IsolatedAsyncioTestCase):
         responses[entries[2]["url"]] = Resp(404, {"errors": []})
         vs = await SITES["nexters"].fetch(MapClient(responses))
         self.assertEqual([v.external_id for v in vs], ["37926"])
+
+    async def test_fanzino(self):
+        vs, client = await run_site("fanzino", "site_fanzino.json")
+        # the menu (several links) and the text-only record are not jobs
+        self.assertEqual([(v.external_id, v.title) for v in vs],
+                         [("golangdev", "Senior Golang Developer"), ("vfxart", "Frontend Developer")])
+        self.assertEqual(vs[0].url, "https://fanzino.com/golangdev")
+        self.assertEqual(vs[0].location, "Limassol, Cyprus")
+        self.assertTrue(vs[0].description.startswith("Key Responsibilities\n- Design, develop, and maintain"))
+        self.assertIn("\n\nRequirements\n", vs[0].description)
+        self.assertEqual(len(client.calls), 3)                                    # list + one page per job
+
+    async def test_fanzino_layout_change_is_an_error(self):
+        client = MapClient({"https://fanzino.com/careers": Resp(200, text="<html><body>new site</body></html>")})
+        with self.assertRaises(AdapterError):
+            await SITES["fanzino"].fetch(client)
+
+    async def test_albourne(self):
+        vs, _ = await run_site("albourne", "site_albourne.json")
+        self.assertEqual([v.external_id for v in vs], ["VN10599", "VN10603", "VN10611"])
+        dev, athens, us = vs
+        self.assertEqual((dev.title, dev.location, dev.department), ("Software Developer", "Nicosia, Cyprus", "IT"))
+        self.assertEqual(dev.url, "https://albournepartners.my.salesforce-sites.com/recruit/fRecruit__ApplyJob"
+                                  "?vacancyNo=VN10599")
+        self.assertEqual(dev.posted_at.isoformat(), "2026-10-08T00:00:00+00:00")
+        self.assertNotIn("Created:", dev.description)
+        self.assertEqual(athens.location, "Athens")                              # the logo instead of a flag
+        self.assertEqual(us.location, "United States")                           # a flag without an office name
+
+    async def test_albourne_empty_and_changed(self):
+        url = "https://www-eu.albourne.com/albourne/workwithus"
+        empty = MapClient({url: Resp(200, text='<div class="row pb-5 empty-job-listings"></div>')})
+        self.assertEqual(await SITES["albourne"].fetch(empty), [])
+        with self.assertRaises(AdapterError):
+            await SITES["albourne"].fetch(MapClient({url: Resp(200, text="<html>redesigned</html>")}))
 
     async def test_wisebits(self):
         vs, _ = await run_site("wisebits", "site_wisebits.json")

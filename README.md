@@ -258,10 +258,13 @@ in `services/scan_worker/scan_worker/adapters/sites/` (e.g. `bolt`). The site UR
 | Spotware (cTrader) | `spotware` | 1 + 1 per vacancy | HTML: `<article wire:key="vacancy-N">` cards on `/jobs`, description in `div.prose` |
 | FXBO | `fxbo` | 1 + 1 per vacancy | HTML: `a.vacancy-item` (locations in `data-division`), description in `div.text-content` |
 | G5 Games | `g5` | 1 + 1 per location | HTML: one page per location; a vacancy open in several locations is merged by id; short description (from the list) |
+| Fanzino | `fanzino` | 1 + 1 per vacancy | Tilda site: on `/careers` a record (`<div id="rec…">`) with one internal link, a title and a place is a vacancy (the slug is its id); description from the Tilda cards (t846) of the vacancy page |
+| Albourne Partners | `albourne` | 1 | HTML: `div.job-container-box` on `/albourne/workwithus` (title, office from the flag image, department tag, `vacancyNo` of the Salesforce application page = id); the description is the tooltip summary, the full text is only on Salesforce |
 | Amdocs | `amdocs-cyprus` | 1 per 10 vacancies + 1 per vacancy | Eightfold `/api/pcsx/search?location=Cyprus` and `/api/pcsx/position_details` (both paths allowed in robots.txt); Cyprus only, otherwise it is thousands of vacancies |
 
 Not connected: **Revolut** and **CFI** (both answer with a Cloudflare challenge), **Mitrade** (no job list of its own,
-only LinkedIn/Seek), **3CX** (vacancies on Odoo, `ops.3cx.com/jobs`, currently empty: no markup to check against).
+only LinkedIn/Seek), **3CX** (vacancies on Odoo, `ops.3cx.com/jobs`, currently empty: no markup to check against),
+**Equiti** (SAP SuccessFactors career portal: no adapter yet).
 
 Adding a site:
 1. Download the page (`curl -A ... <url>`) and find where the data lives. Helpers in `adapters/pages.py`:
