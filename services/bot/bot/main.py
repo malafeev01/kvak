@@ -20,23 +20,26 @@ from kvak_common.telegram import ChatUnavailable, TelegramClient, TelegramError
 
 from .commands import (COMMANDS, DESCRIPTIONS, FEEDBACK_MAX_LEN, SHORT_DESCRIPTIONS, FEEDBACK_PER_HOUR, SEARCH_LIMIT, command_args, feedback_list_header,
                        feedback_ref, format_admin_feedback, format_admin_stats, format_companies, format_results, is_feedback_prompt,
-                       like_pattern, parse_command, parse_query, rank_results, text)
+                       like_pattern, parse_command, parse_query, parse_start_source, rank_results, text)
 
 log = logging.getLogger("bot")
 
 
-async def subscribe(pool, chat: dict, lang: str = "ru") -> bool:
-    """Returns False if the chat was already subscribed. The digest goes out in `lang`."""
+async def subscribe(pool, chat: dict, lang: str = "ru", source: str | None = None) -> bool:
+    """Returns False if the chat was already subscribed. The digest goes out in `lang`. `source`: the ?start= tag;
+    the first one is kept."""
     title = chat.get("title") or chat.get("first_name")
     row = await pool.fetchrow(
-        """INSERT INTO subscribers (chat_id, chat_type, username, title, language) VALUES ($1, $2, $3, $4, $5)
+        """INSERT INTO subscribers (chat_id, chat_type, username, title, language, source)
+           VALUES ($1, $2, $3, $4, $5, $6)
            ON CONFLICT (chat_id) DO UPDATE SET
                chat_type = EXCLUDED.chat_type, username = EXCLUDED.username, title = EXCLUDED.title,
                language = EXCLUDED.language, active = true, unsubscribed_at = NULL,
+               source = coalesce(subscribers.source, EXCLUDED.source),
                subscribed_at = CASE WHEN subscribers.active THEN subscribers.subscribed_at ELSE now() END
            RETURNING (xmax = 0) AS inserted,
                      (SELECT active FROM subscribers s WHERE s.chat_id = $1) AS was_active""",
-        chat["id"], chat.get("type", "private"), chat.get("username"), title, lang)
+        chat["id"], chat.get("type", "private"), chat.get("username"), title, lang, source)
     return row["inserted"] or not row["was_active"]
 
 
@@ -183,7 +186,12 @@ async def admin_stats(pool) -> str:
            WHERE k.day > (now() AT TIME ZONE 'UTC')::date - 30
            GROUP BY c.name ORDER BY clicks DESC LIMIT 5""")
     feedback_open = await pool.fetchval("SELECT count(*) FROM feedback WHERE answered_at IS NULL")
-    return format_admin_stats(dict(subs), dict(clicks), [dict(t) for t in top], feedback_open)
+    sources = await pool.fetch(
+        """SELECT source, count(*) FILTER (WHERE active) AS active,
+                  count(*) FILTER (WHERE subscribed_at > now() - interval '30 days') AS new_30d
+           FROM subscribers GROUP BY source ORDER BY active DESC, new_30d DESC LIMIT 12""")
+    return format_admin_stats(dict(subs), dict(clicks), [dict(t) for t in top], feedback_open,
+                              [dict(r) for r in sources])
 
 
 async def delete_data(pool, tg: TelegramClient, chat: dict, user_id: int | None, admin_chat: int | None) -> bool:
@@ -275,9 +283,10 @@ async def handle_update(pool, tg: TelegramClient, bot_username: str, update: dic
 
     if cmd == "start":
         # in a group the digest language is set by whoever sends /start
-        new = await subscribe(pool, chat, lang)
+        source = parse_start_source(command_args(msg["text"]))
+        new = await subscribe(pool, chat, lang, source)
         if new:
-            log.info("subscribed chat %s (%s, %s)", chat["id"], chat.get("type"), lang)
+            log.info("subscribed chat %s (%s, %s, source %s)", chat["id"], chat.get("type"), lang, source)
         await tg.send_message(chat["id"], text(lang, "welcome" if new else "already"))
     elif cmd == "stop":
         gone = await unsubscribe(pool, chat["id"])

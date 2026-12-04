@@ -276,9 +276,18 @@ def feedback_list_header(count: int, shown: int) -> str:
     return f"📬 Без ответа: {count}{more}. Ответьте (reply) на любое, чтобы написать автору."
 
 
-def format_admin_stats(subs: Mapping, clicks: Mapping, top: Sequence[Mapping], feedback_open: int) -> str:
+def parse_start_source(payload: str) -> str | None:
+    """'/start threads' -> 'threads': the tag of t.me/<bot>?start=<tag>. Telegram allows A-Z a-z 0-9 _ - (up to 64);
+    anything else is ignored."""
+    tag = payload.strip().split(maxsplit=1)[0] if payload.strip() else ""
+    return tag.lower()[:64] if re.fullmatch(r"[A-Za-z0-9_-]{1,64}", tag) else None
+
+
+def format_admin_stats(subs: Mapping, clicks: Mapping, top: Sequence[Mapping], feedback_open: int,
+                       sources: Sequence[Mapping] = ()) -> str:
     """/stats for the admin chat (Russian). subs: active, people, groups, ru, en, new_7d, new_30d, left_7d, left_30d;
-    clicks: today, d7, d30 (UTC days); top: company, clicks (30 days)."""
+    clicks: today, d7, d30 (UTC days); top: company, clicks (30 days); sources: source (None = no tag), active,
+    new_30d (subscribed in 30 days, whether still subscribed or not)."""
     lines = [
         "📊 <b>Kvak</b>",
         "",
@@ -287,6 +296,11 @@ def format_admin_stats(subs: Mapping, clicks: Mapping, top: Sequence[Mapping], f
         f"ru {subs['ru']} · en {subs['en']}",
         f"за 7 дней: +{subs['new_7d']} / −{subs['left_7d']}",
         f"за 30 дней: +{subs['new_30d']} / −{subs['left_30d']}",
+    ]
+    if sources:
+        lines += ["", "📣 <b>Откуда пришли</b> (подписаны · пришли за 30 дней)"]
+        lines += [f"{html.escape(r['source'] or 'без метки')}: {r['active']} · +{r['new_30d']}" for r in sources]
+    lines += [
         "",
         "🖱 <b>Переходы на вакансии</b>",
         f"сегодня {clicks['today']} · 7 дней {clicks['d7']} · 30 дней {clicks['d30']}",

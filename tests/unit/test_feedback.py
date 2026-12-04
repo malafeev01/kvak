@@ -3,7 +3,7 @@ from datetime import datetime
 
 from bot.commands import (FEEDBACK_PROMPTS, TEXTS, feedback_list_header, feedback_ref, format_admin_feedback,
                           format_admin_stats,
-                          is_feedback_prompt, parse_command)
+                          is_feedback_prompt, parse_command, parse_start_source)
 
 ROW = {"id": 12, "chat_id": 5, "chat_type": "private", "user_id": 7, "username": "frog", "name": "Kermit <K>",
        "language": "en", "text": "Please add <Acme> https://acme.example/jobs", "created_at": datetime(2026, 12, 3, 15, 4)}
@@ -50,6 +50,17 @@ class FeedbackTest(unittest.TestCase):
                      "сегодня 4 · 7 дней 80 · 30 дней 310", "A&amp;B 40", "без ответа: 2 (/feedbacks)"):
             self.assertIn(part, msg)
         self.assertNotIn("топ", format_admin_stats(subs, dict(today=0, d7=0, d30=0), [], 0))
+        msg = format_admin_stats(subs, dict(today=0, d7=0, d30=0), [], 0,
+                                 [{"source": "threads", "active": 40, "new_30d": 12}, {"source": None, "active": 5, "new_30d": 0}])
+        self.assertIn("threads: 40 · +12", msg)
+        self.assertIn("без метки: 5 · +0", msg)
+
+    def test_start_source(self):
+        self.assertEqual(parse_start_source("Threads"), "threads")
+        self.assertEqual(parse_start_source("site-linkedin_2"), "site-linkedin_2")
+        self.assertEqual(parse_start_source("threads extra"), "threads")   # only the first word
+        for bad in ("", "  ", "привет", "x" * 65, "<script>"):
+            self.assertIsNone(parse_start_source(bad))
 
 
 if __name__ == "__main__":

@@ -54,6 +54,12 @@ chat re-sends the latest unanswered ones. At most 5 messages per chat per hour, 
 subscribed and unsubscribed in 7 and 30 days, clicks on vacancy links today / 7 / 30 days with the top companies,
 unanswered feedback.
 
+**Where subscribers come from.** Links of the form `https://t.me/kvakcyprusbot?start=<tag>` (A-Z a-z 0-9 _ -, up
+to 64) make Telegram send `/start <tag>`; the bot keeps the tag of a chat's first `/start` in `subscribers.source`
+and `/stats` shows the active subscribers and the arrivals of the last 30 days per tag. The site's buttons use
+`site`, or `site-<from>` when the page was opened as `kvak.me/?from=<from>`. Suggested tags: `threads`, `linkedin`,
+`facebook`, `chat-<name>` for a group chat, `site-threads` for a post that links the site.
+
 **Click counting.** Vacancy links in the digest, in search results and in the landing page's "latest" list are
 `https://kvak.me/j/<vacancy id>?u=<url>&s=<signature>` (`kvak_common/links.py`; HMAC with the SSM SecureString
 `/kvak/prod/LINK_SECRET`). CloudFront sends `/j/*` to the `kvak-redirect` Lambda (`infra/lambda/redirect.py`,

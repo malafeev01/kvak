@@ -91,6 +91,17 @@ resource "aws_cloudfront_distribution" "site" {
     response_headers_policy_id = data.aws_cloudfront_response_headers_policy.security.id
   }
 
+  # a missing page: S3 answers 403 (CloudFront may not list the bucket) or 404; show the frog page with a real 404
+  dynamic "custom_error_response" {
+    for_each = [403, 404]
+    content {
+      error_code            = custom_error_response.value
+      response_code         = 404
+      response_page_path    = "/404.html"
+      error_caching_min_ttl = 60
+    }
+  }
+
   restrictions {
     geo_restriction {
       restriction_type = "none"
@@ -228,7 +239,7 @@ resource "aws_iam_role_policy" "github_site_deploy" {
         Action = ["s3:PutObject", "s3:DeleteObject"]
         # explicit list: an IAM "*" also matches "/", so "*.*" would cover stats/stats.json too
         Resource = concat(
-          [for f in ["index.html", "styles.css", "app.js", "i18n.js", "config.js", "favicon.svg", "og.png", "privacy"] :
+          [for f in ["index.html", "styles.css", "app.js", "i18n.js", "config.js", "favicon.svg", "og.png", "privacy", "404.html"] :
           "${aws_s3_bucket.site.arn}/${f}"],
           ["${aws_s3_bucket.site.arn}/data/*"],
         )

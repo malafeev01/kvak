@@ -101,6 +101,19 @@ class MonitoringIntegrationTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual([r[0] for r in await self.pool.fetch("SELECT chat_id FROM subscribers")], [3])
         self.assertEqual(sorted(r[0] for r in await self.pool.fetch("SELECT text FROM feedback")), ["c", "d"])
 
+    async def test_bot_subscribe_source_and_admin_stats(self):
+        from bot.main import admin_stats, subscribe, unsubscribe
+        await self.pool.execute("TRUNCATE vacancy_clicks")
+        self.assertTrue(await subscribe(self.pool, {"id": 5, "type": "private"}, "en", "threads"))
+        await unsubscribe(self.pool, 5)
+        self.assertTrue(await subscribe(self.pool, {"id": 5, "type": "private"}, "en", "site"))   # the first tag stays
+        await subscribe(self.pool, {"id": 6, "type": "private"}, "ru", None)
+        self.assertEqual(await self.pool.fetchval("SELECT source FROM subscribers WHERE chat_id = 5"), "threads")
+        text = await admin_stats(self.pool)
+        self.assertIn("threads: 1 · +1", text)
+        self.assertIn("без метки: 1 · +1", text)
+        self.assertIn("Подписчики: 2", text)
+
 
 if __name__ == "__main__":
     unittest.main()
