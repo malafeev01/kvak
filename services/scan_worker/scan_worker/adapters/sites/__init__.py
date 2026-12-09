@@ -4,6 +4,7 @@ from .amdocs import AmdocsCyprusSite
 from .base import SiteScraper
 from .bolt import BoltSite
 from .fanzino import FanzinoSite
+from .funcorp import FunCorpSite
 from .fxbo import FxboSite
 from .g5 import G5Site
 from .mygames import MyGamesSite
@@ -15,4 +16,4 @@ from .wisebits import WisebitsSite
 
 SITES: dict[str, SiteScraper] = {s.key: s for s in (
     BoltSite(), PlayrixSite(), NextersSite(), WisebitsSite(), SpotwareSite(), FxboSite(), G5Site(),
-    AmdocsCyprusSite(), FanzinoSite(), AlbourneSite(), NekkiSite(), MyGamesSite())}
+    AmdocsCyprusSite(), FanzinoSite(), AlbourneSite(), NekkiSite(), MyGamesSite(), FunCorpSite())}

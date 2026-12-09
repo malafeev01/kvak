@@ -1,46 +1,21 @@
 from __future__ import annotations
 
-import json
 import re
-from typing import Any, Optional
+from typing import Optional
 
 from kvak_common.models import Vacancy
 from kvak_common.text import html_to_text
 
 from ..base import AdapterError
-from ..pages import get_html
+from ..pages import get_html, nuxt_records, nuxt_state
 from .base import SiteScraper
 
 BASE = "https://careers.my.games"
-_NUXT = re.compile(r'<script[^>]*\bid="__NUXT_DATA__"[^>]*>(.*?)</script>', re.S)
 # town_id -> place. The town names are loaded by the browser from a separate call; every job seen so far has
 # town 398, and the job texts say "Work remotely from all around the world". A new town id gets no location
 # (and "remote" only if the text says so), so it is visible in the data instead of being guessed.
 _TOWNS = {398: "Remote"}
 _REMOTE_TEXT = re.compile(r"\bwork remotely\b|\bremote\b", re.I)
-
-
-def nuxt_records(html: str, required: set[str]) -> list[dict]:
-    """Nuxt 3 serialises its state as one flat JSON array where objects hold indexes into that array.
-    Returns every object that has all `required` keys, with its scalar fields resolved."""
-    m = _NUXT.search(html)
-    if not m:
-        return []
-    try:
-        flat = json.loads(m.group(1))
-    except ValueError:
-        return []
-    if not isinstance(flat, list):
-        return []
-
-    def scalar(ref: Any) -> Any:
-        if isinstance(ref, int) and not isinstance(ref, bool) and 0 <= ref < len(flat):
-            value = flat[ref]
-            return value if not isinstance(value, (list, dict)) else None
-        return None
-
-    return [{k: scalar(ref) for k, ref in item.items()} for item in flat
-            if isinstance(item, dict) and required <= item.keys()]
 
 
 class MyGamesSite(SiteScraper):
@@ -55,7 +30,7 @@ class MyGamesSite(SiteScraper):
     url = f"{BASE}/all"
 
     def parse_list(self, html: str) -> list[dict]:
-        rows = nuxt_records(html, {"id", "job_title", "town_id"})
+        rows = nuxt_records(nuxt_state(html), {"id", "job_title", "town_id"})
         if not rows and "jobs-search-full-list" not in html:
             raise AdapterError("MY.GAMES: no job list on careers.my.games/all (layout changed?)")
         jobs: dict[int, dict] = {}
@@ -65,7 +40,7 @@ class MyGamesSite(SiteScraper):
         return list(jobs.values())
 
     def parse_job(self, html: str, job_id: int) -> Optional[dict]:
-        for row in nuxt_records(html, {"id", "job_title", "body"}):
+        for row in nuxt_records(nuxt_state(html), {"id", "job_title", "body"}):
             if row["id"] == job_id:
                 return row
         return None

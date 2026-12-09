@@ -55,6 +55,7 @@ async def get_html(client, url: str) -> str:
 _SCRIPT = r"<script\b[^>]*?{attr}[^>]*>(.*?)</script>"
 _JSON_LD = re.compile(_SCRIPT.format(attr=r"type=[\"']application/ld\+json[\"']"), re.S | re.I)
 _NEXT_DATA = re.compile(_SCRIPT.format(attr=r"id=[\"']__NEXT_DATA__[\"']"), re.S | re.I)
+_NUXT_DATA = re.compile(_SCRIPT.format(attr=r"id=[\"']__NUXT_DATA__[\"']"), re.S | re.I)
 _NEXT_FLIGHT = re.compile(r"self\.__next_f\.push\(\[1,(\"(?:[^\"\\]|\\.)*\")\]\)", re.S)
 
 
@@ -90,6 +91,34 @@ def next_data(html: str) -> dict:
         return json.loads(m.group(1))
     except ValueError as e:
         raise AdapterError("__NEXT_DATA__ is not valid JSON") from e
+
+
+def nuxt_state(html: str) -> list:
+    """Nuxt 3 state (__NUXT_DATA__): one flat JSON array in which objects and lists hold indexes into the
+    array. Empty when the page has none or it is broken: callers decide whether that is an error."""
+    m = _NUXT_DATA.search(html)
+    if not m:
+        return []
+    try:
+        flat = json.loads(m.group(1))
+    except ValueError:
+        return []
+    return flat if isinstance(flat, list) else []
+
+
+def nuxt_scalar(flat: list, ref: Any) -> Any:
+    """The scalar an index points to (None for objects, lists and bad indexes)."""
+    if isinstance(ref, int) and not isinstance(ref, bool) and 0 <= ref < len(flat):
+        value = flat[ref]
+        return value if not isinstance(value, (list, dict)) else None
+    return None
+
+
+def nuxt_records(flat: list, required: set[str]) -> list[dict]:
+    """Every object in a Nuxt state that has all `required` keys, with its scalar fields resolved;
+    the raw indexes stay under "_refs" (to follow lists of other objects) and the object's own index under "_at"."""
+    return [{**{k: nuxt_scalar(flat, ref) for k, ref in item.items()}, "_refs": item, "_at": at}
+            for at, item in enumerate(flat) if isinstance(item, dict) and required <= item.keys()]
 
 
 def next_flight_text(html: str) -> str:

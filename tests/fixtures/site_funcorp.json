@@ -1,0 +1,8 @@
+[
+ {
+  "url": "https://funcorp.dev/",
+  "status": 200,
+  "json": null,
+  "text": "<html><body><section id=\"vacancies\"></section><script type=\"application/json\" data-nuxt-data=\"nuxt-app\" data-ssr=\"true\" id=\"__NUXT_DATA__\">[[\"ShallowReactive\", 1], {\"data\": 2, \"state\": 3}, {}, {}, {\"description\": 5, \"icon\": 6, \"id\": 7, \"path\": 8, \"title\": 9, \"vacancies\": 10}, \"<h1>iFunny is FUNCORP's flagship product.</h1>\", \"https://funco-images.s3.eu-west-1.amazonaws.com/ifunny.svg\", \"62fcea169e78910012084839\", \"ifunny\", \"iFunny\", [], {\"description\": 12, \"id\": 13, \"path\": 14, \"title\": 15, \"vacancies\": 16}, \"<p>We plan to continue our growth.</p>\", \"641aeda7a7a3d40018619170\", \"new-products\", \"New Products\", [17, 23], {\"content\": 18, \"id\": 19, \"location\": 20, \"title\": 21, \"url\": 22}, \"<p>At FunCorp, we're building a music tech product for people who sing and play guitar.</p><p><strong>What you'll do:</strong></p><ul><li>Run research based on real guitar jam sessions</li></ul><p><strong>Format:</strong> full-time, fully remote.</p>\", \"6a9808fd350315003523ad99\", \"Remote\", \"Senior ML Engineer Guitarist (Audio / Music / Guitar)\", \"mlguitar\", {\"content\": 24, \"id\": 25, \"location\": 26, \"title\": 27, \"url\": 28}, \"<p>Backend for iFunny.</p><p>Hybrid, 3 days in the office.</p>\", \"6a9808fd350315003523ad00\", \"Limassol, Cyprus\", \"Senior Go Developer\", \"go-senior\", {\"grade\": 30, \"_id\": 19, \"title\": 21, \"url\": 22, \"location\": 20, \"content\": 18, \"published_at\": 31, \"id\": 19}, \"1\", \"2026-09-02T11:32:12.098Z\"]</script></body></html>"
+ }
+]

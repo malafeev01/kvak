@@ -181,7 +181,7 @@ async def run_site(key, fixture):
 class SitesOnRecordingsTest(unittest.IsolatedAsyncioTestCase):
     async def test_all_registered_sites_have_a_recording(self):
         recorded = {"bolt", "playrix", "nexters", "wisebits", "spotware", "fxbo", "g5", "amdocs-cyprus", "fanzino",
-                    "albourne", "nekki", "mygames"}
+                    "albourne", "nekki", "mygames", "funcorp"}
         self.assertEqual(set(SITES), recorded)
 
     async def test_playrix(self):
@@ -329,6 +329,18 @@ class SitesOnRecordingsTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(SITES["mygames"].parse_list(empty), [])
         with self.assertRaises(AdapterError):
             SITES["mygames"].parse_list("<html></html>")
+
+    async def test_funcorp(self):
+        vs, client = await run_site("funcorp", "site_funcorp.json")
+        self.assertEqual(client.calls, ["https://funcorp.dev/"])
+        guitar, go = vs                           # the CMS copy of the first vacancy is merged into it
+        self.assertEqual((guitar.external_id, guitar.url), ("mlguitar", "https://funcorp.dev/vacancies/mlguitar"))
+        self.assertEqual((guitar.location, guitar.work_mode, guitar.department), ("Remote", "remote", "New Products"))
+        self.assertEqual(guitar.posted_at.isoformat(), "2026-09-02T11:32:12.098000+00:00")
+        self.assertIn("- Run research based on real guitar jam sessions", guitar.description)
+        self.assertEqual((go.title, go.location, go.work_mode), ("Senior Go Developer", "Limassol, Cyprus", None))
+        with self.assertRaises(AdapterError):
+            SITES["funcorp"].parse("<html></html>")
 
     async def test_amdocs(self):
         vs, client = await run_site("amdocs-cyprus", "site_amdocs.json")

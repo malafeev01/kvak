@@ -94,6 +94,7 @@ COMPANIES = [
     ("Albourne Partners",          "custom", "global", "albourne",      "fintech",  "Nicosia",  "https://www-eu.albourne.com/albourne/workwithus"),
     ("Nekki",                      "custom", "global", "nekki",         "gamedev",  "Limassol", "https://nekki.com/#vacancies"),
     ("MY.GAMES",                   "custom", "global", "mygames",       "gamedev",  "Limassol", "https://careers.my.games/all"),
+    ("FunCorp (iFunny)",           "custom", "global", "funcorp",       "software", "Limassol", "https://funcorp.dev/#vacancies"),
     # not added: CFI (cfi.trade answers with a Cloudflare JS challenge), Mitrade (no own job list: LinkedIn/Seek only),
     # 3CX (Odoo job page at ops.3cx.com/jobs, empty at the moment: no markup to write a scraper against)
     # NCR Atleos and FIS (Workday: the jobs API answers with a Cloudflare JS challenge), HFM and B2Tech (Cloudflare
