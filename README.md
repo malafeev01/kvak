@@ -260,6 +260,8 @@ in `services/scan_worker/scan_worker/adapters/sites/` (e.g. `bolt`). The site UR
 | G5 Games | `g5` | 1 + 1 per location | HTML: one page per location; a vacancy open in several locations is merged by id; short description (from the list) |
 | Fanzino | `fanzino` | 1 + 1 per vacancy | Tilda site: on `/careers` a record (`<div id="rec…">`) with one internal link, a title and a place is a vacancy (the slug is its id); description from the Tilda cards (t846) of the vacancy page |
 | Albourne Partners | `albourne` | 1 | HTML: `div.job-container-box` on `/albourne/workwithus` (title, office from the flag image, department tag, `vacancyNo` of the Salesforce application page = id); the description is the tooltip summary, the full text is only on Salesforce |
+| Nekki | `nekki` | 1 + 1 per vacancy | WordPress: `li.vacations-tab__item` on the home page (title in `b.link__accent`, then the place; the `/vacancy/<slug>/` slug is the id; a job repeats in each department tab); description from `section.requirements` of the vacancy page |
+| MY.GAMES | `mygames` | 1 + 1 per vacancy | Nuxt: the `__NUXT_DATA__` state of `/all` lists `{id, job_title, town_id}`, the vacancy page `/<id>` has `header`, `body`, `requirements`, `conditions` (HTML). Town names are not in the page: town 398 is mapped to Remote, an unknown town gets no location |
 | Amdocs | `amdocs-cyprus` | 1 per 10 vacancies + 1 per vacancy | Eightfold `/api/pcsx/search?location=Cyprus` and `/api/pcsx/position_details` (both paths allowed in robots.txt); Cyprus only, otherwise it is thousands of vacancies |
 
 Not connected: **Revolut** and **CFI** (both answer with a Cloudflare challenge), **Mitrade** (no job list of its own,

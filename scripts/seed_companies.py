@@ -80,6 +80,7 @@ COMPANIES = [
     ("X-FLOW",                     "bamboohr",        "global", "xflow",                 "gamedev",      "Limassol", "https://xflow.bamboohr.com/careers"),
     ("PrimeXBT",                   "greenhouse",      "global", "primexbt",              "crypto",       None,       "https://job-boards.greenhouse.io/primexbt"),
     ("Freedom24 (Freedom Finance Europe)", "workable", "global", "freedomfinanceeu",      "fintech",      None,       "https://apply.workable.com/freedomfinanceeu/"),
+    ("AB Games",                   "workable",        "global", "ab-games",              "gamedev",      "Limassol", "https://apply.workable.com/ab-games/"),
     # own career pages (ats_type=custom, board_token = scraper key in scan_worker/adapters/sites):
     ("Playrix",                    "custom", "global", "playrix",       "gamedev",  "Limassol", "https://playrix.com/job/open"),
     ("Nexters (GDEV)",             "custom", "global", "nexters",       "gamedev",  "Limassol", "https://www.nexters.com/careers/"),
@@ -91,12 +92,15 @@ COMPANIES = [
     ("Bolt",                       "custom", "global", "bolt",          "mobility", None,       "https://bolt.eu/en/careers/positions/"),
     ("Fanzino",                    "custom", "global", "fanzino",       "gamedev",  "Limassol", "https://fanzino.com/careers"),
     ("Albourne Partners",          "custom", "global", "albourne",      "fintech",  "Nicosia",  "https://www-eu.albourne.com/albourne/workwithus"),
+    ("Nekki",                      "custom", "global", "nekki",         "gamedev",  "Limassol", "https://nekki.com/#vacancies"),
+    ("MY.GAMES",                   "custom", "global", "mygames",       "gamedev",  "Limassol", "https://careers.my.games/all"),
     # not added: CFI (cfi.trade answers with a Cloudflare JS challenge), Mitrade (no own job list: LinkedIn/Seek only),
     # 3CX (Odoo job page at ops.3cx.com/jobs, empty at the moment: no markup to write a scraper against)
     # NCR Atleos and FIS (Workday: the jobs API answers with a Cloudflare JS challenge), HFM and B2Tech (Cloudflare
     # challenge on the career site), NetU (403 for non-browser clients), Deloitte Cyprus (cydeloittecareers.com has an
     # expired TLS certificate), Revolut (Cloudflare challenge), Equiti (SAP SuccessFactors career portal: no
-    # adapter yet)
+    # adapter yet), EPAM (robots.txt disallows /api, the only source of the job list by country), Playkot
+    # (playkot.com/jobs shows no open jobs at the moment: no markup to write a scraper against)
 ]
 
 # Small public boards (not Cyprus) to try each adapter on real data:  python scripts/seed_companies.py --smoke

@@ -181,7 +181,7 @@ async def run_site(key, fixture):
 class SitesOnRecordingsTest(unittest.IsolatedAsyncioTestCase):
     async def test_all_registered_sites_have_a_recording(self):
         recorded = {"bolt", "playrix", "nexters", "wisebits", "spotware", "fxbo", "g5", "amdocs-cyprus", "fanzino",
-                    "albourne"}
+                    "albourne", "nekki", "mygames"}
         self.assertEqual(set(SITES), recorded)
 
     async def test_playrix(self):
@@ -298,6 +298,37 @@ class SitesOnRecordingsTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(SITES["g5"].parse_city(empty), [])
         with self.assertRaises(AdapterError):
             SITES["g5"].parse_city("<html></html>")
+
+    async def test_nekki(self):
+        vs, client = await run_site("nekki", "site_nekki.json")
+        self.assertEqual(client.calls[0], "https://nekki.com/")
+        self.assertEqual([v.external_id for v in vs], ["product-analyst", "head-of-animation", "qa-engineer-ue"])
+        analyst, _, qa = vs                       # the duplicate from another department tab is merged
+        self.assertEqual((analyst.title, analyst.location, analyst.work_mode), ("Product Analyst", "Remote", "remote"))
+        self.assertEqual(analyst.url, "https://nekki.com/vacancy/product-analyst/")
+        self.assertIn("Responsibilities:", analyst.description)
+        self.assertNotIn("Jobs requirements", analyst.description)   # the visually hidden heading is dropped
+        self.assertEqual(qa.title, "QA Engineer (Console/PC, UE5) (8 months contract)")
+        self.assertEqual((qa.location, qa.work_mode), ("Yerevan (on-site / hybrid)", "hybrid"))
+        with self.assertRaises(AdapterError):
+            SITES["nekki"].parse_list("<html></html>")
+
+    async def test_mygames(self):
+        vs, client = await run_site("mygames", "site_mygames.json")
+        self.assertEqual(client.calls[0], "https://careers.my.games/all")
+        by_id = {v.external_id: v for v in vs}
+        self.assertEqual(list(by_id), ["26108", "26123", "26200"])
+        analyst = by_id["26123"]
+        self.assertEqual((analyst.title, analyst.location, analyst.work_mode), ("Product Analyst", "Remote", "remote"))
+        self.assertEqual(analyst.url, "https://careers.my.games/26123")
+        self.assertTrue(analyst.description.startswith("MY.GAMES is a leading European developer"))
+        office = by_id["26200"]                   # an unknown town: no guessed location, not remote
+        self.assertEqual((office.location, office.work_mode), (None, None))
+        self.assertIn("Run the office", office.description)
+        empty = '<div class="jobs-search-full-list"></div>'
+        self.assertEqual(SITES["mygames"].parse_list(empty), [])
+        with self.assertRaises(AdapterError):
+            SITES["mygames"].parse_list("<html></html>")
 
     async def test_amdocs(self):
         vs, client = await run_site("amdocs-cyprus", "site_amdocs.json")
