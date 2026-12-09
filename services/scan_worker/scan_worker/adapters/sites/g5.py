@@ -27,8 +27,9 @@ class G5Site(SiteScraper):
 
     The home page links the locations (<li class="city">: remote, cyprus, georgia, ...); each location
     page lists <li class="position_item"> with link /{location}/{category}/{id}, title, geotag and a
-    short summary. The same job appears on every location it is open in, so jobs are merged by id
-    and their locations joined. The summary (requirements digest) is used as description: the full
+    short summary; a location with nothing open (e.g. /freelancers) shows <section class="no_vacancies">.
+    The same job appears on every location it is open in, so jobs are merged by id and their
+    locations joined. The summary (requirements digest) is used as description: the full
     text is on each job page, which would add one request per job.
     """
 
@@ -43,6 +44,8 @@ class G5Site(SiteScraper):
 
     def parse_city(self, html: str) -> list[dict]:
         if "vacancies_list" not in html:
+            if 'class="no_vacancies"' in html:   # a location with nothing open (e.g. /freelancers)
+                return []
             raise AdapterError("G5: location page has no vacancies list (layout changed?)")
         labels = dict(_CATEGORY.findall(html))
         rows = []

@@ -294,6 +294,10 @@ class SitesOnRecordingsTest(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(by_id["547"].description.startswith("At least 2+ years"))
         with self.assertRaises(AdapterError):
             SITES["g5"].parse_cities("<html></html>")
+        empty = '<main class="main"><section class="no_vacancies"><p>There are no open positions</p></section></main>'
+        self.assertEqual(SITES["g5"].parse_city(empty), [])
+        with self.assertRaises(AdapterError):
+            SITES["g5"].parse_city("<html></html>")
 
     async def test_amdocs(self):
         vs, client = await run_site("amdocs-cyprus", "site_amdocs.json")
