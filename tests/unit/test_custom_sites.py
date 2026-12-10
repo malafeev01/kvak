@@ -181,7 +181,7 @@ async def run_site(key, fixture):
 class SitesOnRecordingsTest(unittest.IsolatedAsyncioTestCase):
     async def test_all_registered_sites_have_a_recording(self):
         recorded = {"bolt", "playrix", "nexters", "wisebits", "spotware", "fxbo", "g5", "amdocs-cyprus", "fanzino",
-                    "albourne", "nekki", "mygames", "funcorp"}
+                    "albourne", "nekki", "mygames", "funcorp", "axlebolt"}
         self.assertEqual(set(SITES), recorded)
 
     async def test_playrix(self):
@@ -341,6 +341,19 @@ class SitesOnRecordingsTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((go.title, go.location, go.work_mode), ("Senior Go Developer", "Limassol, Cyprus", None))
         with self.assertRaises(AdapterError):
             SITES["funcorp"].parse("<html></html>")
+
+    async def test_axlebolt(self):
+        vs, client = await run_site("axlebolt", "site_axlebolt.json")
+        self.assertEqual(client.calls[0], "https://axlebolt.com/vacancies/")
+        art, producer, data = vs
+        self.assertEqual((art.external_id, art.title), ("art/art-direktor", "Art Director"))
+        self.assertEqual((art.location, art.work_mode, art.department), (None, "onsite", "Арт-направление"))
+        self.assertEqual(producer.url, "https://axlebolt.com/vacancies/game-design/987FDD5C-9690-3BAE-122F-CDF46A8015C4/")
+        self.assertEqual((producer.location, producer.work_mode), ("Remote", "remote"))
+        self.assertIn("Apache Airflow", data.description)
+        self.assertIn("Задачи, которые ждут вас:", art.description)
+        with self.assertRaises(AdapterError):
+            SITES["axlebolt"].parse_list("<html></html>")
 
     async def test_amdocs(self):
         vs, client = await run_site("amdocs-cyprus", "site_amdocs.json")
