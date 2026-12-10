@@ -24,6 +24,7 @@ COMPANIES = [
     ("Volka Games",                "teamtailor",      "global", "volka",                 "gamedev",      "Limassol", "https://volka.teamtailor.com/jobs"),
     ("Canonical",                  "greenhouse",      "global", "canonical",             "software",     "Nicosia",  "https://boards.greenhouse.io/canonical"),
     ("Kraken",                     "ashby",           "global", "kraken.com",            "crypto",       "Cyprus",   "https://jobs.ashbyhq.com/kraken.com"),
+    ("Payward (Kraken group)",     "ashby",           "global", "Payward",               "crypto",       None,       "https://jobs.ashbyhq.com/Payward"),
     ("Fayara",                     "ashby",           "global", "fayaracareers",         "outsource",    "Limassol", "https://jobs.ashbyhq.com/fayaracareers"),
     ("Etoro",                      "greenhouse",      "global", "etoroltd",              "fintech",      None,       "https://www.etoro.com/about/careers/"),
     ("BrainRocket",                "greenhouse",      "global", "brainrocketltd",        "igaming",      None,       "https://job-boards.eu.greenhouse.io/brainrocketltd"),

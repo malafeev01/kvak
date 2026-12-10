@@ -11,7 +11,9 @@ _MODES = {"remote": "remote", "hybrid": "hybrid", "onsite": "onsite", "on-site":
 
 
 class AshbyAdapter(BaseAdapter):
-    """https://api.ashbyhq.com/posting-api/job-board/{token}"""
+    """https://api.ashbyhq.com/posting-api/job-board/{token}
+
+    location = the primary location plus secondaryLocations, ';'-separated."""
 
     ats_type = "ashby"
 
@@ -28,7 +30,10 @@ class AshbyAdapter(BaseAdapter):
             url = j.get("jobUrl") or j.get("applyUrl")
             if not title or not j.get("id") or not url:
                 continue
-            location = (j.get("location") or "").strip() or None
+            # the primary location and the extra ones (Kraken lists Cyprus only among the secondary locations)
+            places = [j.get("location")] + [s.get("location") for s in j.get("secondaryLocations") or []
+                                            if isinstance(s, dict)]
+            location = "; ".join(dict.fromkeys(p.strip() for p in places if isinstance(p, str) and p.strip())) or None
             mode = _MODES.get((j.get("workplaceType") or "").lower())
             if mode is None:
                 mode = "remote" if j.get("isRemote") else guess_work_mode(location, title)

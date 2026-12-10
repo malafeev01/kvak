@@ -192,7 +192,7 @@ SecureString ...`), set the repository variables `AWS_REGION`, `AWS_DEPLOY_ROLE_
 |---|---|---|---|
 | greenhouse | board token | 1 | `ats_region=eu` tries `boards-api.eu.greenhouse.io` first, but that host currently has no DNS record, so the scan fails on a network error instead of falling back; EU boards are also served by the global host, so use `global` |
 | lever | slug | 1 | `ats_region=eu` for `jobs.eu.lever.co` |
-| ashby | board name | 1 | |
+| ashby | board name | 1 | the location is the primary one plus `secondaryLocations` (Kraken and Payward list Cyprus only there); the digest shortens a long list to the first places, Cyprus first |
 | workable | subdomain `apply.workable.com/<token>` | 1 | duplicates across locations are merged; Cloudflare may answer 429 (retried later) |
 | recruitee | subdomain or career page domain | 1 | **from 2027-02-10 requires `X-Careers-Sites-Token`** (otherwise 401, the adapter fails with a clear message); fallback: the XML feed |
 | teamtailor | subdomain or custom domain (`career.example.com`) | 1 per page | JSON Feed `/jobs.json`, paginated via `next_url`; remote/hybrid only in `/jobs.rss` |

@@ -115,6 +115,15 @@ class AshbyTest(unittest.TestCase):
         self.assertIn("- Python", b.description)            # html fallback
         self.assertEqual(a.posted_at.year, 2026)
 
+    def test_secondary_locations_are_kept(self):
+        # Kraken / Payward list Cyprus only among the secondary locations of a remote job
+        payload = {"jobs": [{"id": "1", "title": "Rust Engineer", "jobUrl": "https://jobs.ashbyhq.com/Payward/1",
+                             "location": "United Kingdom", "workplaceType": "Remote",
+                             "secondaryLocations": [{"location": "Ireland"}, {"location": "Cyprus"},
+                                                    {"location": "United Kingdom"}, {"bad": 1}]}]}
+        v, = self.adapter.parse(payload)
+        self.assertEqual(v.location, "United Kingdom; Ireland; Cyprus")
+
     def test_url(self):
         self.assertEqual(self.adapter.candidate_urls(company("ashby", token="kraken.com")),
                          ["https://api.ashbyhq.com/posting-api/job-board/kraken.com"])
