@@ -7,8 +7,8 @@ sends a digest of new vacancies to everyone subscribed to the Telegram bot. The 
 company) and croaks when something new shows up.
 
 This is the **stage 2** skeleton: separate services + RabbitMQ + scan run tracking.
-Parsers (11 ATS): Greenhouse, Lever, Ashby, Workable, Recruitee, Teamtailor, BambooHR, SmartRecruiters, Comeet, Pinpoint,
-Rippling,
+Parsers (12 ATS): Greenhouse, Lever, Ashby, Workable, Recruitee, Teamtailor, BambooHR, SmartRecruiters, Comeet, Pinpoint,
+Rippling, HiBob,
 plus scrapers for companies' own career pages (`ats_type=custom`, see below).
 
 ## Architecture
@@ -201,6 +201,7 @@ SecureString ...`), set the repository variables `AWS_REGION`, `AWS_DEPLOY_ROLE_
 | comeet | `<uid>_<token>`, e.g. `A1.00F_1AF6BCA1AF27A1A35E86B6BC50D0` | 1 | Careers API with `details=true` (descriptions in the same answer). The uid and token are public: the company's career page sends them to the browser (look for `comeet_uid`/`comeet_token`, `COMEET.init({"company-uid": ...})` or a `careers-api` URL in the HTML and scripts). A wrong pair answers 400, which is a permanent error; internal postings (`is_internal`) are skipped |
 | pinpoint | subdomain `<token>.pinpointhq.com` or custom domain | 1 | public `/postings.json` with every open posting and its full text (robots.txt allows it); no publication date, so `posted_at` stays empty |
 | rippling | slug in `ats.rippling.com/<token>/jobs` | 1 per 100 vacancies + **1 per vacancy** | `/api/v2/board/<token>/jobs` has no descriptions and repeats a job once per location (merged by id); the description and date come from the job page's `__NEXT_DATA__` |
+| hibob | subdomain in `<token>.careers.hibob.com` | 1 | `GET /api/job-ad` on the careers host with the header `companyIdentifier: <token>` (what the careers app sends): full texts, department, workspace type, `postingLocations` (the top-level site/country when empty); the job page is `/jobs/<id>` |
 
 Common safeguards: tokens are validated with regexes (no `/`, `@`, `:` can be injected into a host name), `next_url`
 is only followed to the same host over https, the number of pages is capped, vacancy details are fetched with capped
@@ -232,7 +233,7 @@ To try the adapters on real data: `make seed-smoke` adds small public Workable, 
   (documentation and third-party write-ups), not recorded from live services. Record real ones with
   `scripts/record_fixture.py` and compare the fields, especially for BambooHR (the `/careers/{id}/detail` answer format
   was reconstructed from third-party descriptions) and Teamtailor. The fixtures for custom sites (`site_*.json`,
-  `bolt_positions.html`) Comeet (`comeet_positions.json`) and Pinpoint (`pinpoint_postings.json`) and Rippling (`rippling_nexcess.json`) are trimmed real traffic.
+  `bolt_positions.html`) Comeet (`comeet_positions.json`) and Pinpoint (`pinpoint_postings.json`) and Rippling (`rippling_nexcess.json`) and HiBob (`hibob_altery.json`) are trimmed real traffic.
 - `scripts/seed_companies.py` mirrors the companies table of the running instance, so every token in it has been
   confirmed by a successful scan.
 - Reliability: ack after commit; redelivering a message is safe (an item is only taken while `pending`);

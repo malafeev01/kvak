@@ -4,6 +4,7 @@ from .base import BaseAdapter, PermanentAdapterError
 from .comeet import ComeetAdapter
 from .custom import CustomSiteAdapter
 from .greenhouse import GreenhouseAdapter
+from .hibob import HiBobAdapter
 from .lever import LeverAdapter
 from .pinpoint import PinpointAdapter
 from .recruitee import RecruiteeAdapter
@@ -15,7 +16,7 @@ from .workable import WorkableAdapter
 ADAPTERS: dict[str, BaseAdapter] = {a.ats_type: a for a in (
     GreenhouseAdapter(), LeverAdapter(), AshbyAdapter(), WorkableAdapter(), RecruiteeAdapter(),
     TeamtailorAdapter(), BambooHRAdapter(), SmartRecruitersAdapter(), ComeetAdapter(), PinpointAdapter(), RipplingAdapter(),
-    CustomSiteAdapter())}
+    HiBobAdapter(), CustomSiteAdapter())}
 
 
 def get_adapter(ats_type: str) -> BaseAdapter:

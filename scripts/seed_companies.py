@@ -83,6 +83,7 @@ COMPANIES = [
     ("AB Games",                   "workable",        "global", "ab-games",              "gamedev",      "Limassol", "https://apply.workable.com/ab-games/"),
     ("StellarTech",                "bamboohr",        "global", "stellartech",           "software",     "Limassol", "https://stellartech.bamboohr.com/careers"),
     ("Formula",                    "ashby",           "global", "formula",               "healthtech",   None,       "https://jobs.ashbyhq.com/formula"),
+    ("Altery",                     "hibob",           "global", "altery",                "fintech",      "Limassol", "https://altery.careers.hibob.com/"),
     # own career pages (ats_type=custom, board_token = scraper key in scan_worker/adapters/sites):
     ("Playrix",                    "custom", "global", "playrix",       "gamedev",  "Limassol", "https://playrix.com/job/open"),
     ("Nexters (GDEV)",             "custom", "global", "nexters",       "gamedev",  "Limassol", "https://www.nexters.com/careers/"),

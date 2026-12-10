@@ -1,0 +1,193 @@
+[
+ {
+  "url": "https://altery.careers.hibob.com/api/job-ad",
+  "status": 200,
+  "json": {
+   "filterGroups": {
+    "sites": [
+     {
+      "serverId": "2600696",
+      "value": "Netherlands"
+     },
+     {
+      "serverId": "2599996",
+      "value": "Limassol"
+     },
+     {
+      "serverId": "2600000",
+      "value": "Worldwide"
+     }
+    ]
+   },
+   "jobAdDetails": [
+    {
+     "id": "bd5708d4-928f-4b88-87b0-414ade5aa2d2",
+     "title": "Senior Compliance Manager (NL)",
+     "departmentId": "268080499",
+     "department": "Compliance",
+     "employmentTypeId": "Permanent",
+     "employmentType": "Employee",
+     "siteId": 2600696,
+     "site": "Netherlands",
+     "country": "Netherlands",
+     "language": "en",
+     "description": "<strong>About Altery </strong><br /><br />At Altery, we&#39;re building products that make finance feel seamless in a fragmented world. We build the technology that helps businesses and people move money across borders, currencies and digital assets, without the friction.<br />Behind every simple payment is a complex system, and a team that makes it work. We look for people who enjoy solving diffi",
+     "requirements": "<ul><li>At least 3–5 years of relevant experience in second-line regulatory Compliance, financial crime or risk oversight within a regulated financial institution, fintech, payments or crypto-asset business.</li><li>Practical experience with Compliance monitoring, control testing, findings, remediation tracking and independent challenge of business and operational teams.</li><li>Strong knowledge o",
+     "responsibilities": "Compliance Monitoring and Regulatory Advice<br /><ul><li>Support the annual risk-based Compliance plan and perform second-line monitoring, testing and assurance across regulated activities, controls and operating processes.</li><li>Maintain Compliance policies, procedures and registers, identify control gaps, track remediation and assess regulatory developments from the AFM, DNB, ESMA and EBA.</li",
+     "benefits": "<ul><li>Help build and embed a MiCAR Compliance framework at a critical stage of our development.</li><li>Work directly with senior management and experienced Compliance, AML, risk, legal, technology and operations professionals.</li><li>Join an international fintech environment focused on responsible growth, regulatory quality and client protection.</li><li>Benefit from competitive compensation a",
+     "sectionLabels": {
+      "benefits": "How we value you",
+      "requirements": "What you'll bring to us",
+      "responsibilities": "What you'll be doing at Altery"
+     },
+     "publishedAt": "2026-11-13T10:16:34.419343Z",
+     "workspaceTypeId": "hybrid",
+     "workspaceType": "Hybrid",
+     "payTransparencyMinSalary": null,
+     "payTransparencyMaxSalary": null,
+     "payTransparencySalaryCurrency": null,
+     "payTransparencySalaryPayPeriod": null,
+     "payTransparencySalaryAdditionalInfo": null,
+     "hideLocationInformation": null,
+     "postingLocations": [
+      {
+       "sourceType": "site",
+       "locationId": 2600696,
+       "name": "Netherlands",
+       "country": "Netherlands",
+       "region": "Amsterdam",
+       "city": "Amsterdam",
+       "displayFormat": "name",
+       "displayValue": "Netherlands",
+       "showCity": true,
+       "showRegion": true
+      }
+     ]
+    },
+    {
+     "id": "22f1abdd-8a56-4d42-883e-51f53328dc39",
+     "title": "Office Manager",
+     "departmentId": "268080496",
+     "department": "Corporate Administration & Executive Operations",
+     "employmentTypeId": "Permanent",
+     "employmentType": "Employee",
+     "siteId": 2599996,
+     "site": "Limassol",
+     "country": "Cyprus",
+     "language": "en",
+     "description": "At Altery, we&#39;re building products that make finance feel seamless in a fragmented world. We build the technology that helps businesses and people move money across borders, currencies and digital assets, without the friction.<br />Behind every simple payment is a complex system, and a team that makes it work. We look for people who enjoy solving difficult problems, challenge each other with r",
+     "requirements": "<strong>Must-haves</strong><br /><ul><li>Proven experience in office management, workplace operations or facilities leadership across multiple locations.</li><li>Strong leadership and people management skills, including the ability to motivate distributed teams.</li><li>Excellent organisational and multitasking abilities.</li><li>A strong understanding of workplace health and safety, compliance an",
+     "responsibilities": "<ul><li>Keep the Cyprus (Limassol) office safe, organised and running efficiently, coordinating facilities, supplies, equipment and services that support business continuity.</li><li>Coordinate international business travel for employees, including conference attendance, individual and group arrangements, and business visa support.</li><li>Manage relationships with office vendors and service provi",
+     "benefits": "<strong>Here&#39;s what you can expect when you join Altery:</strong><br /><ul><li>Competitive compensation that rewards your contribution.</li><li>Flexible working. Wherever you are, you work your local hours with flexibility, and we all come together during core hours, 9am-2pm UK time. Near a hub? We&#39;d love to see you from time to time, but we care more about outcomes than office hours.</li>",
+     "sectionLabels": {
+      "benefits": "How we value you",
+      "description": "About us",
+      "requirements": "What you'll bring to us",
+      "responsibilities": "What you'll be doing at Altery"
+     },
+     "publishedAt": "2026-11-20T13:59:23.973531Z",
+     "workspaceTypeId": "on_site",
+     "workspaceType": "On site",
+     "payTransparencyMinSalary": null,
+     "payTransparencyMaxSalary": null,
+     "payTransparencySalaryCurrency": null,
+     "payTransparencySalaryPayPeriod": null,
+     "payTransparencySalaryAdditionalInfo": null,
+     "hideLocationInformation": null,
+     "postingLocations": [
+      {
+       "sourceType": "site",
+       "locationId": 2599996,
+       "name": "Limassol",
+       "country": "Cyprus",
+       "region": null,
+       "city": "Limassol",
+       "displayFormat": "name",
+       "displayValue": "Limassol",
+       "showCity": true,
+       "showRegion": true
+      }
+     ]
+    },
+    {
+     "id": "8347ac80-dc8a-4a75-901c-86b742efa317",
+     "title": "KYB Analyst",
+     "departmentId": "268080504",
+     "department": "Financial Crime Unit",
+     "employmentTypeId": "Permanent",
+     "employmentType": "Employee",
+     "siteId": 2599996,
+     "site": "Limassol",
+     "country": "Cyprus",
+     "language": "en",
+     "description": "At Altery, we&#39;re building products that make finance feel seamless in a fragmented world. We build the technology that helps businesses and people move money across borders, currencies and digital assets, without the friction.<br /><br />Behind every simple payment is a complex system, and a team that makes it work. We look for people who enjoy solving difficult problems, challenge each other ",
+     "requirements": "<ul><li>Own end-to-end KYB and corporate due diligence for international business customers.</li><li>Analyse corporate and ownership structures, UBOs, business models and expected activity.</li><li>Handle complex and higher-risk cases across multiple industries and jurisdictions.</li><li>Conduct CDD/EDD, including sanctions, PEP and adverse-media screening and, where relevant, Source of Funds / So",
+     "responsibilities": "<strong>Must-haves</strong><br /><ul><li>3&#43; years of hands-on experience in KYC/KYB, customer onboarding, CDD or financial crime operations, including practical experience reviewing business customers.</li><li>Good understanding of AML/KYC principles, corporate due diligence and risk-based customer assessment.</li><li>Practical experience reviewing corporate documents, identifying UBOs and ana",
+     "benefits": "<strong>Here&#39;s what you can expect when you join Altery:</strong><ul><li>Competitive compensation that rewards your contribution.</li><li>Flexible working. Wherever you are, you work your local hours with flexibility, and we all come together during core hours, 9am-2pm UK time. Near a hub? We&#39;d love to see you from time to time, but we care more about outcomes than office hours.</li><li>We",
+     "sectionLabels": {
+      "benefits": "How we value you",
+      "description": "About the Role",
+      "requirements": "What you'll be doing at Altery",
+      "responsibilities": "What you'll bring to us"
+     },
+     "publishedAt": "2026-11-23T16:51:06.925724Z",
+     "workspaceTypeId": "remote",
+     "workspaceType": "Remote",
+     "payTransparencyMinSalary": null,
+     "payTransparencyMaxSalary": null,
+     "payTransparencySalaryCurrency": null,
+     "payTransparencySalaryPayPeriod": null,
+     "payTransparencySalaryAdditionalInfo": null,
+     "hideLocationInformation": null,
+     "postingLocations": [
+      {
+       "sourceType": "site",
+       "locationId": 2600000,
+       "name": "Worldwide",
+       "country": "United Kingdom",
+       "region": null,
+       "city": "London",
+       "displayFormat": "name",
+       "displayValue": "Worldwide",
+       "showCity": true,
+       "showRegion": true
+      }
+     ]
+    },
+    {
+     "id": "aee53157-c6f7-476a-8ae5-18d9e50bd60c",
+     "title": "Agentic Product Engineer",
+     "departmentId": "268080508",
+     "department": "IT",
+     "employmentTypeId": "Permanent",
+     "employmentType": "Employee",
+     "siteId": 2599996,
+     "site": "Limassol",
+     "country": "Cyprus",
+     "language": "en",
+     "description": "At Altery, we&#39;re building products that make finance feel seamless in a fragmented world. We build the technology that helps businesses and people move money across borders, currencies and digital assets, without the friction.<br /><br />Behind every simple payment is a complex system, and a team that makes it work. We look for people who enjoy solving difficult problems, challenge each other ",
+     "requirements": "<ul><li>6&#43; years of full-time commercial experience in backend software engineering, with strong software engineering fundamentals.</li><li>Strong backend development experience in a modern programming language; Python experience is preferred.</li><li>Experience in fintech, payments, banking, regulated trading/crypto, or another highly regulated financial services environment.</li><li>Hands-on",
+     "responsibilities": "<ul><li>Build and improve KYC and corporate onboarding flows, including services already running in production.</li><li>Gradually migrate FinCrime functionality from our legacy .NET environment to AWS-based services, redesigning components for the new architecture rather than simply rewriting them.</li><li>Build and maintain integrations with internal systems and external KYC/FinCrime providers, i",
+     "benefits": "<ul><li>Competitive compensation that rewards your contribution.</li><li>Flexible working. Wherever you are, you work your local hours with flexibility, and we all come together during core hours, 9am-2pm UK time. Near a hub? We&#39;d love to see you from time to time, but we care more about outcomes than office hours.</li><li>Wellbeing support, including additional sick leave when you need it.</l",
+     "sectionLabels": {
+      "benefits": "How we value you",
+      "description": "About us",
+      "requirements": "What you'll bring to us",
+      "responsibilities": "What you'll be doing at Altery"
+     },
+     "publishedAt": "2026-09-11T07:55:51.995578Z",
+     "workspaceTypeId": "remote",
+     "workspaceType": "Remote",
+     "payTransparencyMinSalary": null,
+     "payTransparencyMaxSalary": null,
+     "payTransparencySalaryCurrency": null,
+     "payTransparencySalaryPayPeriod": null,
+     "payTransparencySalaryAdditionalInfo": null,
+     "hideLocationInformation": null,
+     "postingLocations": []
+    }
+   ],
+   "jobOpeningMetadata": []
+  }
+ }
+]

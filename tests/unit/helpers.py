@@ -32,8 +32,10 @@ class MapClient:
         self.calls = []
         self.posted = []
 
-    async def get(self, url):
+    async def get(self, url, headers=None):
         self.calls.append(url)
+        if headers:
+            self.headers = getattr(self, "headers", []) + [(url, headers)]
         if url not in self.responses:
             raise AssertionError(f"unexpected request: {url}")
         r = self.responses[url]
