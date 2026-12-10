@@ -12,8 +12,8 @@ from ..pages import elements, get_html, inner_html
 from .base import SiteScraper
 
 BASE = "https://axlebolt.com"
-_LINK = re.compile(r'<a href="/vacancies/([a-z0-9-]{1,80}/[A-Za-z0-9-]{1,80})/"[^>]*class="vacancy__content__el__tittle"'
-                   r'[^>]*>(.*?)</a>', re.S)
+_LINK = re.compile(r'<a href="/vacancies/([a-z0-9-]{1,80}/[A-Za-z0-9-]{1,80})/"'
+                   r'[^>]*class="vacancy__content__el__tittle"[^>]*>(.*?)</a>', re.S)
 _SUBTITLE = re.compile(r'<span class="vacancy__content__el__subtittle">(.*?)</span>', re.S)
 _MODES = {"удаленно": "remote", "удалённо": "remote", "в офисе": "onsite", "гибрид": "hybrid", "гибридно": "hybrid"}
 
