@@ -81,6 +81,7 @@ COMPANIES = [
     ("PrimeXBT",                   "greenhouse",      "global", "primexbt",              "crypto",       None,       "https://job-boards.greenhouse.io/primexbt"),
     ("Freedom24 (Freedom Finance Europe)", "workable", "global", "freedomfinanceeu",      "fintech",      None,       "https://apply.workable.com/freedomfinanceeu/"),
     ("AB Games",                   "workable",        "global", "ab-games",              "gamedev",      "Limassol", "https://apply.workable.com/ab-games/"),
+    ("StellarTech",                "bamboohr",        "global", "stellartech",           "software",     "Limassol", "https://stellartech.bamboohr.com/careers"),
     # own career pages (ats_type=custom, board_token = scraper key in scan_worker/adapters/sites):
     ("Playrix",                    "custom", "global", "playrix",       "gamedev",  "Limassol", "https://playrix.com/job/open"),
     ("Nexters (GDEV)",             "custom", "global", "nexters",       "gamedev",  "Limassol", "https://www.nexters.com/careers/"),
