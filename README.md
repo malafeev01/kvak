@@ -266,12 +266,13 @@ in `services/scan_worker/scan_worker/adapters/sites/` (e.g. `bolt`). The site UR
 | MY.GAMES | `mygames` | 1 + 1 per vacancy | Nuxt: the `__NUXT_DATA__` state of `/all` lists `{id, job_title, town_id}`, the vacancy page `/<id>` has `header`, `body`, `requirements`, `conditions` (HTML). Town names are not in the page: town 398 is mapped to Remote, an unknown town gets no location |
 | FunCorp | `funcorp` | 1 | Nuxt: the home page's `__NUXT_DATA__` holds the teams (`{title, path, vacancies}`) and each vacancy with its full text (`{title, url, location, content}`, `published_at` in the CMS copy); the `url` slug is the id, the team is the department |
 | Axlebolt | `axlebolt` | 1 + 1 per vacancy | HostCMS: `div.vacancy__content__el` on `/vacancies/` (the Russian page: the English one misses jobs), link `/vacancies/<category>/<slug>/` = id, "<department> / Удаленно\|В офисе"; an on-site job names no office (Limassol or Almaty), so it gets no location; description from `div.vacancy__content__description` |
-| Eurobank Cyprus | `eurobank-cyprus` | 2 + 1 per vacancy | Sitecore + Vue: the page `/en/group/open-vacancies` is requested first only for its session cookie (without it the API answers 500), then **POST** `/api/Vacancies/VacanciesListFetchData` `{page, pageSize, departments: [], locations: []}` gives id, title, department (`tag`), town and the job page link; description from `article.b-article` of the job page. The date on the job page is the closing date, so `posted_at` stays empty |
 | Amdocs | `amdocs-cyprus` | 1 per 10 vacancies + 1 per vacancy | Eightfold `/api/pcsx/search?location=Cyprus` and `/api/pcsx/position_details` (both paths allowed in robots.txt); Cyprus only, otherwise it is thousands of vacancies |
 
 Not connected: **Revolut** and **CFI** (both answer with a Cloudflare challenge), **Mitrade** (no job list of its own,
 only LinkedIn/Seek), **3CX** (vacancies on Odoo, `ops.3cx.com/jobs`, currently empty: no markup to check against),
-**Equiti** (SAP SuccessFactors career portal: no adapter yet).
+**Equiti** (SAP SuccessFactors career portal: no adapter yet), **Eurobank Cyprus** (Cloudflare challenges the server's
+AWS IP, while other IPs get the page; the `eurobank-cyprus` scraper is kept and tested: it needs the page's session
+cookie, then POST `/api/Vacancies/VacanciesListFetchData`, description from `article.b-article`).
 
 Adding a site:
 1. Download the page (`curl -A ... <url>`) and find where the data lives. Helpers in `adapters/pages.py`:

@@ -103,7 +103,6 @@ COMPANIES = [
     ("MY.GAMES",                   "custom", "global", "mygames",       "gamedev",  "Limassol", "https://careers.my.games/all"),
     ("FunCorp (iFunny)",           "custom", "global", "funcorp",       "software", "Limassol", "https://funcorp.dev/#vacancies"),
     ("Axlebolt (Standoff 2)",      "custom", "global", "axlebolt",      "gamedev",  "Limassol", "https://axlebolt.com/vacancies/"),
-    ("Eurobank Cyprus",            "custom", "global", "eurobank-cyprus", "banking", "Nicosia", "https://www.eurobank.cy/en/group/open-vacancies/"),
     # not added: CFI (cfi.trade answers with a Cloudflare JS challenge), Mitrade (no own job list: LinkedIn/Seek only),
     # 3CX (Odoo job page at ops.3cx.com/jobs, empty at the moment: no markup to write a scraper against)
     # NCR Atleos and FIS (Workday: the jobs API answers with a Cloudflare JS challenge), HFM and B2Tech (Cloudflare
@@ -111,6 +110,7 @@ COMPANIES = [
     # expired TLS certificate), Revolut (Cloudflare challenge), Equiti (SAP SuccessFactors career portal: no
     # adapter yet), EPAM (robots.txt disallows /api, the only source of the job list by country), Playkot
     # (playkot.com/jobs shows no open jobs at the moment: no markup to write a scraper against)
+    # Eurobank Cyprus (Cloudflare challenges the server's AWS IP; the eurobank-cyprus scraper works from other IPs)
 ]
 
 # Small public boards (not Cyprus) to try each adapter on real data:  python scripts/seed_companies.py --smoke
