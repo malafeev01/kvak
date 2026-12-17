@@ -1,0 +1,148 @@
+[
+ {
+  "url": "https://p9dt.zohorecruit.eu/recruit/v2/public/Job_Openings?pagename=Careers&source=CareerSite",
+  "status": 200,
+  "json": {
+   "code": "success",
+   "data": [
+    {
+     "Job_Type": "Full time",
+     "Job_Opening_Name": "Python Developer",
+     "Posting_Title": "Python Developer",
+     "Currency": "EUR",
+     "Country": "Cyprus",
+     "$url": "https://p9dt.zohorecruit.eu/jobs/Careers/19634000000914133/Python-Developer?source=CareerSite",
+     "Is_Locked": false,
+     "id": "19634000000914133",
+     "City": "Nicosia",
+     "Publish": true,
+     "Keep_on_Career_Site": true
+    },
+    {
+     "Job_Type": "Full time",
+     "Job_Opening_Name": "Senior Sales Executive – Regulatory Reporting Solutions",
+     "Posting_Title": "Senior Sales Executive – Regulatory Reporting Solutions",
+     "Currency": "EUR",
+     "Country": "Cyprus",
+     "$url": "https://p9dt.zohorecruit.eu/jobs/Careers/19634000006174172/Senior-Sales-Executive-Regulatory-Reporting-Solutions?source=CareerSite",
+     "Is_Locked": false,
+     "id": "19634000006174172",
+     "City": "Nicosia",
+     "Publish": true,
+     "Keep_on_Career_Site": false
+    }
+   ],
+   "info": {
+    "layout": 1,
+    "keys": {
+     "_job": "{0} Job",
+     "_no_result": "There are no results that match your search.",
+     "_closed_jobs": "Position filled",
+     "_jobs": "{0} Jobs",
+     "_search2": "City, state/province or country",
+     "_search1": "Job title or skill",
+     "_search3": "Search",
+     "_all": "All",
+     "_remote_job_title": "Remote Job"
+    },
+    "page_name": "Careers",
+    "groups": [
+     {
+      "api_name": "Job_Type",
+      "field_label": "Job Type"
+     }
+    ],
+    "brand_color": "#470A68",
+    "fields": [
+     {
+      "api_name": "Job_Opening_Name",
+      "field_label": "Posting Title"
+     },
+     {
+      "api_name": "City",
+      "field_label": "City"
+     },
+     {
+      "api_name": "Country",
+      "field_label": "Country"
+     },
+     {
+      "api_name": "Job_Type",
+      "field_label": "Job Type"
+     },
+     {
+      "api_name": "Remote_Job",
+      "field_label": "Remote Job"
+     }
+    ],
+    "facets": [
+     {
+      "api_name": "Remote_Job",
+      "field_label": "Remote Job"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://p9dt.zohorecruit.eu/recruit/v2/public/Job_Openings/19634000000914133?pagename=Careers&source=CareerSite",
+  "status": 200,
+  "json": {
+   "code": "success",
+   "data": [
+    {
+     "Posting_Title": "Python Developer",
+     "Is_Locked": false,
+     "City": "Nicosia",
+     "$appy_url": "https://p9dt.zohorecruit.eu/jobs/Careers/19634000000914133/Python-Developer?$apply=true&source=CareerSite",
+     "Industry": "Technology",
+     "Job_Description": "<span id=\"spandesc\"><div>Vacancy Details:<br/></div><div>Employment Type: Full time<br/></div><div>Salary: Competitive<br/></div><div><br/></div><div>We are looking for a motivated Python Developer to join our engineering team and help us strengthen and scale our core technical infrastructure. In this role, you’ll act as a key collaborator, working alongside senior developers and business analysts to write clean, efficient Python code and develop robust core components. From implementing integrations for bespoke solutions to building and maintaining core system functions, you will play a vital part in ensuring our infrastructure is high-performing and reliable. If you’re a proactive problem-solver who enjoys technical challenges and optimizing the backbone of a system, we’d love to have you help us scale. <br/></div><div><br/></div><ul><li><span>Designs develops, and deploys data strategies and system enhancements for various types of business information including infrastructure, data stores, and business intelligence<br/></span></li><li><span>Serves as the primary point of contact for code management and review.<br/></span></li><li><span>Performs a lead role with regard to data infrastructure management and database procedures<br/></span>",
+     "Work_Experience": "3-5 years",
+     "Job_Type": "Full time",
+     "Job_Opening_Name": "Python Developer",
+     "Job_Location_Options": [
+      "Hybrid",
+      "Remote"
+     ],
+     "State": "Nicosia",
+     "Currency": "EUR",
+     "Country": "Cyprus",
+     "Zip_Code": "2025",
+     "id": "19634000000914133",
+     "Publish": true,
+     "Date_Opened": "2026-12-03",
+     "Keep_on_Career_Site": true
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://p9dt.zohorecruit.eu/recruit/v2/public/Job_Openings/19634000006174172?pagename=Careers&source=CareerSite",
+  "status": 200,
+  "json": {
+   "code": "success",
+   "data": [
+    {
+     "Posting_Title": "Senior Sales Executive – Regulatory Reporting Solutions",
+     "Is_Locked": false,
+     "City": "Nicosia",
+     "$appy_url": "https://p9dt.zohorecruit.eu/jobs/Careers/19634000006174172/Senior-Sales-Executive-Regulatory-Reporting-Solutions?$apply=true&source=CareerSite",
+     "Industry": "Financial Services",
+     "Job_Description": "<span id=\"spandesc\"><div><u>About Point Nine<br/></u></div><div>Point Nine Data Trust Limited (“Point Nine”) is a leading FinTech and regulatory technology (RegTech) firm specializing in global trade and transaction reporting solutions. Established to simplify complex post-trade and compliance processes, Point Nine enables financial and investment institutions to meet their reporting obligations accurately, efficiently, and transparently.<br/></div><div><br/></div><div>Through our advanced SaaS platform and fully managed services, we support firms in meeting the evolving demands of multiple regulatory frameworks including EMIR, MiFID, MiFIR, and SFTR, across multiple jurisdictions.<br/></div><div>Our mission is to empower financial institutions to achieve full regulatory compliance with confidence and efficiency. We combine deep domain expertise, advanced automation, and a client-centric service model to deliver reliable and cost-effective reporting solutions that help our clients reduce operational burden, manage risk, and stay ahead of regulatory change.<br/></div><div><br/></div><div>Point Nine partners with a diverse range of financial and investment institutions, providing connectivity to major trade repositories such as DTCC, KDPW, UnaVista, and others. Our reputation is built on accuracy, reliability, and our commitment to long-term client success.<br/></div>",
+     "Work_Experience": "5+ years",
+     "Job_Type": "Full time",
+     "Job_Opening_Name": "Senior Sales Executive – Regulatory Reporting Solutions",
+     "Job_Location_Options": null,
+     "State": "Nicosia",
+     "Currency": "EUR",
+     "Country": "Cyprus",
+     "Zip_Code": "2025",
+     "id": "19634000006174172",
+     "Publish": true,
+     "Date_Opened": "2026-09-10",
+     "Keep_on_Career_Site": false
+    }
+   ]
+  }
+ }
+]

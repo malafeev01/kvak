@@ -181,7 +181,7 @@ async def run_site(key, fixture):
 class SitesOnRecordingsTest(unittest.IsolatedAsyncioTestCase):
     async def test_all_registered_sites_have_a_recording(self):
         recorded = {"bolt", "playrix", "nexters", "wisebits", "spotware", "fxbo", "g5", "amdocs-cyprus", "fanzino",
-                    "albourne", "nekki", "mygames", "funcorp", "axlebolt"}
+                    "albourne", "nekki", "mygames", "funcorp", "axlebolt", "eurobank-cyprus"}
         self.assertEqual(set(SITES), recorded)
 
     async def test_playrix(self):
@@ -354,6 +354,28 @@ class SitesOnRecordingsTest(unittest.IsolatedAsyncioTestCase):
         self.assertIn("Задачи, которые ждут вас:", art.description)
         with self.assertRaises(AdapterError):
             SITES["axlebolt"].parse_list("<html></html>")
+
+    async def test_eurobank(self):
+        vs, client = await run_site("eurobank-cyprus", "site_eurobank.json")
+        api = "https://www.eurobank.cy/api/Vacancies/VacanciesListFetchData"
+        self.assertEqual(client.calls[:2], ["https://www.eurobank.cy/en/group/open-vacancies", f"POST {api}"])  # cookie first
+        self.assertEqual(client.posted, [(api, {"page": 1, "pageSize": 50, "departments": [], "locations": []})])
+        mobile, lead = vs
+        self.assertEqual((mobile.external_id, mobile.title),
+                         ("D4E0BBF80E014556A15B35B79129D0B1", "Software Engineer (Mobile), Digital Banking Engineering"))
+        self.assertEqual(mobile.url, "https://www.eurobank.cy/en/group/open-vacancies/semdbe2026")
+        self.assertEqual((mobile.location, mobile.department, mobile.posted_at), ("Nicosia", "Technology & Digital", None))
+        self.assertIn("Position Overview\n", mobile.description)
+        self.assertEqual(lead.department, "Group International IT Digital Team")
+
+    async def test_eurobank_errors_and_foreign_links(self):
+        site = SITES["eurobank-cyprus"]
+        with self.assertRaises(AdapterError):
+            site.parse_page({"hasError": True, "errorMessages": ["boom"], "data": None})
+        record = {"id": "X", "title": "T", "link": {"url": "https://evil.example/job"}}
+        self.assertEqual(site.parse_page({"hasError": False, "data": {"recordsCount": 1, "records": [record]}}), ([], 1))
+        with self.assertRaises(AdapterError):
+            await site.fetch(MapClient({site.url: Resp(200, text="<html>no widget</html>")}))
 
     async def test_amdocs(self):
         vs, client = await run_site("amdocs-cyprus", "site_amdocs.json")

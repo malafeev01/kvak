@@ -1,0 +1,57 @@
+[
+ {
+  "url": "https://www.eurobank.cy/en/group/open-vacancies",
+  "status": 200,
+  "json": null,
+  "text": "<html><body><section id=\"s-vacancies-open\" class=\"s-app\"></section>\n<script>\r\n            var vacanciesOpenData = {\"configuration\":{\"endpointFetchData\":\"/api/Vacancies/VacanciesListFetchData\",\"itemsPerPage\":10}};</script></body></html>"
+ },
+ {
+  "url": "POST https://www.eurobank.cy/api/Vacancies/VacanciesListFetchData",
+  "status": 200,
+  "json": {
+   "hasError": false,
+   "errorMessages": [],
+   "data": {
+    "recordsCount": 2,
+    "records": [
+     {
+      "id": "D4E0BBF80E014556A15B35B79129D0B1",
+      "tag": "Technology & Digital",
+      "title": "Software Engineer (Mobile), Digital Banking Engineering",
+      "hours": "Full Time",
+      "location": "Nicosia",
+      "link": {
+       "url": "https://www.eurobank.cy/en/group/open-vacancies/semdbe2026",
+       "text": "Read More",
+       "target": "_parent"
+      }
+     },
+     {
+      "id": "2EFBE638A5554476B52D56A98FA1B8AF",
+      "tag": "Group International IT Digital Team",
+      "title": "Lead Digital Full Stack Developer",
+      "hours": "Full Time",
+      "location": "Nicosia",
+      "link": {
+       "url": "https://www.eurobank.cy/en/group/open-vacancies/ldfsd2026",
+       "text": "Read More",
+       "target": "_parent"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://www.eurobank.cy/en/group/open-vacancies/semdbe2026",
+  "status": 200,
+  "json": null,
+  "text": "<html><body><main><div class=\"s-article__header mb-40\">\r\n        <div class=\"s-article__info\">\r\n\r\n                    <div class=\"s-article__tag\">\r\n                        <div class=\"e-highlight\">\r\n                            Technology &amp; Digital\r\n                        </div>\r\n                    </div>\r\n            <div class=\"s-article__date\">\r\n27.12.2026            </div>\r\n        </div>\r\n        <h1 class=\"s-article__title h2\">\r\n            Software Engineer (Mobile), Digital Banking Engineering\r\n        </h1>\r\n    </div>\n<div class=\"s-article__body\"><article class=\"b-article\">\r\n    <h3>Why Eurobank Limited?</h3>\n<p>Are you passionate about making a meaningful impact and collaborating with a team that inspires excellence?<br />\n<br />\nAt Eurobank Limited, we believe Prosperity needs Pioneers, and we are looking for individuals who share our vision.<br />\n<br />\nJoin a banking community that leads with innovation, consistently exceeds customer expectations, embraces sustainable practices, and blends global insights with local expertise to deliver outstanding value to all stakeholders. Here, you will find a workplace that values and respects you, offering a wide range of learning and development opportunities to help you grow.<br />\n<br />\nBut hold on! We&rsquo;re looking for more than just a great CV: We&rsquo;re looking for your unique personality.</p>\n<p><strong>Apply today and be part of a team as unique as you!</strong></p>\n<p>&nbsp;&nbsp;</p>\n<p><strong></strong></p>\n<h3>Position Overview</h3>\n<p>At Eurobank Company Limited, we believe in the power of diversity and inclusion. We are committed to creating an environment where every individual's unique background and perspectives are valued. We are an equal opportunity employer and welcome applicants from all walks of life.&nbsp;<br />\n<br />\nThe Technology &amp; Digital department is actively looking to recruit an Android or iOS Software Engineer for the Digital Banking Engineering team within the Technology &amp; Digital Division to join the team in Nicosia offices. We&rsquo;re looking for highly motivated Engineers to join our Development Team with a passion for building and deploying native robust, scalable and extendible software. The team will be working in an agile fashion on a variety of projects poised to bolster our online offering while maintaining a strong focus on automated testing and continuous delivery, following mobile development latest trends and practices. If you are passionate&nbsp; about mobile technology and&nbsp; constantly seeking to learn and improve your skillset, then you are the type of person we are looking for!<br />\n<br />\nYour qualifications and skills are what matter most to us.</p>\n</article></div></main></body></html>"
+ },
+ {
+  "url": "https://www.eurobank.cy/en/group/open-vacancies/ldfsd2026",
+  "status": 200,
+  "json": null,
+  "text": "<html><body><main><div class=\"s-article__header mb-40\">\r\n        <div class=\"s-article__info\">\r\n\r\n                    <div class=\"s-article__tag\">\r\n                        <div class=\"e-highlight\">\r\n                            Group International IT Digital Team\r\n                        </div>\r\n                    </div>\r\n            <div class=\"s-article__date\">\r\n22.12.2026            </div>\r\n        </div>\r\n        <h1 class=\"s-article__title h2\">\r\n            Lead Digital Full Stack Developer\r\n        </h1>\r\n    </div>\n<div class=\"s-article__body\"><article class=\"b-article\">\r\n    <h3>Why Eurobank Limited?</h3>\n<p>Are you enthusiastic about having a positive impact and working with a great team?<br />\n<br />\nJoin us at Eurobank where Prosperity needs Pioneers! You will belong in a banking community that drives innovation, strives to exceed customers’ expectations, commits to sustainable practices, and combines global insights with local expertise to deliver exceptional value to all our stakeholders. Take advantage of multiple learning &amp; development opportunities and a workplace where you will feel valued and respected!<br />\n<br />\nBut hold on! We’re looking for more than just a great CV: We’re looking for your unique personality.</p>\n<p><strong>Apply today and be part of a team as unique as you!</strong></p>\n<p>&nbsp;&nbsp;</p>\n<p><strong></strong></p>\n<h3>Position Overview</h3>\n<p>We are seeking motivated and talented professionals for the position of Lead Digital Full Stack Developer to join our Group International IT Digital Team. The position is based in Cyprus, however as part of an International team it will involve some travel.&nbsp;&nbsp;<br />\n<br />\nThe candidate will work in a dynamic environment for Change-The-Bank initiatives across multiple locations of the Group, namely, Cyprus, Greece, Bulgaria and Luxembourg. The candidate will be part of an Internationally based growing team, responsible for delivering new technologies and digital services to clients of the Eurobank Group.&nbsp;</p>\n<div>&nbsp;&nbsp;</div>\n</article></div></main></body></html>"
+ }
+]

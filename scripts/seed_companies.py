@@ -85,6 +85,9 @@ COMPANIES = [
     ("StellarTech",                "bamboohr",        "global", "stellartech",           "software",     "Limassol", "https://stellartech.bamboohr.com/careers"),
     ("Formula",                    "ashby",           "global", "formula",               "healthtech",   None,       "https://jobs.ashbyhq.com/formula"),
     ("Altery",                     "hibob",           "global", "altery",                "fintech",      "Limassol", "https://altery.careers.hibob.com/"),
+    ("Gepard Media",               "teamtailor",      "global", "careers.gepardmedia.ee", "igaming",     "Limassol", "https://careers.gepardmedia.ee/jobs"),
+    ("TechBiz Global",             "recruitee",       "global", "jobs.techbiz.global",   "recruitment",  None,       "https://jobs.techbiz.global/?jobs-c88dea0d%5Bcountry%5D%5B%5D=CY"),
+    ("Point Nine (P9DT)",          "zohorecruit",     "eu",     "p9dt",                  "regtech",      "Nicosia",  "https://www.p9dt.com/careers/"),
     # own career pages (ats_type=custom, board_token = scraper key in scan_worker/adapters/sites):
     ("Playrix",                    "custom", "global", "playrix",       "gamedev",  "Limassol", "https://playrix.com/job/open"),
     ("Nexters (GDEV)",             "custom", "global", "nexters",       "gamedev",  "Limassol", "https://www.nexters.com/careers/"),
@@ -100,6 +103,7 @@ COMPANIES = [
     ("MY.GAMES",                   "custom", "global", "mygames",       "gamedev",  "Limassol", "https://careers.my.games/all"),
     ("FunCorp (iFunny)",           "custom", "global", "funcorp",       "software", "Limassol", "https://funcorp.dev/#vacancies"),
     ("Axlebolt (Standoff 2)",      "custom", "global", "axlebolt",      "gamedev",  "Limassol", "https://axlebolt.com/vacancies/"),
+    ("Eurobank Cyprus",            "custom", "global", "eurobank-cyprus", "banking", "Nicosia", "https://www.eurobank.cy/en/group/open-vacancies/"),
     # not added: CFI (cfi.trade answers with a Cloudflare JS challenge), Mitrade (no own job list: LinkedIn/Seek only),
     # 3CX (Odoo job page at ops.3cx.com/jobs, empty at the moment: no markup to write a scraper against)
     # NCR Atleos and FIS (Workday: the jobs API answers with a Cloudflare JS challenge), HFM and B2Tech (Cloudflare

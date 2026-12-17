@@ -7,8 +7,8 @@ sends a digest of new vacancies to everyone subscribed to the Telegram bot. The 
 company) and croaks when something new shows up.
 
 This is the **stage 2** skeleton: separate services + RabbitMQ + scan run tracking.
-Parsers (12 ATS): Greenhouse, Lever, Ashby, Workable, Recruitee, Teamtailor, BambooHR, SmartRecruiters, Comeet, Pinpoint,
-Rippling, HiBob,
+Parsers (13 ATS): Greenhouse, Lever, Ashby, Workable, Recruitee, Teamtailor, BambooHR, SmartRecruiters, Comeet, Pinpoint,
+Rippling, HiBob, Zoho Recruit,
 plus scrapers for companies' own career pages (`ats_type=custom`, see below).
 
 ## Architecture
@@ -202,6 +202,7 @@ SecureString ...`), set the repository variables `AWS_REGION`, `AWS_DEPLOY_ROLE_
 | pinpoint | subdomain `<token>.pinpointhq.com` or custom domain | 1 | public `/postings.json` with every open posting and its full text (robots.txt allows it); no publication date, so `posted_at` stays empty |
 | rippling | slug in `ats.rippling.com/<token>/jobs` | 1 per 100 vacancies + **1 per vacancy** | `/api/v2/board/<token>/jobs` has no descriptions and repeats a job once per location (merged by id); the description and date come from the job page's `__NEXT_DATA__` |
 | hibob | subdomain in `<token>.careers.hibob.com` | 1 | `GET /api/job-ad` on the careers host with the header `companyIdentifier: <token>` (what the careers app sends): full texts, department, workspace type, `postingLocations` (the top-level site/country when empty); the job page is `/jobs/<id>` |
+| zohorecruit | subdomain in `<token>.zohorecruit.eu` (`ats_region=eu`) or `.zohorecruit.com` (`global`) | 1 + **1 per vacancy** | public `/recruit/v2/public/Job_Openings?pagename=Careers&source=CareerSite` (what the `embed_jobs.js` widget on a company site reads: no texts; `Publish=false` = position filled, skipped) and `/Job_Openings/<id>` with the same query (description, `Date_Opened`, `Job_Location_Options`; a vanished job answers 204). The wrong data centre answers 403 `ORG_NOT_FOUND`. To find the token, look for `rec_embed_js.load({site: "https://<token>.zohorecruit.eu"})` on the career page |
 
 Common safeguards: tokens are validated with regexes (no `/`, `@`, `:` can be injected into a host name), `next_url`
 is only followed to the same host over https, the number of pages is capped, vacancy details are fetched with capped
@@ -233,7 +234,7 @@ To try the adapters on real data: `make seed-smoke` adds small public Workable, 
   (documentation and third-party write-ups), not recorded from live services. Record real ones with
   `scripts/record_fixture.py` and compare the fields, especially for BambooHR (the `/careers/{id}/detail` answer format
   was reconstructed from third-party descriptions) and Teamtailor. The fixtures for custom sites (`site_*.json`,
-  `bolt_positions.html`) Comeet (`comeet_positions.json`) and Pinpoint (`pinpoint_postings.json`) and Rippling (`rippling_nexcess.json`) and HiBob (`hibob_altery.json`) are trimmed real traffic.
+  `bolt_positions.html`) Comeet (`comeet_positions.json`) and Pinpoint (`pinpoint_postings.json`) and Rippling (`rippling_nexcess.json`) and HiBob (`hibob_altery.json`) and Zoho Recruit (`zohorecruit_p9dt.json`) are trimmed real traffic.
 - `scripts/seed_companies.py` mirrors the companies table of the running instance, so every token in it has been
   confirmed by a successful scan.
 - Reliability: ack after commit; redelivering a message is safe (an item is only taken while `pending`);
@@ -265,6 +266,7 @@ in `services/scan_worker/scan_worker/adapters/sites/` (e.g. `bolt`). The site UR
 | MY.GAMES | `mygames` | 1 + 1 per vacancy | Nuxt: the `__NUXT_DATA__` state of `/all` lists `{id, job_title, town_id}`, the vacancy page `/<id>` has `header`, `body`, `requirements`, `conditions` (HTML). Town names are not in the page: town 398 is mapped to Remote, an unknown town gets no location |
 | FunCorp | `funcorp` | 1 | Nuxt: the home page's `__NUXT_DATA__` holds the teams (`{title, path, vacancies}`) and each vacancy with its full text (`{title, url, location, content}`, `published_at` in the CMS copy); the `url` slug is the id, the team is the department |
 | Axlebolt | `axlebolt` | 1 + 1 per vacancy | HostCMS: `div.vacancy__content__el` on `/vacancies/` (the Russian page: the English one misses jobs), link `/vacancies/<category>/<slug>/` = id, "<department> / Удаленно\|В офисе"; an on-site job names no office (Limassol or Almaty), so it gets no location; description from `div.vacancy__content__description` |
+| Eurobank Cyprus | `eurobank-cyprus` | 2 + 1 per vacancy | Sitecore + Vue: the page `/en/group/open-vacancies` is requested first only for its session cookie (without it the API answers 500), then **POST** `/api/Vacancies/VacanciesListFetchData` `{page, pageSize, departments: [], locations: []}` gives id, title, department (`tag`), town and the job page link; description from `article.b-article` of the job page. The date on the job page is the closing date, so `posted_at` stays empty |
 | Amdocs | `amdocs-cyprus` | 1 per 10 vacancies + 1 per vacancy | Eightfold `/api/pcsx/search?location=Cyprus` and `/api/pcsx/position_details` (both paths allowed in robots.txt); Cyprus only, otherwise it is thousands of vacancies |
 
 Not connected: **Revolut** and **CFI** (both answer with a Cloudflare challenge), **Mitrade** (no job list of its own,

@@ -12,11 +12,12 @@ from .rippling import RipplingAdapter
 from .smartrecruiters import SmartRecruitersAdapter
 from .teamtailor import TeamtailorAdapter
 from .workable import WorkableAdapter
+from .zohorecruit import ZohoRecruitAdapter
 
 ADAPTERS: dict[str, BaseAdapter] = {a.ats_type: a for a in (
     GreenhouseAdapter(), LeverAdapter(), AshbyAdapter(), WorkableAdapter(), RecruiteeAdapter(),
     TeamtailorAdapter(), BambooHRAdapter(), SmartRecruitersAdapter(), ComeetAdapter(), PinpointAdapter(), RipplingAdapter(),
-    HiBobAdapter(), CustomSiteAdapter())}
+    HiBobAdapter(), ZohoRecruitAdapter(), CustomSiteAdapter())}
 
 
 def get_adapter(ats_type: str) -> BaseAdapter:
